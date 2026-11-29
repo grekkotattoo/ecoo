@@ -19,7 +19,7 @@ for (const [family, file, weight] of [
 }
 
 // ---------------------------------------------------------------- cámara
-export type KeyCam = { t: number; pos: [number, number, number]; mira: [number, number, number]; fov?: number; rel?: string };
+export type KeyCam = { t: number; pos: [number, number, number]; mira: [number, number, number]; fov?: number; rel?: string; roll?: number };
 
 const lerp3 = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i] - v) * k) as [number, number, number];
 
@@ -39,6 +39,8 @@ export const Camara: React.FC<{ keys: KeyCam[]; frame: number; mano?: number }> 
     const n = mano * 0.004;
     camera.position.set(pos[0] + Math.sin(frame * 0.07) * n, pos[1] + Math.sin(frame * 0.053 + 1) * n, pos[2]);
     camera.lookAt(mira[0] + Math.sin(frame * 0.041) * n * 0.6, mira[1], mira[2]);
+    const roll = (a.roll ?? 0) + ((b.roll ?? 0) - (a.roll ?? 0)) * k;
+    if (roll) camera.rotateZ((roll * Math.PI) / 180);
     const c = camera as THREE.PerspectiveCamera;
     c.fov = fov;
     c.near = 0.01;

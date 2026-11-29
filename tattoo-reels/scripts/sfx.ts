@@ -99,6 +99,70 @@ const sounds: Record<string, () => Float32Array> = {
       return (Math.sin(TAU * 880 * t) + 0.55 * Math.sin(TAU * 1318.5 * t) + 0.18 * Math.sin(TAU * 2637 * t)) * e;
     });
   },
+  // Notificación de mensaje: dos notas cortas ascendentes (E6 → A6), cola breve.
+  notificacion: () => {
+    const dur = 0.42;
+    return render(dur, (t) => {
+      const n1 = t < 0.13 ? Math.sin(TAU * 1318.5 * t) * Math.exp(-t * 22) : 0;
+      const t2 = t - 0.11;
+      const n2 = t2 > 0 ? (Math.sin(TAU * 1760 * t2) + 0.3 * Math.sin(TAU * 3520 * t2)) * Math.exp(-t2 * 11) : 0;
+      return (n1 + n2) * Math.min(1, t / 0.003);
+    });
+  },
+  // Tecleo en pantalla táctil: clics cortos de ruido filtrado a ritmo irregular.
+  tecleo: () => {
+    const dur = 0.75;
+    const golpes = [0.02, 0.11, 0.19, 0.31, 0.38, 0.5, 0.57, 0.68];
+    let lp = 0;
+    return render(dur, (t) => {
+      let v = 0;
+      for (const g of golpes) {
+        const d = t - g;
+        if (d >= 0 && d < 0.03) v += rnd() * Math.exp(-d * 260);
+      }
+      lp += 0.35 * (v - lp);
+      return v - lp;
+    });
+  },
+  // Grifo abierto: ruido rosa por paso-banda (≈ 800-4000 Hz) con fluctuación lenta. Bucle de 4 s.
+  agua: () => {
+    const dur = 4;
+    let b0 = 0, b1 = 0, b2 = 0, low = 0, band = 0;
+    return render(dur, (t) => {
+      const w = rnd();
+      b0 = 0.99765 * b0 + w * 0.099;
+      b1 = 0.963 * b1 + w * 0.2965;
+      b2 = 0.57 * b2 + w * 1.0526;
+      const rosa = b0 + b1 + b2 + w * 0.1848;
+      const fc = 1800 + 600 * Math.sin(TAU * 0.7 * t) + 300 * Math.sin(TAU * 2.3 * t);
+      const f = 2 * Math.sin((Math.PI * fc) / SR);
+      const high = rosa - low - 0.9 * band;
+      band += f * high;
+      low += f * band;
+      return band * (0.85 + 0.15 * Math.sin(TAU * 11 * t)) * Math.min(1, t / 0.2, (dur - t) / 0.2 + 0.0001 > 1 ? 1 : (dur - t) / 0.2);
+    });
+  },
+  // Silencio de noche: rumor grave casi imperceptible (nevera lejana). Bucle de 4 s.
+  noche: () => {
+    const dur = 4;
+    let lp = 0;
+    return render(dur, (t) => {
+      lp += 0.01 * (rnd() - lp);
+      return lp * 0.6 + 0.08 * Math.sin(TAU * 50 * t) * (0.5 + 0.5 * Math.sin(TAU * 0.25 * t));
+    });
+  },
+  // Estudio: zumbido del neón (100/200 Hz) + máquina de tatuar lejana (pulsos a ~115 Hz). Bucle de 4 s.
+  "ambiente-estudio": () => {
+    const dur = 4;
+    let lp = 0;
+    return render(dur, (t) => {
+      const neon = 0.12 * Math.sin(TAU * 100 * t) + 0.06 * Math.sin(TAU * 200 * t);
+      const maq = Math.sin(TAU * 115 * t) > 0.6 ? 1 : 0;
+      lp += 0.08 * (maq - lp);
+      const sala = rnd() * 0.04;
+      return neon + lp * 0.18 * (0.6 + 0.4 * Math.sin(TAU * 0.5 * t)) + sala;
+    });
+  },
   // Onda cuadrada grave (110 Hz) suavizada por un paso-bajo, 0.25 s.
   "buzz-error": () => {
     const dur = 0.25;

@@ -29,7 +29,7 @@ const Lavabo: React.FC<{ agua: number; frame: number }> = ({ agua, frame }) => {
     return new THREE.LatheGeometry(pts, 64);
   }, []);
   // chorro de agua: cilindro con ondulación animada
-  const chorro = useMemo(() => new THREE.CylinderGeometry(0.009, 0.012, 0.16, 16, 12, true), []);
+  const chorro = useMemo(() => new THREE.CylinderGeometry(0.008, 0.013, 0.13, 16, 12, true), []);
   return (
     <group>
       {/* mueble */}
@@ -225,7 +225,7 @@ export const Bano: React.FC<{
         position={[-0.14, 0, -0.36]}
         rotation={[0, Math.PI, 0]}
         ik={{
-          r: manoR ?? [0.05, 0.99, -0.9],
+          r: manoR ?? [0.15, 0.99, -1.0],
           l: manoL,
           poloR: [0.4, -1, 0.6],
           poloL: [-0.4, -1, 0.6],

@@ -209,8 +209,10 @@ export const Personaje: React.FC<{
       return base ? base.clone().add(new THREE.Vector3(...o.off)) : null;
     };
     const tR = resolver(ik?.r);
-    const tL = resolver(ik?.l);
     if (tR) ikDosHuesos(h.upperarm_r, h.lowerarm_r, h.hand_r, tR, new THREE.Vector3(...(ik?.poloR ?? [0, -1, 0])), raizMundo);
+    // el antebrazo derecho ya está colocado: se publica para objetivos relativos de la mano izquierda
+    if (h.lowerarm_r && h.hand_r) PUNTOS[`${id}.antebrazo`] = h.lowerarm_r.getWorldPosition(new THREE.Vector3()).lerp(h.hand_r.getWorldPosition(tmp), 0.45);
+    const tL = resolver(ik?.l);
     if (tL) ikDosHuesos(h.upperarm_l, h.lowerarm_l, h.hand_l, tL, new THREE.Vector3(...(ik?.poloL ?? [0, -1, 0])), raizMundo);
     for (const [nombre, [x, y, z]] of Object.entries(postIk ?? {})) {
       const b = h[nombre];
