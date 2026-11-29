@@ -14,3 +14,6 @@ Config.setDefaultPremountInSeconds(2);
 
 // Navegador local preinstalado si existe (REMOTION_BROWSER), si no el de Remotion.
 if (process.env.REMOTION_BROWSER) Config.setBrowserExecutable(process.env.REMOTION_BROWSER);
+
+// Sin GPU en el servidor: WebGL por software (SwiftShader vía ANGLE).
+Config.setChromiumOpenGlRenderer("swangle");
