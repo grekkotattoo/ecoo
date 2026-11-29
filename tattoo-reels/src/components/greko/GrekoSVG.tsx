@@ -30,47 +30,50 @@ export type Expresion = {
 };
 
 // ---------------------------------------------------------------- Cabeza
-const CARA = "M 300 98 C 382 98 426 152 426 222 C 426 292 382 348 300 348 C 218 348 174 292 174 222 C 174 152 218 98 300 98 Z";
+// Cara alargada y simpática (224 x 274 dentro del viewBox).
+const CARA = "M 300 92 C 374 92 412 146 412 224 C 412 304 372 368 300 368 C 228 368 188 304 188 224 C 188 146 226 92 300 92 Z";
 
 export const Cabeza: React.FC<{ exp: Expresion }> = ({ exp }) => {
   const uid = useContext(Uid);
   return (
-  <g>
-    {/* orejas + pendientes */}
-    {[176, 424].map((x, i) => (
-      <g key={x}>
-        <ellipse cx={x} cy={228} rx={24} ry={30} fill={PIEL} {...INK} />
-        <path d={i ? "M 428 214 C 438 222 436 238 426 242" : "M 172 214 C 162 222 164 238 174 242"} fill="none" {...INK} strokeWidth={4} />
-        <circle cx={x + (i ? 2 : -2)} cy={262} r={11} fill="none" stroke="#000" strokeWidth={10} />
-        <circle cx={x + (i ? 2 : -2)} cy={262} r={11} fill="none" stroke="#F2C230" strokeWidth={5} />
-        <path d={`M ${x + (i ? 2 : -2) - 6} 274 L ${x + (i ? 2 : -2)} 296 L ${x + (i ? 2 : -2) + 6} 274 Z`} fill="#F2C230" {...INK} strokeWidth={4} />
+    <g>
+      {/* orejas + pendientes */}
+      {[190, 410].map((x, i) => (
+        <g key={x}>
+          <ellipse cx={x} cy={232} rx={22} ry={30} fill={PIEL} {...INK} />
+          <path d={i ? "M 414 218 C 424 226 422 242 412 246" : "M 186 218 C 176 226 178 242 188 246"} fill="none" {...INK} strokeWidth={4} />
+          <circle cx={x + (i ? 2 : -2)} cy={266} r={10} fill="none" stroke="#000" strokeWidth={10} />
+          <circle cx={x + (i ? 2 : -2)} cy={266} r={10} fill="none" stroke="#F2C230" strokeWidth={5} />
+          <path d={`M ${x + (i ? 2 : -2) - 6} 278 L ${x + (i ? 2 : -2)} 300 L ${x + (i ? 2 : -2) + 6} 278 Z`} fill="#F2C230" {...INK} strokeWidth={4} />
+        </g>
+      ))}
+      {/* pelo que asoma por los lados */}
+      <path d="M 200 198 C 174 188 170 162 182 142 C 190 158 198 152 200 138 C 208 152 216 152 222 142 L 226 198 Z" fill={PELO} {...INK} />
+      <path d="M 400 198 C 426 188 430 162 418 142 C 410 158 402 152 400 138 C 392 152 384 152 378 142 L 374 198 Z" fill={PELO} {...INK} />
+      {/* cara */}
+      <path d={CARA} fill={PIEL} {...INK} />
+      <clipPath id={`${uid}-cara`}>
+        <path d={CARA} />
+      </clipPath>
+      <g clipPath={`url(#${uid}-cara)`}>
+        <path d="M 356 98 C 408 132 424 240 394 316 C 376 354 340 370 300 370 C 358 336 386 270 376 186 C 372 150 366 122 356 98 Z" fill={SOMBRA} />
+        <ellipse cx={234} cy={258} rx={22} ry={12} fill="#FF8A80" opacity={0.5} />
+        <ellipse cx={366} cy={258} rx={22} ry={12} fill="#FF8A80" opacity={0.5} />
       </g>
-    ))}
-    {/* pelo que asoma por los lados */}
-    <path d="M 186 196 C 160 186 156 160 168 140 C 176 156 184 150 186 136 C 194 150 204 150 210 140 L 214 196 Z" fill={PELO} {...INK} />
-    <path d="M 414 196 C 440 186 444 160 432 140 C 424 156 416 150 414 136 C 406 150 396 150 390 140 L 386 196 Z" fill={PELO} {...INK} />
-    {/* cara */}
-    <path d={CARA} fill={PIEL} {...INK} />
-    <clipPath id={`${uid}-cara`}>
-      <path d={CARA} />
-    </clipPath>
-    <g clipPath={`url(#${uid}-cara)`}>
-      <path d="M 362 104 C 420 140 438 240 404 304 C 384 338 344 352 300 350 C 368 318 398 254 384 182 C 378 150 372 126 362 104 Z" fill={SOMBRA} />
-      <ellipse cx={226} cy={262} rx={22} ry={12} fill="#FF7A7A" opacity={0.45} />
-      <ellipse cx={374} cy={262} rx={22} ry={12} fill="#FF7A7A" opacity={0.45} />
+      {/* barba */}
+      <path d="M 190 244 C 194 326 238 378 300 378 C 362 378 406 326 410 244 C 398 302 366 316 300 316 C 234 316 202 302 190 244 Z" fill={PELO} {...INK} />
+      <path d="M 226 318 C 248 348 274 360 300 362" fill="none" stroke={PELO_OSC} strokeWidth={6} strokeLinecap="round" />
+      <g transform="translate(0 16)">
+        <Boca exp={exp} />
+        {/* bigote */}
+        <path d="M 248 290 C 268 274 288 278 300 286 C 312 278 332 274 352 290 C 336 300 316 296 300 292 C 284 296 264 300 248 290 Z" fill={PELO} {...INK} strokeWidth={5} />
+      </g>
+      {/* nariz + piercing */}
+      <path d="M 300 236 C 282 262 280 286 300 292 C 320 286 318 262 300 236 Z" fill="#E08E62" {...INK} strokeWidth={5} />
+      <path d="M 293 294 C 293 305 307 305 307 294" fill="none" stroke="#C9CDD6" strokeWidth={5} strokeLinecap="round" />
+      <Ojos exp={exp} />
+      <Gorra />
     </g>
-    {/* barba */}
-    <path d="M 176 236 C 182 312 232 356 300 356 C 368 356 418 312 424 236 C 410 292 372 304 300 304 C 228 304 190 292 176 236 Z" fill={PELO} {...INK} />
-    <path d="M 214 300 C 240 330 270 342 300 344" fill="none" stroke={PELO_OSC} strokeWidth={6} strokeLinecap="round" />
-    <Boca exp={exp} />
-    {/* bigote */}
-    <path d="M 246 290 C 266 274 288 278 300 286 C 312 278 334 274 354 290 C 338 300 316 296 300 292 C 284 296 262 300 246 290 Z" fill={PELO} {...INK} strokeWidth={5} />
-    {/* nariz + piercing */}
-    <path d="M 300 232 C 280 256 278 274 300 278 C 322 274 320 256 300 232 Z" fill="#E08E62" {...INK} strokeWidth={5} />
-    <path d="M 292 280 C 292 292 308 292 308 280" fill="none" stroke="#C9CDD6" strokeWidth={5} strokeLinecap="round" />
-    <Ojos exp={exp} />
-    <Gorra />
-  </g>
   );
 };
 
@@ -78,62 +81,69 @@ export const Cabeza: React.FC<{ exp: Expresion }> = ({ exp }) => {
 const Gorra: React.FC = () => (
   <g>
     {/* visera asomando por detrás */}
-    <path d="M 214 92 C 236 46 364 46 386 92 C 360 80 240 80 214 92 Z" fill="#14141A" {...INK} />
-    <path d="M 182 168 C 180 92 238 62 300 62 C 362 62 420 92 418 168 C 380 156 220 156 182 168 Z" fill="#23232D" {...INK} />
-    <path d="M 300 62 L 300 156" stroke="#000" strokeWidth={4} />
-    <path d="M 240 74 C 222 96 214 126 214 160" fill="none" stroke={CIAN} strokeWidth={8} strokeLinecap="round" />
-    <path d="M 360 74 C 378 96 386 126 386 160" fill="none" stroke={ROSA} strokeWidth={8} strokeLinecap="round" />
-    <path d="M 330 70 C 380 90 404 120 410 160 L 418 168 C 420 110 380 72 330 70 Z" fill={SOMBRA} />
+    <path d="M 224 90 C 244 46 356 46 376 90 C 352 78 248 78 224 90 Z" fill="#14141A" {...INK} />
+    <path d="M 194 166 C 192 92 244 60 300 60 C 356 60 408 92 406 166 C 370 154 230 154 194 166 Z" fill="#23232D" {...INK} />
+    <path d="M 300 60 L 300 154" stroke="#000" strokeWidth={4} />
+    <path d="M 244 72 C 228 94 222 124 222 158" fill="none" stroke={CIAN} strokeWidth={8} strokeLinecap="round" />
+    <path d="M 356 72 C 372 94 378 124 378 158" fill="none" stroke={ROSA} strokeWidth={8} strokeLinecap="round" />
+    <path d="M 328 68 C 374 88 396 118 400 158 L 406 166 C 408 110 372 70 328 68 Z" fill={SOMBRA} />
     {/* hueco del cierre trasero con mechón */}
-    <path d="M 266 164 C 266 128 334 128 334 164 Z" fill={PELO} {...INK} />
-    <path d="M 278 160 C 284 140 296 150 300 136 C 306 150 316 140 322 160" fill="none" stroke={PELO_OSC} strokeWidth={5} strokeLinecap="round" />
-    <path d="M 258 168 L 342 168" stroke="#000" strokeWidth={10} strokeLinecap="round" />
-    <rect x={292} y={160} width={16} height={14} rx={3} fill="#C9CDD6" {...INK} strokeWidth={4} />
+    <path d="M 268 162 C 268 128 332 128 332 162 Z" fill={PELO} {...INK} />
+    <path d="M 280 158 C 286 140 296 150 300 136 C 306 150 314 140 320 158" fill="none" stroke={PELO_OSC} strokeWidth={5} strokeLinecap="round" />
+    <path d="M 260 166 L 340 166" stroke="#000" strokeWidth={10} strokeLinecap="round" />
+    <rect x={292} y={158} width={16} height={14} rx={3} fill="#C9CDD6" {...INK} strokeWidth={4} />
   </g>
 );
 
-// ---------------------------------------------------------------- Ojos (con emociones)
+// ---------------------------------------------------------------- Ojos (achinados, con emociones)
 const OJO = [
-  { cx: 252, cy: 214 },
-  { cx: 348, cy: 214 },
+  { cx: 256, cy: 220, dir: -1 },
+  { cx: 344, cy: 220, dir: 1 },
 ];
 
 export const Ojos: React.FC<{ exp: Expresion }> = ({ exp }) => {
   const uid = useContext(Uid);
-  const r = exp.ojos === "abiertos" ? 50 : 44;
-  const iris = exp.ojos === "abiertos" ? 13 : 19;
+  const w = 34; // semiancho
+  const h = exp.ojos === "abiertos" ? 40 : 26; // alto del párpado superior: ojo rasgado
   return (
     <g>
-      {OJO.map(({ cx, cy }, i) => {
-        const cerrado = exp.ojos === "risa" || (exp.ojos === "guino" && i === 1);
-        const lid = cerrado ? 1 : exp.parpado;
-        if (lid > 0.85) {
-          // ojo cerrado: arco feliz (risa) o guiño
+      {OJO.map(({ cx, cy, dir }, i) => {
+        const cerradoFeliz = exp.ojos === "risa" || (exp.ojos === "guino" && i === 1);
+        const lid = exp.parpado;
+        // patas de gallo: siempre, le dan la cara simpática
+        const arrugas = (
+          <path d={`M ${cx + dir * (w + 6)} ${cy + 4} q ${dir * 10} 2 ${dir * 16} -6 M ${cx + dir * (w + 4)} ${cy + 12} q ${dir * 10} 4 ${dir * 16} 2`} fill="none" stroke="#B5694A" strokeWidth={3.5} strokeLinecap="round" />
+        );
+        if (cerradoFeliz || lid > 0.8) {
+          // ojo cerrado: arco feliz (^) en risa/guiño, línea suave en parpadeo
+          const curva = cerradoFeliz ? cy - 16 : cy + 8;
           return (
-            <path key={i} d={`M ${cx - 34} ${cy + 4} Q ${cx} ${cy - 30} ${cx + 34} ${cy + 4}`} fill="none" stroke="#000" strokeWidth={9} strokeLinecap="round" />
+            <g key={i}>
+              {arrugas}
+              <path d={`M ${cx - w} ${cy + 2} Q ${cx} ${curva} ${cx + w} ${cy + 2}`} fill="none" stroke="#000" strokeWidth={8} strokeLinecap="round" />
+            </g>
           );
         }
-        const px = cx + exp.mirada.x * 12;
-        const py = cy + exp.mirada.y * 10;
-        const top = cy - r - 6;
-        const borde = top + (2 * r + 12) * lid;
+        const hh = h * (1 - lid);
+        const forma = `M ${cx - w} ${cy + 2} Q ${cx} ${cy - hh} ${cx + w} ${cy + 2} Q ${cx} ${cy + hh * 0.45} ${cx - w} ${cy + 2} Z`;
+        const px = cx + exp.mirada.x * 9;
+        const py = cy - 3 + exp.mirada.y * 3;
+        const iris = exp.ojos === "abiertos" ? 10 : 13;
         return (
           <g key={i}>
-            <circle cx={cx} cy={cy} r={r} fill="#fff" {...INK} />
-            <path d={`M ${cx - r + 10} ${cy + 14} q 10 -4 16 -14 M ${cx + r - 10} ${cy + 10} q -12 -2 -18 -12`} fill="none" stroke="#FF6B6B" strokeWidth={2.5} strokeLinecap="round" />
-            <circle cx={px} cy={py} r={iris} fill="#C77B2B" stroke="#000" strokeWidth={4} />
-            <circle cx={px} cy={py} r={iris * 0.48} fill="#000" />
-            <circle cx={px - iris * 0.35} cy={py - iris * 0.4} r={iris * 0.25} fill="#fff" />
-            <path d={`M ${cx + r * 0.2} ${cy + r * 0.85} A ${r} ${r} 0 0 0 ${cx + r * 0.95} ${cy + r * 0.25}`} fill="none" stroke={SOMBRA} strokeWidth={8} />
-            {lid > 0.02 && (
-              <g>
-                <clipPath id={`${uid}-ojo-${i}`}>
-                  <circle cx={cx} cy={cy} r={r + 2} />
-                </clipPath>
-                <path clipPath={`url(#${uid}-ojo-${i})`} d={`M ${cx - r - 6} ${top} H ${cx + r + 6} V ${borde} Q ${cx} ${borde + 20 * lid} ${cx - r - 6} ${borde} Z`} fill={PIEL} />
-                <path clipPath={`url(#${uid}-ojo-${i})`} d={`M ${cx - r - 6} ${borde} Q ${cx} ${borde + 20 * lid} ${cx + r + 6} ${borde}`} fill="none" stroke="#000" strokeWidth={7} />
-              </g>
-            )}
+            {arrugas}
+            <path d={forma} fill="#fff" />
+            <clipPath id={`${uid}-ojo-${i}`}>
+              <path d={forma} />
+            </clipPath>
+            <g clipPath={`url(#${uid}-ojo-${i})`}>
+              <circle cx={px} cy={py} r={iris} fill="#5B3A1E" />
+              <circle cx={px} cy={py} r={iris * 0.5} fill="#000" />
+              <circle cx={px - iris * 0.35} cy={py - iris * 0.45} r={iris * 0.28} fill="#fff" />
+            </g>
+            <path d={forma} fill="none" stroke="#000" strokeWidth={5} strokeLinejoin="round" />
+            {/* pestaña superior gruesa */}
+            <path d={`M ${cx - w - 3} ${cy + 3} Q ${cx} ${cy - hh - 2} ${cx + w + 3} ${cy + 3}`} fill="none" stroke="#000" strokeWidth={9} strokeLinecap="round" />
           </g>
         );
       })}
@@ -144,22 +154,22 @@ export const Ojos: React.FC<{ exp: Expresion }> = ({ exp }) => {
 
 const Cejas: React.FC<{ tipo: Cejas; abiertos: boolean }> = ({ tipo, abiertos }) => {
   // desplazamiento vertical del extremo interior / exterior de cada ceja
-  const base = abiertos ? -14 : 0;
+  const base = abiertos ? -10 : 0;
   const forma: Record<Cejas, [number, number, number, number]> = {
     normal: [0, 0, 0, 0],
-    arriba: [-16, -10, -16, -10],
-    enfado: [14, -6, 14, -6],
-    una: [0, 0, -22, -14],
+    arriba: [-14, -8, -14, -8],
+    enfado: [12, -6, 12, -6],
+    una: [0, 0, -18, -12],
   };
   const [iIn, iOut, dIn, dOut] = forma[tipo];
   const ceja = (xOut: number, xIn: number, yOut: number, yIn: number) =>
-    `M ${xOut} ${yOut} Q ${(xOut + xIn) / 2} ${Math.min(yOut, yIn) - 14} ${xIn} ${yIn}`;
+    `M ${xOut} ${yOut} Q ${(xOut + xIn) / 2} ${Math.min(yOut, yIn) - 12} ${xIn} ${yIn}`;
   return (
     <g fill="none" strokeLinecap="round">
-      {[ceja(214, 282, 160 + iOut + base, 158 + iIn + base), ceja(386, 318, 160 + dOut + base, 158 + dIn + base)].map((d, i) => (
+      {[ceja(220, 284, 186 + iOut + base, 182 + iIn + base), ceja(380, 316, 186 + dOut + base, 182 + dIn + base)].map((d, i) => (
         <g key={i}>
-          <path d={d} stroke="#000" strokeWidth={22} />
-          <path d={d} stroke={PELO} strokeWidth={12} />
+          <path d={d} stroke="#000" strokeWidth={20} />
+          <path d={d} stroke={PELO} strokeWidth={10} />
         </g>
       ))}
     </g>
