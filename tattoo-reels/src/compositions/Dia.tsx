@@ -40,12 +40,12 @@ const Sfx: React.FC<{ at: number; name: keyof typeof SFX_DUR }> = ({ at, name })
 );
 
 // ---------- Escena ----------
-const Visual: React.FC<{ escena: Escena; cierre: number }> = ({ escena, cierre }) => {
+const Visual: React.FC<{ escena: Escena; cierre: number; hablando: boolean }> = ({ escena, cierre, hablando }) => {
   const altoArea = ZONAS.visual.bottom - ZONAS.visual.top;
   if (escena.tipo === "greko") {
     return (
       <div style={{ position: "absolute", left: CX, top: ZONAS.visual.top, height: altoArea - 8 }}>
-        <Greko anim={escena.anim} altura={620} cierre={cierre} />
+        <Greko anim={escena.anim} altura={690} cierre={cierre} hablando={hablando} />
       </div>
     );
   }
@@ -57,7 +57,7 @@ const Visual: React.FC<{ escena: Escena; cierre: number }> = ({ escena, cierre }
   );
 };
 
-const EscenaView: React.FC<{ escena: EscenaT; i: number; total: number; ultima: boolean }> = ({ escena, i, total, ultima }) => {
+const EscenaView: React.FC<{ escena: EscenaT; i: number; total: number; ultima: boolean; words: Palabra[] }> = ({ escena, i, total, ultima, words }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const slide = i % 2 === 1; // alterna slide / zoom
@@ -86,6 +86,8 @@ const EscenaView: React.FC<{ escena: EscenaT; i: number; total: number; ultima: 
   }
 
   const global = escena.from + f;
+  const t = global / fps;
+  const hablando = words.some((w) => t >= w.start && t <= w.end + 0.03);
   const cierre = ultima ? spring({ frame: global - (total - CIERRE), fps, config: { damping: 14, stiffness: 90 } }) : 0;
 
   return (
@@ -97,7 +99,7 @@ const EscenaView: React.FC<{ escena: EscenaT; i: number; total: number; ultima: 
           opacity: op,
         }}
       >
-        <Visual escena={escena} cierre={cierre} />
+        <Visual escena={escena} cierre={cierre} hablando={hablando} />
       </AbsoluteFill>
       <Header texto={escena.header} inmediato={i === 0} />
     </AbsoluteFill>
@@ -152,7 +154,7 @@ export const Dia: React.FC<DiaProps> = ({ dia, debugSafeZones = false, words = [
 
       {escenas.map((e, i) => (
         <Sequence key={i} from={e.from} durationInFrames={e.dur} name={`${i + 1}. ${e.header}`}>
-          <EscenaView escena={e} i={i} total={total} ultima={i === escenas.length - 1} />
+          <EscenaView escena={e} i={i} total={total} ultima={i === escenas.length - 1} words={words} />
         </Sequence>
       ))}
 
