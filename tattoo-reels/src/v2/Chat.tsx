@@ -18,7 +18,7 @@ const Checks: React.FC = () => (
   </svg>
 );
 
-export const Chat: React.FC<{ texto: string; hora: string; nombre?: string; escribiendo?: number }> = ({ texto, hora, nombre = "Dani · cliente", escribiendo = 20 }) => {
+export const Chat: React.FC<{ texto: string; hora: string; nombre?: string; escribiendo?: number }> = ({ texto, hora, nombre = "Dani · cliente", escribiendo = 22 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const entrada = spring({ frame: f, fps, config: { damping: 14, stiffness: 160 } });

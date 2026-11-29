@@ -163,6 +163,66 @@ const sounds: Record<string, () => Float32Array> = {
       return neon + lp * 0.18 * (0.6 + 0.4 * Math.sin(TAU * 0.5 * t)) + sala;
     });
   },
+  // Palmadita sobre la piel: ráfaga de ruido por paso-banda ~1.4 kHz con caída rapidísima.
+  plas: () => {
+    const dur = 0.16;
+    let low = 0, band = 0;
+    return render(dur, (t) => {
+      const f = 2 * Math.sin((Math.PI * 1400) / SR);
+      const high = rnd() - low - 0.7 * band;
+      band += f * high;
+      low += f * band;
+      return (band * 0.8 + low * 0.25) * Math.exp(-t * 55) * Math.min(1, t / 0.001);
+    });
+  },
+  // Base musical lo-fi (100 bpm, 4 compases = 9.6 s, bucle exacto): piano eléctrico Am7-Fmaj7-C-G,
+  // bombo, caja suave con ruido, charles en corcheas y crujido de vinilo. Todo pasado por un paso-bajo.
+  musica: () => {
+    const bpm = 100, beat = 60 / bpm, compas = beat * 4, dur = compas * 4;
+    const hz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
+    const acordes = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 67]]; // Am7 Fmaj7 C G
+    const bajos = [45, 41, 36, 43];
+    const melodia: [number, number][] = [[0, 76], [1.5, 74], [2, 72], [3.5, 69], [4, 72], [6, 69], [8, 67], [9.5, 69], [10, 72], [12, 74], [13.5, 72], [14, 71]];
+    let lp = 0, lpRuido = 0;
+    return render(dur, (t) => {
+      const c = Math.floor(t / compas) % 4;
+      const tc = t - c * compas;
+      const tb = t % beat;
+      const nb = Math.floor(t / beat);
+      // piano eléctrico: acorde en el 1 y empuje en el "y" del 3
+      let ep = 0;
+      for (const golpe of [0, beat * 2.5]) {
+        const d = tc - golpe;
+        if (d < 0) continue;
+        const env = Math.exp(-d * 1.6) * Math.min(1, d / 0.01);
+        for (const m of acordes[c]) {
+          const f = hz(m);
+          ep += (Math.sin(TAU * f * d) + 0.3 * Math.sin(TAU * 2 * f * d) * Math.exp(-d * 4)) * env * 0.11;
+        }
+      }
+      ep *= 1 + 0.12 * Math.sin(TAU * 5 * t);
+      // melodía tipo campanita
+      let mel = 0;
+      for (const [b, m] of melodia) {
+        const d = t - b * beat;
+        if (d >= 0 && d < 1.6) mel += (Math.sin(TAU * hz(m) * d) + 0.2 * Math.sin(TAU * 3 * hz(m) * d)) * Math.exp(-d * 3.2) * Math.min(1, d / 0.004) * 0.12;
+      }
+      // bajo
+      const db = tc % (beat * 2);
+      const bajo = Math.sin(TAU * hz(bajos[c]) * db) * Math.exp(-db * 2.2) * Math.min(1, db / 0.01) * 0.32;
+      // bombo (1 y 3), caja (2 y 4), charles en corcheas
+      const kick = nb % 2 === 0 ? Math.sin(TAU * (50 + 90 * Math.exp(-tb * 30)) * tb) * Math.exp(-tb * 9) * 0.55 : 0;
+      const r = rnd();
+      lpRuido += 0.3 * (r - lpRuido);
+      const snare = nb % 2 === 1 ? (lpRuido * 0.7 + 0.15 * Math.sin(TAU * 190 * tb)) * Math.exp(-tb * 16) * 0.5 : 0;
+      const te = t % (beat / 2);
+      const hat = (r - lpRuido) * Math.exp(-te * 70) * 0.12;
+      const vinilo = Math.random() < 0.0004 ? (Math.random() - 0.5) * 0.4 : 0;
+      const mezcla = ep + mel + bajo + kick + snare + hat + vinilo + rnd() * 0.004;
+      lp += 0.32 * (mezcla - lp); // paso-bajo suave (sonido "lo-fi")
+      return lp;
+    });
+  },
   // Onda cuadrada grave (110 Hz) suavizada por un paso-bajo, 0.25 s.
   "buzz-error": () => {
     const dur = 0.25;

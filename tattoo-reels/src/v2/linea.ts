@@ -21,38 +21,68 @@ const tokens = (s: string) => s.split(/\s+/).map(norm).filter(Boolean);
 
 export const durChat = (texto: string) => 0.9 + Math.max(1.6, tokens(texto).length * 0.3);
 
-/** Busca la línea en la transcripción a partir de `desde` (tolerante a pequeñas diferencias). */
+const lev1 = (a: string, b: string) => {
+  // ¿distancia de edición ≤ 1?
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, e = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++e > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return e + (a.length - i) + (b.length - j) <= 1;
+};
+const igual = (a: string, b: string) =>
+  a === b || (a.length >= 4 && b.length >= 3 && (a.startsWith(b) || b.startsWith(a) || lev1(a, b)));
+
+/** Busca la línea en la transcripción a partir de `desde` (tolerante a "Greco/Greko", "finde/fin de"…). */
 const alinear = (words: Palabra[], texto: string, desde: number): [number, number] | null => {
   const t = tokens(texto);
   const w = words.map((x) => norm(x.text));
+  const n = Math.min(5, t.length);
   let mejor = -1;
   let mejorScore = 0;
-  for (let i = desde; i < Math.min(words.length, desde + 60); i++) {
-    let score = 0;
-    for (let k = 0; k < Math.min(4, t.length); k++) if (w[i + k] === t[k]) score++;
-    if (score > mejorScore) {
-      mejorScore = score;
-      mejor = i;
+  for (let i = desde; i < Math.min(words.length, desde + 80); i++) {
+    if (!igual(w[i], t[0]) && !(t.length > 1 && igual(w[i], t[1]))) continue;
+    // coincidencias en orden de las n primeras palabras dentro de una ventana
+    let score = 0, k = 0;
+    for (let x = i; x < Math.min(words.length, i + n + 3) && k < n; x++) {
+      for (let y = k; y < n; y++) if (igual(w[x], t[y])) { score++; k = y + 1; break; }
     }
-    if (score === Math.min(4, t.length)) break;
+    if (score > mejorScore) { mejorScore = score; mejor = i; }
+    if (score === n) break;
   }
   if (mejor < 0 || mejorScore < Math.min(2, t.length)) return null;
-  // fin: última coincidencia de las 3 últimas palabras dentro de una ventana razonable
-  const fin = Math.min(words.length - 1, mejor + t.length - 1 + 3);
-  let j = mejor + t.length - 1;
-  for (let k = mejor + t.length - 4; k <= fin; k++) if (k >= 0 && w[k] === t[t.length - 1]) j = k;
-  return [mejor, Math.min(j, words.length - 1)];
+  // fin: última aparición de la última palabra cerca de donde debería acabar
+  const ult = t[t.length - 1];
+  let j = Math.min(words.length - 1, mejor + t.length - 1);
+  for (let k = Math.max(mejor, mejor + t.length - 4); k <= Math.min(words.length - 1, mejor + t.length + 3); k++) if (igual(w[k], ult)) j = k;
+  return [mejor, j];
 };
 
-export const calcularLinea = (segs: Segmento[], voz: Palabra[] | null) => {
+export const ESCRIBE = 22; // frames de "escribiendo…" antes de la burbuja (y de la voz del cliente)
+
+export const calcularLinea = (segs: Segmento[], voz: Palabra[] | null, vozCliente: Palabra[] | null = null) => {
   let t = 0;
   let ptr = 0;
+  let ptrC = 0;
   const out: SegT[] = [];
   for (const s of segs) {
     if (s.tipo === "CHAT") {
-      const d = durChat(s.texto);
-      out.push({ ...s, from: Math.round(t * FPS), dur: Math.round(d * FPS), palabras: [] });
-      t += d;
+      const al = vozCliente ? alinear(vozCliente, s.texto, ptrC) : null;
+      if (vozCliente && al) {
+        const [i, j] = al;
+        ptrC = j + 1;
+        const inicio = Math.max(0, vozCliente[i].start - 0.06);
+        const fin = vozCliente[j].end + 0.2;
+        const d = Math.max(durChat(s.texto), ESCRIBE / FPS + (fin - inicio) + 0.45);
+        out.push({ ...s, from: Math.round(t * FPS), dur: Math.round(d * FPS), clip: { inicio, fin }, palabras: [] });
+        t += d;
+      } else {
+        const d = durChat(s.texto);
+        out.push({ ...s, from: Math.round(t * FPS), dur: Math.round(d * FPS), palabras: [] });
+        t += d;
+      }
       continue;
     }
     const al = voz ? alinear(voz, s.texto, ptr) : null;

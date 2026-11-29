@@ -12,25 +12,35 @@ import { bloquesCaptions } from "../lib/timing";
 import { Chat } from "./Chat";
 import { DIAS_V2, type DiaV2 } from "./datos";
 import { Escena3D, RUTAS_3D } from "./Escena3D";
-import { FPS, calcularLinea, type Palabra, type SegT } from "./linea";
+import { ESCRIBE, FPS, calcularLinea, type Palabra, type SegT } from "./linea";
 
-export type ReelProps = { dia: DiaV2["id"]; voz?: Palabra[] | null; audio?: string | null };
+export type ReelProps = {
+  dia: DiaV2["id"];
+  voz?: Palabra[] | null;
+  audio?: string | null;
+  vozCliente?: Palabra[] | null;
+  audioCliente?: string | null;
+};
+
+const cargar = async (base: string) => {
+  try {
+    const r = await fetch(staticFile(`voz2/${base}.json`));
+    if (r.ok) return { voz: (await r.json()) as Palabra[], audio: `voz2/${base}.wav` };
+  } catch {
+    // sin voz: previsualización
+  }
+  return { voz: null, audio: null };
+};
 
 /** Si existe public/voz2/diaN.json (timestamps de la voz del usuario) se usa; si no, previsualización. */
 export const metadataReel: CalculateMetadataFunction<ReelProps> = async ({ props }) => {
-  let voz: Palabra[] | null = null;
-  let audio: string | null = null;
-  try {
-    const r = await fetch(staticFile(`voz2/${props.dia}.json`));
-    if (r.ok) {
-      voz = await r.json();
-      audio = `voz2/${props.dia}.wav`;
-    }
-  } catch {
-    voz = null;
-  }
-  const { total } = calcularLinea(DIAS_V2[props.dia].segmentos, voz);
-  return { durationInFrames: total, props: { ...props, voz, audio } };
+  const greko = await cargar(props.dia);
+  const dani = await cargar(`${props.dia}-dani`);
+  const { total } = calcularLinea(DIAS_V2[props.dia].segmentos, greko.voz, dani.voz);
+  return {
+    durationInFrames: total,
+    props: { ...props, voz: greko.voz, audio: greko.audio, vozCliente: dani.voz, audioCliente: dani.audio },
+  };
 };
 
 const AMBIENTE: Record<string, string> = { estudio: "ambiente-estudio", "bano-noche": "agua", "bano-manana": "agua", dormitorio: "noche" };
@@ -90,11 +100,22 @@ const Sfx: React.FC<{ at: number; name: string; dur?: number; vol?: number }> = 
   </Sequence>
 );
 
-export const Reel: React.FC<ReelProps> = ({ dia, voz = null, audio = null }) => {
+export const Reel: React.FC<ReelProps> = ({ dia, voz = null, audio = null, vozCliente = null, audioCliente = null }) => {
   const frame = useCurrentFrame();
   const { durationInFrames: total } = useVideoConfig();
   const cfg = DIAS_V2[dia];
-  const { segmentos } = calcularLinea(cfg.segmentos, voz);
+  const { segmentos } = calcularLinea(cfg.segmentos, voz, vozCliente);
+  // tramos con voz (frames absolutos) para bajar la música debajo
+  const tramosVoz = segmentos.flatMap((s) => {
+    if (s.tipo === "G") return s.palabras.length ? [[s.from + s.palabras[0].start * FPS, s.from + s.palabras[s.palabras.length - 1].end * FPS]] : [];
+    return s.clip && audioCliente ? [[s.from + ESCRIBE, s.from + ESCRIBE + (s.clip.fin - s.clip.inicio) * FPS]] : [];
+  });
+  const volMusica = (f: number) => {
+    const cerca = Math.min(...tramosVoz.map(([a, b]) => (f < a ? a - f : f > b ? f - b : 0)), 99);
+    const base = interpolate(cerca, [0, 8], [0.035, 0.085], { extrapolateRight: "clamp" });
+    const fade = interpolate(f, [0, 12, total - 24, total - 1], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    return base * fade;
+  };
   const actual = segmentos.find((s) => frame >= s.from && frame < s.from + s.dur) ?? segmentos[segmentos.length - 1];
   const tRel = (frame - actual.from) / FPS;
   const hablando = actual.tipo === "G" && actual.palabras.some((p) => tRel >= p.start && tRel <= p.end + 0.04);
@@ -115,8 +136,17 @@ export const Reel: React.FC<ReelProps> = ({ dia, voz = null, audio = null }) => 
             {s.tipo === "G" && s.clip && audio && (
               <Audio src={staticFile(audio)} trimBefore={Math.round(s.clip.inicio * FPS)} trimAfter={Math.round(s.clip.fin * FPS)} />
             )}
-            {s.tipo === "CHAT" && <Sfx at={22} name="notificacion" vol={0.35} />}
-            {s.tipo === "CHAT" && <Sfx at={0} name="tecleo" dur={22} vol={0.25} />}
+            {s.tipo === "CHAT" && <Sfx at={ESCRIBE} name="notificacion" vol={0.35} />}
+            {s.tipo === "CHAT" && <Sfx at={0} name="tecleo" dur={ESCRIBE} vol={0.25} />}
+            {s.tipo === "CHAT" && s.clip && audioCliente && (
+              <Sequence from={ESCRIBE + 4} layout="none">
+                <Audio src={staticFile(audioCliente)} trimBefore={Math.round(s.clip.inicio * FPS)} trimAfter={Math.round(s.clip.fin * FPS)} volume={0.92} />
+              </Sequence>
+            )}
+            {s.plano.palmaditas &&
+              Array.from({ length: Math.floor(s.dur / 7.48) }, (_, k) => Math.round((k + 1) * 7.48)).map((at) => (
+                <Sfx key={`p${at}`} at={at} name="plas" dur={6} vol={0.22} />
+              ))}
           </Sequence>
         ))}
       </Precarga>
@@ -126,6 +156,8 @@ export const Reel: React.FC<ReelProps> = ({ dia, voz = null, audio = null }) => 
           <Audio src={staticFile(`sfx/${AMBIENTE[s.plano.set]}.wav`)} volume={s.plano.set.startsWith("bano") && !s.plano.agua ? 0.05 : 0.14} loop />
         </Sequence>
       ))}
+      {/* base musical lo-fi sintetizada, se agacha bajo las voces */}
+      <Audio src={staticFile("sfx/musica.wav")} loop volume={volMusica} />
       {cortes.map((c) => (
         <Sfx key={c} at={c} name="whoosh" dur={16} />
       ))}
