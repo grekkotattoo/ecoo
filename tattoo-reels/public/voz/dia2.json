@@ -1,0 +1,607 @@
+[
+ {
+  "text": "Día",
+  "start": 0.15,
+  "end": 0.359
+ },
+ {
+  "text": "2.",
+  "start": 0.405,
+  "end": 0.73
+ },
+ {
+  "text": "Te",
+  "start": 0.916,
+  "end": 1.009
+ },
+ {
+  "text": "miras",
+  "start": 1.056,
+  "end": 1.241
+ },
+ {
+  "text": "el",
+  "start": 1.299,
+  "end": 1.346
+ },
+ {
+  "text": "tatuaje",
+  "start": 1.392,
+  "end": 1.752
+ },
+ {
+  "text": "y",
+  "start": 1.775,
+  "end": 1.81
+ },
+ {
+  "text": "piensas:",
+  "start": 1.857,
+  "end": 2.391
+ },
+ {
+  "text": "¿qué",
+  "start": 2.414,
+  "end": 2.635
+ },
+ {
+  "text": "cojones",
+  "start": 2.681,
+  "end": 3.018
+ },
+ {
+  "text": "me",
+  "start": 3.052,
+  "end": 3.111
+ },
+ {
+  "text": "han",
+  "start": 3.134,
+  "end": 3.203
+ },
+ {
+  "text": "hecho?",
+  "start": 3.238,
+  "end": 3.575
+ },
+ {
+  "text": "Está",
+  "start": 3.633,
+  "end": 3.865
+ },
+ {
+  "text": "apagado,",
+  "start": 3.888,
+  "end": 4.341
+ },
+ {
+  "text": "turbio",
+  "start": 4.388,
+  "end": 4.794
+ },
+ {
+  "text": "y",
+  "start": 4.864,
+  "end": 4.922
+ },
+ {
+  "text": "feo",
+  "start": 4.98,
+  "end": 5.107
+ },
+ {
+  "text": "de",
+  "start": 5.142,
+  "end": 5.2
+ },
+ {
+  "text": "narices.",
+  "start": 5.235,
+  "end": 5.781
+ },
+ {
+  "text": "Pues",
+  "start": 5.885,
+  "end": 6.059
+ },
+ {
+  "text": "es",
+  "start": 6.118,
+  "end": 6.176
+ },
+ {
+  "text": "buena",
+  "start": 6.21,
+  "end": 6.373
+ },
+ {
+  "text": "señal.",
+  "start": 6.408,
+  "end": 6.837
+ },
+ {
+  "text": "Se",
+  "start": 7,
+  "end": 7.104
+ },
+ {
+  "text": "está",
+  "start": 7.128,
+  "end": 7.267
+ },
+ {
+  "text": "formando",
+  "start": 7.325,
+  "end": 7.65
+ },
+ {
+  "text": "una",
+  "start": 7.673,
+  "end": 7.789
+ },
+ {
+  "text": "capa",
+  "start": 7.836,
+  "end": 8.01
+ },
+ {
+  "text": "fina",
+  "start": 8.056,
+  "end": 8.335
+ },
+ {
+  "text": "que",
+  "start": 8.556,
+  "end": 8.66
+ },
+ {
+  "text": "lo",
+  "start": 8.695,
+  "end": 8.765
+ },
+ {
+  "text": "protege",
+  "start": 8.799,
+  "end": 9.101
+ },
+ {
+  "text": "mientras",
+  "start": 9.136,
+  "end": 9.426
+ },
+ {
+  "text": "cura.",
+  "start": 9.473,
+  "end": 9.891
+ },
+ {
+  "text": "Por",
+  "start": 10.111,
+  "end": 10.274
+ },
+ {
+  "text": "eso",
+  "start": 10.32,
+  "end": 10.471
+ },
+ {
+  "text": "lo",
+  "start": 10.518,
+  "end": 10.599
+ },
+ {
+  "text": "ves",
+  "start": 10.645,
+  "end": 10.75
+ },
+ {
+  "text": "sin",
+  "start": 10.773,
+  "end": 10.889
+ },
+ {
+  "text": "brillo",
+  "start": 10.936,
+  "end": 11.238
+ },
+ {
+  "text": "y",
+  "start": 11.4,
+  "end": 11.458
+ },
+ {
+  "text": "la",
+  "start": 11.516,
+  "end": 11.574
+ },
+ {
+  "text": "piel",
+  "start": 11.621,
+  "end": 11.772
+ },
+ {
+  "text": "te",
+  "start": 11.83,
+  "end": 11.888
+ },
+ {
+  "text": "tira.",
+  "start": 11.934,
+  "end": 12.329
+ },
+ {
+  "text": "Los",
+  "start": 12.55,
+  "end": 12.689
+ },
+ {
+  "text": "colores",
+  "start": 12.747,
+  "end": 13.026
+ },
+ {
+  "text": "vuelven,",
+  "start": 13.061,
+  "end": 13.409
+ },
+ {
+  "text": "te",
+  "start": 13.455,
+  "end": 13.548
+ },
+ {
+  "text": "lo",
+  "start": 13.583,
+  "end": 13.641
+ },
+ {
+  "text": "prometo.",
+  "start": 13.676,
+  "end": 14.164
+ },
+ {
+  "text": "El",
+  "start": 14.303,
+  "end": 14.419
+ },
+ {
+  "text": "error",
+  "start": 14.465,
+  "end": 14.64
+ },
+ {
+  "text": "del",
+  "start": 14.686,
+  "end": 14.802
+ },
+ {
+  "text": "día",
+  "start": 14.837,
+  "end": 14.976
+ },
+ {
+  "text": "2",
+  "start": 15.011,
+  "end": 15.243
+ },
+ {
+  "text": "es",
+  "start": 15.406,
+  "end": 15.615
+ },
+ {
+  "text": "ahogarlo",
+  "start": 15.673,
+  "end": 16.149
+ },
+ {
+  "text": "en",
+  "start": 16.253,
+  "end": 16.393
+ },
+ {
+  "text": "crema",
+  "start": 16.474,
+  "end": 16.834
+ },
+ {
+  "text": "como",
+  "start": 16.904,
+  "end": 17.113
+ },
+ {
+  "text": "una",
+  "start": 17.147,
+  "end": 17.263
+ },
+ {
+  "text": "croqueta",
+  "start": 17.298,
+  "end": 17.623
+ },
+ {
+  "text": "en",
+  "start": 17.647,
+  "end": 17.693
+ },
+ {
+  "text": "aceite.",
+  "start": 17.751,
+  "end": 18.227
+ },
+ {
+  "text": "La",
+  "start": 18.448,
+  "end": 18.552
+ },
+ {
+  "text": "piel",
+  "start": 18.599,
+  "end": 18.831
+ },
+ {
+  "text": "necesita",
+  "start": 18.97,
+  "end": 19.365
+ },
+ {
+  "text": "respirar:",
+  "start": 19.423,
+  "end": 20.05
+ },
+ {
+  "text": "capa",
+  "start": 20.305,
+  "end": 20.526
+ },
+ {
+  "text": "fina,",
+  "start": 20.572,
+  "end": 20.979
+ },
+ {
+  "text": "y",
+  "start": 21.141,
+  "end": 21.199
+ },
+ {
+  "text": "olvídate",
+  "start": 21.257,
+  "end": 21.675
+ },
+ {
+  "text": "del",
+  "start": 21.71,
+  "end": 21.826
+ },
+ {
+  "text": "sol,",
+  "start": 21.884,
+  "end": 22.221
+ },
+ {
+  "text": "la",
+  "start": 22.36,
+  "end": 22.465
+ },
+ {
+  "text": "piscina",
+  "start": 22.511,
+  "end": 22.906
+ },
+ {
+  "text": "y",
+  "start": 22.987,
+  "end": 23.045
+ },
+ {
+  "text": "la",
+  "start": 23.103,
+  "end": 23.161
+ },
+ {
+  "text": "playa,",
+  "start": 23.208,
+  "end": 23.603
+ },
+ {
+  "text": "que",
+  "start": 23.672,
+  "end": 23.765
+ },
+ {
+  "text": "te",
+  "start": 23.811,
+  "end": 23.87
+ },
+ {
+  "text": "conozco.",
+  "start": 23.916,
+  "end": 24.427
+ },
+ {
+  "text": "Eso",
+  "start": 24.682,
+  "end": 24.891
+ },
+ {
+  "text": "sí:",
+  "start": 24.938,
+  "end": 25.274
+ },
+ {
+  "text": "si",
+  "start": 25.623,
+  "end": 25.762
+ },
+ {
+  "text": "la",
+  "start": 25.82,
+  "end": 25.878
+ },
+ {
+  "text": "rojez",
+  "start": 25.936,
+  "end": 26.308
+ },
+ {
+  "text": "crece,",
+  "start": 26.389,
+  "end": 26.83
+ },
+ {
+  "text": "sale",
+  "start": 26.935,
+  "end": 27.167
+ },
+ {
+  "text": "pus",
+  "start": 27.202,
+  "end": 27.503
+ },
+ {
+  "text": "o",
+  "start": 27.608,
+  "end": 27.666
+ },
+ {
+  "text": "tienes",
+  "start": 27.712,
+  "end": 27.956
+ },
+ {
+  "text": "fiebre,",
+  "start": 28.003,
+  "end": 28.386
+ },
+ {
+  "text": "al",
+  "start": 28.444,
+  "end": 28.56
+ },
+ {
+  "text": "médico,",
+  "start": 28.606,
+  "end": 29.024
+ },
+ {
+  "text": "no",
+  "start": 29.129,
+  "end": 29.21
+ },
+ {
+  "text": "a",
+  "start": 29.233,
+  "end": 29.257
+ },
+ {
+  "text": "TikTok.",
+  "start": 29.315,
+  "end": 29.791
+ },
+ {
+  "text": "Pero",
+  "start": 29.953,
+  "end": 30.139
+ },
+ {
+  "text": "lo",
+  "start": 30.162,
+  "end": 30.232
+ },
+ {
+  "text": "peor",
+  "start": 30.278,
+  "end": 30.476
+ },
+ {
+  "text": "llega",
+  "start": 30.51,
+  "end": 30.696
+ },
+ {
+  "text": "mañana.",
+  "start": 30.731,
+  "end": 31.172
+ },
+ {
+  "text": "El",
+  "start": 31.277,
+  "end": 31.439
+ },
+ {
+  "text": "día",
+  "start": 31.486,
+  "end": 31.613
+ },
+ {
+  "text": "3",
+  "start": 31.66,
+  "end": 31.973
+ },
+ {
+  "text": "viene",
+  "start": 32.055,
+  "end": 32.298
+ },
+ {
+  "text": "el",
+  "start": 32.322,
+  "end": 32.368
+ },
+ {
+  "text": "error",
+  "start": 32.426,
+  "end": 32.716
+ },
+ {
+  "text": "que",
+  "start": 32.774,
+  "end": 32.844
+ },
+ {
+  "text": "se",
+  "start": 32.879,
+  "end": 32.948
+ },
+ {
+  "text": "carga",
+  "start": 32.995,
+  "end": 33.239
+ },
+ {
+  "text": "más",
+  "start": 33.285,
+  "end": 33.413
+ },
+ {
+  "text": "tatuajes.",
+  "start": 33.459,
+  "end": 34.051
+ },
+ {
+  "text": "¿Quieres",
+  "start": 34.133,
+  "end": 34.527
+ },
+ {
+  "text": "saber",
+  "start": 34.551,
+  "end": 34.794
+ },
+ {
+  "text": "cuál?",
+  "start": 34.853,
+  "end": 35.259
+ },
+ {
+  "text": "Comenta",
+  "start": 35.445,
+  "end": 35.816
+ },
+ {
+  "text": "3.",
+  "start": 35.863,
+  "end": 36.373
+ }
+]
