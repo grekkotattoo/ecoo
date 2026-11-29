@@ -145,7 +145,7 @@ export const Dia: React.FC<DiaProps> = ({ dia, debugSafeZones = false, words = [
   const cfg = DIAS[dia];
   const escenas = calcularEscenas(cfg.escenas, words, total);
   const bloques = bloquesCaptions(words);
-  const flash = interpolate(frame, [0, 3], [0.55, 0], { extrapolateRight: "clamp" });
+  const flash = interpolate(frame, [0, 1, 4], [0, 0.6, 0], { extrapolateRight: "clamp" }); // frame 0 limpio (portada)
 
   return (
     <AbsoluteFill style={{ background: cfg.color, overflow: "hidden" }}>
