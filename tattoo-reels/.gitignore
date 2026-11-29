@@ -6,3 +6,5 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 .voz-raw/
+public/3d/
+.assets-cache/
