@@ -97,8 +97,8 @@ const Gorra: React.FC = () => (
 
 // ---------------------------------------------------------------- Ojos (achinados, con emociones)
 const OJO = [
-  { cx: 256, cy: 220, dir: -1 },
-  { cx: 344, cy: 220, dir: 1 },
+  { cx: 256, cy: 220 },
+  { cx: 344, cy: 220 },
 ];
 
 export const Ojos: React.FC<{ exp: Expresion }> = ({ exp }) => {
@@ -107,19 +107,14 @@ export const Ojos: React.FC<{ exp: Expresion }> = ({ exp }) => {
   const h = exp.ojos === "abiertos" ? 40 : 26; // alto del párpado superior: ojo rasgado
   return (
     <g>
-      {OJO.map(({ cx, cy, dir }, i) => {
+      {OJO.map(({ cx, cy }, i) => {
         const cerradoFeliz = exp.ojos === "risa" || (exp.ojos === "guino" && i === 1);
         const lid = exp.parpado;
-        // patas de gallo: siempre, le dan la cara simpática
-        const arrugas = (
-          <path d={`M ${cx + dir * (w + 6)} ${cy + 4} q ${dir * 10} 2 ${dir * 16} -6 M ${cx + dir * (w + 4)} ${cy + 12} q ${dir * 10} 4 ${dir * 16} 2`} fill="none" stroke="#B5694A" strokeWidth={3.5} strokeLinecap="round" />
-        );
         if (cerradoFeliz || lid > 0.8) {
           // ojo cerrado: arco feliz (^) en risa/guiño, línea suave en parpadeo
           const curva = cerradoFeliz ? cy - 16 : cy + 8;
           return (
             <g key={i}>
-              {arrugas}
               <path d={`M ${cx - w} ${cy + 2} Q ${cx} ${curva} ${cx + w} ${cy + 2}`} fill="none" stroke="#000" strokeWidth={8} strokeLinecap="round" />
             </g>
           );
@@ -131,7 +126,6 @@ export const Ojos: React.FC<{ exp: Expresion }> = ({ exp }) => {
         const iris = exp.ojos === "abiertos" ? 10 : 13;
         return (
           <g key={i}>
-            {arrugas}
             <path d={forma} fill="#fff" />
             <clipPath id={`${uid}-ojo-${i}`}>
               <path d={forma} />
