@@ -1,1 +1,2 @@
 {"ts": "2026-11-30T01:45:49+00:00", "episode": "EP001", "action": "APPROVE", "feedback": "Aprobado por el usuario: 'Apruebo todo' (2026-11-30)", "by": "cli", "proposal_hash": "250fcc42361f209e"}
+{"ts": "2026-11-30T01:51:36+00:00", "episode": "EP002", "action": "CHANGE_IMAGES", "feedback": "Quitar la mesa en primer plano de la furgoneta: tapa al GPS. Personajes más visibles.", "by": "cli", "proposal_hash": "beef345b2fd1f9ac"}

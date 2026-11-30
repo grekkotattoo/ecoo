@@ -4,10 +4,10 @@
   "idea_id": "I0001",
   "title": "Las palomas sindicadas",
   "question": "¿Qué pasaría si las palomas de ciudad se sindicaran?",
-  "status": "producing",
+  "status": "delivered",
   "test": false,
   "created": "2026-11-30T00:49:22+00:00",
-  "updated": "2026-11-30T01:47:16+00:00",
+  "updated": "2026-11-30T01:49:38+00:00",
   "phases": {
     "development": {
       "status": "done",
@@ -140,22 +140,44 @@
       "task": null
     },
     "render": {
-      "status": "running",
+      "status": "done",
       "attempts": 1,
       "pid": 263,
-      "started": "2026-11-30T01:47:16+00:00"
+      "started": "2026-11-30T01:47:16+00:00",
+      "finished": "2026-11-30T01:49:27+00:00",
+      "output_hash": "b9e3c5aa3a832bee",
+      "error": null,
+      "task": null
     },
     "master": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:49:27+00:00",
+      "finished": "2026-11-30T01:49:31+00:00",
+      "output_hash": "a2777dfdf378c055",
+      "error": null,
+      "task": null
     },
     "qa": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:49:31+00:00",
+      "finished": "2026-11-30T01:49:38+00:00",
+      "output_hash": "d268000b0ee5d99e",
+      "error": null,
+      "task": null
     },
     "delivery": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:49:38+00:00",
+      "finished": "2026-11-30T01:49:38+00:00",
+      "output_hash": "e6200a8e19125fbb",
+      "error": null,
+      "task": null
     }
   },
   "feedback": [

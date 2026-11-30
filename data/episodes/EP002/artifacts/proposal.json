@@ -1,0 +1,175 @@
+{
+  "episode": 2,
+  "id": "EP002",
+  "title": "El GPS con ansiedad",
+  "question": "¿Qué pasaría si tu GPS tuviera ansiedad?",
+  "summary": "A las tres de la mañana, Rubén reparte kebabs en una furgoneta. Su GPS empieza a dudar: 'gire a la derecha... o no, perdón, ¿te parece bien?'. Cada rotonda es una crisis. Rubén, harto, le hace terapia en marcha: respira, valida, pon límites. El GPS se cura, recupera la voz firme y anuncia su primera decisión autónoma: destino, casa de Lorena. 'Necesitas cerrar ciclos, Rubén.'",
+  "logline": "Un repartidor de madrugada cura la ansiedad de su GPS y el GPS, ya sano, lo lleva directo a casa de su ex.",
+  "humor_type": "absurdo",
+  "twist": "La terapia funciona demasiado bien: el GPS sano empieza a decidir la vida del conductor.",
+  "estimated_seconds": 29.7,
+  "humor": {
+    "overall": 7.17,
+    "passed": true,
+    "scores": {
+      "sorpresa": 7.0,
+      "absurdo": 8.0,
+      "satira": 6.0,
+      "remate": 8.0,
+      "ritmo": 7.0,
+      "originalidad": 7.0
+    },
+    "notes": "El giro (GPS curado que decide tu vida) cierra bien y el remate usa jerga de terapia contra el terapeuta. Mantener el plano de la rotonda muy corto y con cámara mareante."
+  },
+  "characters": [
+    {
+      "id": "gps",
+      "name": "GPS",
+      "role": "navegador con ansiedad que se cura demasiado",
+      "voice_hint": "voz neutra de navegador que se quiebra en nervios; luego firme y fría",
+      "version": 1
+    },
+    {
+      "id": "ruben",
+      "name": "Rubén",
+      "role": "repartidor quemado que hace de terapeuta",
+      "voice_hint": "hombre joven, cansado y sarcástico, castellano peninsular",
+      "version": 1
+    }
+  ],
+  "locations": [
+    {
+      "id": "furgoneta_noche",
+      "name": "Cabina de la furgoneta",
+      "description": "Interior de furgoneta destartalada: salpicadero con GPS enorme, ambientador de pino, bolsas de kebab, parabrisas con calle de neón.",
+      "version": 2
+    },
+    {
+      "id": "rotonda_noche",
+      "name": "Rotonda de neón",
+      "description": "Rotonda de polígono industrial con escultura absurda en el centro y señales que apuntan a todas partes.",
+      "version": 1
+    },
+    {
+      "id": "calle_lorena",
+      "name": "Portal de Lorena",
+      "description": "Calle residencial dormida; un portal con un neón rosa de corazón roto y una sola ventana encendida.",
+      "version": 1
+    }
+  ],
+  "script": [
+    {
+      "id": "l01",
+      "speaker": "narrador",
+      "text": "¿Qué pasaría si tu GPS tuviera ansiedad?"
+    },
+    {
+      "id": "l02",
+      "speaker": "gps",
+      "text": "Gire a la derecha. O no. Perdón. ¿Tú qué ves?"
+    },
+    {
+      "id": "l03",
+      "speaker": "gps",
+      "text": "Recalculando. Recalculando. Por favor, no me pongas una estrella."
+    },
+    {
+      "id": "l04",
+      "speaker": "ruben",
+      "text": "¡Llevamos cinco vueltas!"
+    },
+    {
+      "id": "l05",
+      "speaker": "ruben",
+      "text": "Respira. Tus rutas son válidas."
+    },
+    {
+      "id": "l06",
+      "speaker": "gps",
+      "text": "Nadie me había dicho eso."
+    },
+    {
+      "id": "l07",
+      "speaker": "gps",
+      "text": "Nuevo destino: casa de Lorena."
+    },
+    {
+      "id": "l08",
+      "speaker": "ruben",
+      "text": "¿Qué? ¡No!"
+    },
+    {
+      "id": "l09",
+      "speaker": "gps",
+      "text": "Necesitas cerrar ciclos, Rubén."
+    }
+  ],
+  "punchline": "Necesitas cerrar ciclos, Rubén.",
+  "images": [
+    {
+      "kind": "key_frame",
+      "shot": "s01",
+      "file": "key_s01.png",
+      "caption": "Cabina de noche: Rubén agotado, el GPS tiembla en el salpicadero."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s03",
+      "file": "key_s03.png",
+      "caption": "Órbita mareante: la furgoneta gira sin parar en la rotonda."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s05",
+      "file": "key_s05.png",
+      "caption": "El GPS se vuelve firme y elige destino; Rubén palidece."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s06",
+      "file": "key_s06.png",
+      "caption": "Furgoneta aparcada ante el portal; remate del GPS, Rubén se desmaya."
+    },
+    {
+      "kind": "character_sheet",
+      "character": "gps",
+      "file": "char_gps.png",
+      "caption": "GPS"
+    },
+    {
+      "kind": "character_sheet",
+      "character": "ruben",
+      "file": "char_ruben.png",
+      "caption": "Rubén"
+    },
+    {
+      "kind": "background",
+      "location": "furgoneta_noche",
+      "file": "bg_furgoneta_noche.png",
+      "caption": "Cabina de la furgoneta"
+    },
+    {
+      "kind": "background",
+      "location": "rotonda_noche",
+      "file": "bg_rotonda_noche.png",
+      "caption": "Rotonda de neón"
+    },
+    {
+      "kind": "background",
+      "location": "calle_lorena",
+      "file": "bg_calle_lorena.png",
+      "caption": "Portal de Lorena"
+    }
+  ],
+  "test": false,
+  "actions": [
+    "APROBAR",
+    "CAMBIAR IDEA",
+    "CAMBIAR IMÁGENES",
+    "CAMBIAR PERSONAJES",
+    "REVISAR GUION",
+    "REVISAR HUMOR",
+    "CANCELAR"
+  ],
+  "hash": "3566717e3d105c26"
+}

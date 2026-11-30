@@ -1,0 +1,77 @@
+{
+  "characters": [
+    {
+      "id": "gps",
+      "name": "GPS",
+      "role": "navegador con ansiedad que se cura demasiado",
+      "description": "Pantalla de GPS con patitas y bracitos, cara pixelada en la pantalla, antena temblorosa, carcasa negra con detalles azul neón.",
+      "reuse": null,
+      "voice_hint": "voz neutra de navegador que se quiebra en nervios; luego firme y fría",
+      "params": {
+        "body": "blob",
+        "head": "square",
+        "hair": "none",
+        "eyes": "wild",
+        "nose": "none",
+        "outfit": "uniform",
+        "species": "robot",
+        "skin": "#2b2d3a",
+        "hair_color": "#0d0d0d",
+        "top_color": "#1a1b24",
+        "bottom_color": "#1a1b24",
+        "accent_color": "#00d1ff",
+        "eye_color": "#00d1ff",
+        "height": 0.8,
+        "head_scale": 1.5,
+        "width": 1.0,
+        "accessories": [
+          "antenna"
+        ],
+        "seed": 37
+      }
+    },
+    {
+      "id": "ruben",
+      "name": "Rubén",
+      "role": "repartidor quemado que hace de terapeuta",
+      "description": "Repartidor flaco de treinta y pocos con ojeras, sudadera naranja de la empresa, gorra hacia atrás y auriculares al cuello.",
+      "reuse": null,
+      "voice_hint": "hombre joven, cansado y sarcástico, castellano peninsular",
+      "params": {
+        "body": "skinny",
+        "head": "long",
+        "hair": "spiky",
+        "eyes": "tired",
+        "nose": "long",
+        "outfit": "hoodie",
+        "species": "human",
+        "skin": "#e0a77f",
+        "hair_color": "#3a2a1a",
+        "top_color": "#ff6b00",
+        "bottom_color": "#2b3a55",
+        "accent_color": "#c6ff00",
+        "eye_color": "#3a2a1a",
+        "height": 1.15,
+        "head_scale": 1.3,
+        "width": 0.85,
+        "accessories": [
+          "cap",
+          "headphones"
+        ],
+        "seed": 41
+      }
+    }
+  ],
+  "library": {
+    "gps": {
+      "id": "gps",
+      "version": 1,
+      "hash": "4c0d937ae7eafc04"
+    },
+    "ruben": {
+      "id": "ruben",
+      "version": 1,
+      "hash": "f79185140c46a1dd"
+    }
+  }
+}

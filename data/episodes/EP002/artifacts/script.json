@@ -1,0 +1,96 @@
+{
+  "title": "El GPS con ansiedad",
+  "beats": [
+    {
+      "id": "b1",
+      "location": "furgoneta_noche",
+      "action": "Furgoneta de reparto a las tres de la mañana. El GPS parpadea nervioso en el salpicadero.",
+      "lines": [
+        {
+          "id": "l01",
+          "speaker": "narrador",
+          "text": "¿Qué pasaría si tu GPS tuviera ansiedad?",
+          "emotion": "neutral"
+        },
+        {
+          "id": "l02",
+          "speaker": "gps",
+          "text": "Gire a la derecha. O no. Perdón. ¿Tú qué ves?",
+          "emotion": "scared"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "location": "rotonda_noche",
+      "action": "La furgoneta da vueltas y vueltas a una rotonda de neón.",
+      "lines": [
+        {
+          "id": "l03",
+          "speaker": "gps",
+          "text": "Recalculando. Recalculando. Por favor, no me pongas una estrella.",
+          "emotion": "crazy"
+        },
+        {
+          "id": "l04",
+          "speaker": "ruben",
+          "text": "¡Llevamos cinco vueltas!",
+          "emotion": "angry"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "location": "furgoneta_noche",
+      "action": "Semáforo en rojo. Rubén coge el GPS con las dos manos, como un terapeuta.",
+      "lines": [
+        {
+          "id": "l05",
+          "speaker": "ruben",
+          "text": "Respira. Tus rutas son válidas.",
+          "emotion": "tired"
+        },
+        {
+          "id": "l06",
+          "speaker": "gps",
+          "text": "Nadie me había dicho eso.",
+          "emotion": "sad"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "location": "furgoneta_noche",
+      "action": "El GPS se ilumina, firme. Aparece en pantalla una casa con un corazón roto.",
+      "lines": [
+        {
+          "id": "l07",
+          "speaker": "gps",
+          "text": "Nuevo destino: casa de Lorena.",
+          "emotion": "smug"
+        },
+        {
+          "id": "l08",
+          "speaker": "ruben",
+          "text": "¿Qué? ¡No!",
+          "emotion": "scared"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "location": "calle_lorena",
+      "action": "El volante se bloquea solo. La furgoneta aparca frente a un portal.",
+      "lines": [
+        {
+          "id": "l09",
+          "speaker": "gps",
+          "text": "Necesitas cerrar ciclos, Rubén.",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ],
+  "punchline": "Necesitas cerrar ciclos, Rubén.",
+  "word_count": 50
+}

@@ -1,0 +1,225 @@
+{
+  "shots": [
+    {
+      "location": "furgoneta_noche",
+      "framing": "medium",
+      "camera": "push_in",
+      "transition": "fade",
+      "effects": [
+        "textPop"
+      ],
+      "text_pop": "¿QUÉ PASARÍA SI...?",
+      "actors": [
+        {
+          "character": "ruben",
+          "position": "left",
+          "facing": "right",
+          "actions": [
+            "idle",
+            "lookAt"
+          ],
+          "expression": "tired"
+        },
+        {
+          "character": "gps",
+          "position": "right",
+          "facing": "left",
+          "actions": [
+            "tremble"
+          ],
+          "expression": "scared"
+        }
+      ],
+      "lines": [
+        "l01"
+      ],
+      "seconds": 2.8,
+      "description": "Cabina de noche: Rubén agotado, el GPS tiembla en el salpicadero.",
+      "key_image": true
+    },
+    {
+      "location": "furgoneta_noche",
+      "framing": "close",
+      "camera": "handheld",
+      "transition": "cut",
+      "effects": [
+        "shake"
+      ],
+      "text_pop": "",
+      "actors": [
+        {
+          "character": "gps",
+          "position": "center",
+          "facing": "left",
+          "actions": [
+            "tremble",
+            "shrug",
+            "cower"
+          ],
+          "expression": "scared"
+        }
+      ],
+      "lines": [
+        "l02"
+      ],
+      "seconds": 3.6,
+      "description": "Primer plano del GPS dudando y pidiendo perdón.",
+      "key_image": false
+    },
+    {
+      "location": "rotonda_noche",
+      "framing": "wide",
+      "camera": "orbit_right",
+      "transition": "whip",
+      "effects": [
+        "speedlines",
+        "vignettePulse"
+      ],
+      "text_pop": "RECALCULANDO x5",
+      "actors": [
+        {
+          "character": "gps",
+          "position": "right",
+          "facing": "left",
+          "actions": [
+            "spin",
+            "tremble"
+          ],
+          "expression": "crazy"
+        },
+        {
+          "character": "ruben",
+          "position": "left",
+          "facing": "right",
+          "actions": [
+            "rage"
+          ],
+          "expression": "angry"
+        }
+      ],
+      "lines": [
+        "l03",
+        "l04"
+      ],
+      "seconds": 5.0,
+      "description": "Órbita mareante: la furgoneta gira sin parar en la rotonda.",
+      "key_image": true
+    },
+    {
+      "location": "furgoneta_noche",
+      "framing": "medium",
+      "camera": "rack_focus",
+      "transition": "cut",
+      "effects": [],
+      "text_pop": "",
+      "actors": [
+        {
+          "character": "ruben",
+          "position": "left",
+          "facing": "right",
+          "actions": [
+            "lean",
+            "talk",
+            "nod"
+          ],
+          "expression": "tired"
+        },
+        {
+          "character": "gps",
+          "position": "right",
+          "facing": "left",
+          "actions": [
+            "cower",
+            "nod"
+          ],
+          "expression": "sad"
+        }
+      ],
+      "lines": [
+        "l05",
+        "l06"
+      ],
+      "seconds": 4.0,
+      "description": "Sesión de terapia en el semáforo; el GPS llora en píxeles.",
+      "key_image": false
+    },
+    {
+      "location": "furgoneta_noche",
+      "framing": "close",
+      "camera": "vertigo",
+      "transition": "smash",
+      "effects": [
+        "flash",
+        "impact"
+      ],
+      "text_pop": "DESTINO: LORENA",
+      "actors": [
+        {
+          "character": "gps",
+          "position": "right",
+          "facing": "left",
+          "actions": [
+            "pop",
+            "point"
+          ],
+          "expression": "smug"
+        },
+        {
+          "character": "ruben",
+          "position": "left",
+          "facing": "right",
+          "actions": [
+            "take",
+            "tremble"
+          ],
+          "expression": "scared"
+        }
+      ],
+      "lines": [
+        "l07",
+        "l08"
+      ],
+      "seconds": 3.6,
+      "description": "El GPS se vuelve firme y elige destino; Rubén palidece.",
+      "key_image": true
+    },
+    {
+      "location": "calle_lorena",
+      "framing": "medium",
+      "camera": "crane_down",
+      "transition": "iris",
+      "effects": [
+        "vignettePulse"
+      ],
+      "text_pop": "",
+      "actors": [
+        {
+          "character": "gps",
+          "position": "right",
+          "facing": "left",
+          "actions": [
+            "talk",
+            "shrug"
+          ],
+          "expression": "smug"
+        },
+        {
+          "character": "ruben",
+          "position": "left",
+          "facing": "right",
+          "actions": [
+            "facepalm",
+            "faint"
+          ],
+          "expression": "sad"
+        }
+      ],
+      "lines": [
+        "l09"
+      ],
+      "seconds": 3.4,
+      "description": "Furgoneta aparcada ante el portal; remate del GPS, Rubén se desmaya.",
+      "key_image": true
+    }
+  ]
+}

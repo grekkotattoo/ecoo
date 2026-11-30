@@ -1,0 +1,14 @@
+{
+  "id": "ruben",
+  "versions": [
+    {
+      "version": 1,
+      "hash": "f79185140c46a1dd",
+      "created": "2026-11-30T01:50:46+00:00",
+      "name": "Rubén",
+      "episode": "EP002",
+      "preview": "characters/ruben/v001/preview_sheet.png"
+    }
+  ],
+  "approved": null
+}

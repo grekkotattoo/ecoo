@@ -4,46 +4,90 @@
   "idea_id": "I0002",
   "title": "El GPS con ansiedad",
   "question": "¿Qué pasaría si tu GPS tuviera ansiedad?",
-  "status": "waiting_assistant",
+  "status": "awaiting_approval",
   "test": false,
   "created": "2026-11-30T01:45:50+00:00",
-  "updated": "2026-11-30T01:45:50+00:00",
+  "updated": "2026-11-30T01:52:05+00:00",
   "phases": {
     "development": {
-      "status": "waiting",
-      "attempts": 1,
-      "pid": 172,
-      "started": "2026-11-30T01:45:50+00:00",
-      "task": "EP002-development-8a928bd0",
-      "error": null
+      "status": "done",
+      "attempts": 3,
+      "pid": 862,
+      "started": "2026-11-30T01:49:59+00:00",
+      "task": null,
+      "error": null,
+      "finished": "2026-11-30T01:49:59+00:00",
+      "output_hash": "1501d63c45d574a7"
     },
     "script": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 2,
+      "pid": 886,
+      "started": "2026-11-30T01:50:10+00:00",
+      "task": null,
+      "error": null,
+      "finished": "2026-11-30T01:50:10+00:00",
+      "output_hash": "55046cf5e8e3fbca"
     },
     "humor_review": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 2,
+      "pid": 917,
+      "started": "2026-11-30T01:50:21+00:00",
+      "task": null,
+      "error": null,
+      "finished": "2026-11-30T01:50:21+00:00",
+      "output_hash": "238592d601c87c5e"
     },
     "art_direction": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 3,
+      "pid": 2086,
+      "started": "2026-11-30T01:51:40+00:00",
+      "task": null,
+      "error": null,
+      "finished": "2026-11-30T01:51:40+00:00",
+      "output_hash": "ea992b3cd12283b7"
     },
     "characters": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 2,
+      "pid": 963,
+      "started": "2026-11-30T01:50:46+00:00",
+      "task": null,
+      "error": null,
+      "finished": "2026-11-30T01:50:46+00:00",
+      "output_hash": "4f3dffaf6910b5c5"
     },
     "storyboard": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 2,
+      "pid": 985,
+      "started": "2026-11-30T01:50:58+00:00",
+      "task": null,
+      "error": null,
+      "finished": "2026-11-30T01:50:58+00:00",
+      "output_hash": "85aef5a1cec6c243"
     },
     "base_images": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 2086,
+      "started": "2026-11-30T01:51:40+00:00",
+      "finished": "2026-11-30T01:52:05+00:00",
+      "output_hash": "2ec15ddd59a7e077",
+      "error": null,
+      "task": null
     },
     "proposal": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 2086,
+      "started": "2026-11-30T01:52:05+00:00",
+      "finished": "2026-11-30T01:52:05+00:00",
+      "output_hash": "4b1231cc8a984b34",
+      "error": null,
+      "task": null
     },
     "voice": {
       "status": "pending",
@@ -82,14 +126,29 @@
       "attempts": 0
     }
   },
-  "feedback": [],
+  "feedback": [
+    {
+      "scope": "images",
+      "text": "Quitar la mesa en primer plano de la furgoneta: tapa al GPS. Personajes más visibles.",
+      "by": "cli",
+      "ts": "2026-11-30T01:51:36+00:00"
+    }
+  ],
   "humor_revisions": 0,
   "approval": {
     "approved": false
   },
   "waiting": {
-    "type": "assistant",
-    "task": "EP002-development-8a928bd0"
+    "type": "approval"
   },
-  "history": []
+  "history": [
+    {
+      "ts": "2026-11-30T01:51:36+00:00",
+      "episode": "EP002",
+      "action": "CHANGE_IMAGES",
+      "feedback": "Quitar la mesa en primer plano de la furgoneta: tapa al GPS. Personajes más visibles.",
+      "by": "cli",
+      "proposal_hash": "beef345b2fd1f9ac"
+    }
+  ]
 }

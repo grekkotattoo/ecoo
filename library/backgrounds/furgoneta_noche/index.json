@@ -1,0 +1,20 @@
+{
+  "id": "furgoneta_noche",
+  "versions": [
+    {
+      "version": 1,
+      "hash": "d33be2f7941f55f5",
+      "created": "2026-11-30T01:50:37+00:00",
+      "name": "Cabina de la furgoneta",
+      "episode": "EP002"
+    },
+    {
+      "version": 2,
+      "hash": "772020a33c3c6845",
+      "created": "2026-11-30T01:51:40+00:00",
+      "name": "Cabina de la furgoneta",
+      "episode": "EP002"
+    }
+  ],
+  "approved": null
+}

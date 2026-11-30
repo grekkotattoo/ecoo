@@ -1,0 +1,70 @@
+{
+  "images": [
+    {
+      "kind": "key_frame",
+      "shot": "s01",
+      "file": "key_s01.png",
+      "caption": "Cabina de noche: Rubén agotado, el GPS tiembla en el salpicadero."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s03",
+      "file": "key_s03.png",
+      "caption": "Órbita mareante: la furgoneta gira sin parar en la rotonda."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s05",
+      "file": "key_s05.png",
+      "caption": "El GPS se vuelve firme y elige destino; Rubén palidece."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s06",
+      "file": "key_s06.png",
+      "caption": "Furgoneta aparcada ante el portal; remate del GPS, Rubén se desmaya."
+    },
+    {
+      "kind": "character_sheet",
+      "character": "gps",
+      "file": "char_gps.png",
+      "caption": "GPS"
+    },
+    {
+      "kind": "character_sheet",
+      "character": "ruben",
+      "file": "char_ruben.png",
+      "caption": "Rubén"
+    },
+    {
+      "kind": "background",
+      "location": "furgoneta_noche",
+      "file": "bg_furgoneta_noche.png",
+      "caption": "Cabina de la furgoneta"
+    },
+    {
+      "kind": "background",
+      "location": "rotonda_noche",
+      "file": "bg_rotonda_noche.png",
+      "caption": "Rotonda de neón"
+    },
+    {
+      "kind": "background",
+      "location": "calle_lorena",
+      "file": "bg_calle_lorena.png",
+      "caption": "Portal de Lorena"
+    }
+  ],
+  "estimated_seconds": 29.7,
+  "hashes": {
+    "key_s01.png": "d7bdb15c597236f6",
+    "key_s03.png": "befbe3c003dc538a",
+    "key_s05.png": "f9975d7e44a7cbfd",
+    "key_s06.png": "6248b9fd1f82d3b2",
+    "char_gps.png": "8a5c20351d227a20",
+    "char_ruben.png": "65bedf55b8fb2bab",
+    "bg_furgoneta_noche.png": "de0e39615302fd5f",
+    "bg_rotonda_noche.png": "08318207533fb034",
+    "bg_calle_lorena.png": "5a4707dcbf5248ec"
+  }
+}

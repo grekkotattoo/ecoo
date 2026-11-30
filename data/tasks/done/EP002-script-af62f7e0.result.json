@@ -1,0 +1,81 @@
+{
+  "title": "El GPS con ansiedad",
+  "punchline": "Necesitas cerrar ciclos, Rubén.",
+  "beats": [
+    {
+      "location": "furgoneta_noche",
+      "action": "Furgoneta de reparto a las tres de la mañana. El GPS parpadea nervioso en el salpicadero.",
+      "lines": [
+        {
+          "speaker": "narrador",
+          "text": "¿Qué pasaría si tu GPS tuviera ansiedad?",
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "gps",
+          "text": "Gire a la derecha. O no. Perdón. ¿Tú qué ves?",
+          "emotion": "scared"
+        }
+      ]
+    },
+    {
+      "location": "rotonda_noche",
+      "action": "La furgoneta da vueltas y vueltas a una rotonda de neón.",
+      "lines": [
+        {
+          "speaker": "gps",
+          "text": "Recalculando. Recalculando. Por favor, no me pongas una estrella.",
+          "emotion": "crazy"
+        },
+        {
+          "speaker": "ruben",
+          "text": "¡Llevamos cinco vueltas!",
+          "emotion": "angry"
+        }
+      ]
+    },
+    {
+      "location": "furgoneta_noche",
+      "action": "Semáforo en rojo. Rubén coge el GPS con las dos manos, como un terapeuta.",
+      "lines": [
+        {
+          "speaker": "ruben",
+          "text": "Respira. Tus rutas son válidas.",
+          "emotion": "tired"
+        },
+        {
+          "speaker": "gps",
+          "text": "Nadie me había dicho eso.",
+          "emotion": "sad"
+        }
+      ]
+    },
+    {
+      "location": "furgoneta_noche",
+      "action": "El GPS se ilumina, firme. Aparece en pantalla una casa con un corazón roto.",
+      "lines": [
+        {
+          "speaker": "gps",
+          "text": "Nuevo destino: casa de Lorena.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "ruben",
+          "text": "¿Qué? ¡No!",
+          "emotion": "scared"
+        }
+      ]
+    },
+    {
+      "location": "calle_lorena",
+      "action": "El volante se bloquea solo. La furgoneta aparca frente a un portal.",
+      "lines": [
+        {
+          "speaker": "gps",
+          "text": "Necesitas cerrar ciclos, Rubén.",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ]
+}

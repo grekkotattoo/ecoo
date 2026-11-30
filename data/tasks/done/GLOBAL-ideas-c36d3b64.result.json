@@ -1,0 +1,64 @@
+{
+  "ideas": [
+    {
+      "title": "Hacienda devuelve con intereses emocionales",
+      "question": "¿Qué pasaría si Hacienda te devolviera el dinero en abrazos?",
+      "premise": "Un autónomo recibe su devolución del IRPF en forma de funcionario que viene a abrazarle a casa. No acepta transferencias, solo contacto físico tasado al céntimo.",
+      "humor_type": "satírico",
+      "twist": "Le sale a pagar: el funcionario le reclama 340 euros en abrazos que le dio de más en 2023.",
+      "tags": [
+        "burocracia",
+        "impuestos",
+        "autónomos"
+      ]
+    },
+    {
+      "title": "El ascensor que cobra peaje",
+      "question": "¿Qué pasaría si el ascensor de tu edificio se privatizara?",
+      "premise": "La comunidad vende el ascensor a un fondo de inversión y ahora cada planta cuesta un euro. La señora del quinto se arruina y el del primero se hace rico vendiendo el acceso a su escalera.",
+      "humor_type": "satírico",
+      "twist": "El fondo compra también la escalera y la abuela del quinto acaba viviendo en el ascensor, que le sale más barato que bajar.",
+      "tags": [
+        "vivienda",
+        "comunidad",
+        "capitalismo"
+      ]
+    },
+    {
+      "title": "Tu sombra pide la baja",
+      "question": "¿Qué pasaría si tu sombra pidiera la baja por estrés?",
+      "premise": "Una oficinista se despierta sin sombra: le ha dejado un parte médico en la mesita. Sin sombra, nadie se cree que exista y le niegan hasta el café en la máquina.",
+      "humor_type": "surrealista",
+      "twist": "Contrata una sombra de ETT, que resulta ser mucho más alta y trabajadora, y su jefe asciende a la sombra.",
+      "tags": [
+        "trabajo",
+        "oficina",
+        "identidad"
+      ]
+    },
+    {
+      "title": "El tupper que sabe demasiado",
+      "question": "¿Qué pasaría si los tuppers recordaran todo lo que han guardado?",
+      "premise": "Un tupper de la oficina empieza a narrar en voz alta la historia completa de cada lentejas que ha contenido. Los compañeros descubren quién roba la comida ajena.",
+      "humor_type": "ironía",
+      "twist": "El ladrón es el propio tupper, que se come lo que guarda por las noches.",
+      "tags": [
+        "oficina",
+        "comida",
+        "misterio"
+      ]
+    },
+    {
+      "title": "Bares con derecho de admisión inverso",
+      "question": "¿Qué pasaría si los bares eligieran a sus clientes por entrevista de trabajo?",
+      "premise": "Para tomarte una caña tienes que pasar un proceso de selección con tres rondas y dinámica de grupo. Los camareros piden carta de recomendación de tu último bar.",
+      "humor_type": "absurdo",
+      "twist": "El protagonista supera todas las fases y le ofrecen la caña en prácticas, sin alcohol y sin remunerar.",
+      "tags": [
+        "bar",
+        "trabajo",
+        "noche"
+      ]
+    }
+  ]
+}

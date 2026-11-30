@@ -1,0 +1,229 @@
+{
+  "mood": "Madrugada de reparto: neón frío, asfalto mojado, soledad de furgoneta y pantallas que brillan demasiado.",
+  "locations": [
+    {
+      "id": "furgoneta_noche",
+      "name": "Cabina de la furgoneta",
+      "description": "Interior de furgoneta destartalada: salpicadero con GPS enorme, ambientador de pino, bolsas de kebab, parabrisas con calle de neón.",
+      "type": "interior",
+      "sky": "#1a1b24",
+      "ground": "#3a3c48",
+      "accent": "#00d1ff",
+      "horizon": 0.6,
+      "mood": "noche",
+      "elements": [
+        {
+          "kind": "window",
+          "x": 0.5,
+          "y": 0.3,
+          "scale": 1.6,
+          "color": "#2b2d5a",
+          "depth": 0.2,
+          "text": ""
+        },
+        {
+          "kind": "neon",
+          "x": 0.75,
+          "y": 0.22,
+          "scale": 0.6,
+          "color": "#ff2e88",
+          "depth": 0.15,
+          "text": "KEBAB 24H"
+        },
+        {
+          "kind": "screen",
+          "x": 0.5,
+          "y": 0.45,
+          "scale": 0.8,
+          "color": "#00d1ff",
+          "depth": 0.3,
+          "text": ""
+        },
+        {
+          "kind": "lamp",
+          "x": 0.2,
+          "y": 0.2,
+          "scale": 0.5,
+          "color": "#c6ff00",
+          "depth": 0.4,
+          "text": ""
+        }
+      ],
+      "custom_svg": null,
+      "ai_prompt": "interior de furgoneta de reparto de noche, GPS brillante en salpicadero, neones por el parabrisas, estilo 2D plano contorno negro grueso"
+    },
+    {
+      "id": "rotonda_noche",
+      "name": "Rotonda de neón",
+      "description": "Rotonda de polígono industrial con escultura absurda en el centro y señales que apuntan a todas partes.",
+      "type": "city",
+      "sky": "#14152a",
+      "ground": "#2a2b36",
+      "accent": "#c6ff00",
+      "horizon": 0.55,
+      "mood": "neon",
+      "elements": [
+        {
+          "kind": "column",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.1,
+          "color": "#ff6b00",
+          "depth": 0.4,
+          "text": ""
+        },
+        {
+          "kind": "sign",
+          "x": 0.2,
+          "y": 0.55,
+          "scale": 0.7,
+          "color": "#00d1ff",
+          "depth": 0.5,
+          "text": "TODAS DIRECCIONES"
+        },
+        {
+          "kind": "sign",
+          "x": 0.8,
+          "y": 0.55,
+          "scale": 0.7,
+          "color": "#00d1ff",
+          "depth": 0.5,
+          "text": "OTRAS DIRECCIONES"
+        },
+        {
+          "kind": "car",
+          "x": 0.5,
+          "y": 0.72,
+          "scale": 1.0,
+          "color": "#f4f1ea",
+          "depth": 0.7,
+          "text": ""
+        },
+        {
+          "kind": "lamp",
+          "x": 0.1,
+          "y": 0.45,
+          "scale": 1.0,
+          "color": "#c6ff00",
+          "depth": 0.35,
+          "text": ""
+        },
+        {
+          "kind": "building",
+          "x": 0.85,
+          "y": 0.35,
+          "scale": 1.2,
+          "color": "#23252f",
+          "depth": 0.15,
+          "text": ""
+        },
+        {
+          "kind": "moon",
+          "x": 0.25,
+          "y": 0.1,
+          "scale": 0.5,
+          "color": "#f4f1ea",
+          "depth": 0.1,
+          "text": ""
+        }
+      ],
+      "custom_svg": null,
+      "ai_prompt": "rotonda nocturna de polígono con señales contradictorias y neón, estilo 2D plano contorno negro grueso"
+    },
+    {
+      "id": "calle_lorena",
+      "name": "Portal de Lorena",
+      "description": "Calle residencial dormida; un portal con un neón rosa de corazón roto y una sola ventana encendida.",
+      "type": "city",
+      "sky": "#1a1b24",
+      "ground": "#30313d",
+      "accent": "#ff2e88",
+      "horizon": 0.62,
+      "mood": "noche",
+      "elements": [
+        {
+          "kind": "building",
+          "x": 0.5,
+          "y": 0.4,
+          "scale": 1.5,
+          "color": "#2b2d3a",
+          "depth": 0.25,
+          "text": ""
+        },
+        {
+          "kind": "window",
+          "x": 0.6,
+          "y": 0.3,
+          "scale": 0.5,
+          "color": "#ffd400",
+          "depth": 0.3,
+          "text": ""
+        },
+        {
+          "kind": "door",
+          "x": 0.5,
+          "y": 0.6,
+          "scale": 0.9,
+          "color": "#5a3d22",
+          "depth": 0.4,
+          "text": ""
+        },
+        {
+          "kind": "neon",
+          "x": 0.5,
+          "y": 0.45,
+          "scale": 0.6,
+          "color": "#ff2e88",
+          "depth": 0.35,
+          "text": "💔"
+        },
+        {
+          "kind": "graffiti",
+          "x": 0.2,
+          "y": 0.6,
+          "scale": 0.7,
+          "color": "#c6ff00",
+          "depth": 0.45,
+          "text": "NO VUELVAS"
+        },
+        {
+          "kind": "car",
+          "x": 0.75,
+          "y": 0.75,
+          "scale": 1.1,
+          "color": "#f4f1ea",
+          "depth": 0.75,
+          "text": ""
+        },
+        {
+          "kind": "lamp",
+          "x": 0.9,
+          "y": 0.5,
+          "scale": 1.0,
+          "color": "#00d1ff",
+          "depth": 0.5,
+          "text": ""
+        }
+      ],
+      "custom_svg": null,
+      "ai_prompt": "calle residencial nocturna, portal con neón de corazón roto, furgoneta aparcada, estilo 2D plano contorno negro grueso"
+    }
+  ],
+  "library": {
+    "furgoneta_noche": {
+      "id": "furgoneta_noche",
+      "version": 2,
+      "hash": "772020a33c3c6845"
+    },
+    "rotonda_noche": {
+      "id": "rotonda_noche",
+      "version": 1,
+      "hash": "8d98fe07bdcb88d2"
+    },
+    "calle_lorena": {
+      "id": "calle_lorena",
+      "version": 1,
+      "hash": "9f6df5a8b926b45c"
+    }
+  }
+}
