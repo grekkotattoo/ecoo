@@ -1,0 +1,6 @@
+node_modules/
+.env
+output/frames/
+output/*.tmp*
+output/audio/*.wav
+output/qa_*.png

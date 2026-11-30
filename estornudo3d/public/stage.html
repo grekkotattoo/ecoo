@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escenario</title>
+<style>
+  @font-face { font-family: 'LuckiestGuy'; src: url('/fonts/LuckiestGuy.woff') format('woff'); font-display: block; }
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #stage { height: 100vh; aspect-ratio: 9 / 16; max-width: 100vw; object-fit: contain; display: block; }
+  #play { position: absolute; inset: 0; margin: auto; width: 120px; height: 120px; border-radius: 50%; border: 6px solid #fff;
+          background: #ff2d55; color: #fff; font: 56px sans-serif; cursor: pointer; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<button id="play" aria-label="Reproducir">▶</button>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

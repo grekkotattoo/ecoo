@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio Estornudo 3D</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>¿QUÉ PASARÍA SI <span>ESTORNUDARAS POR EL CULO?</span></h1>
+  <p class="sub">Generador automático de vídeos 3D cartoon · 1080×1920 · 30 fps · H.264 + AAC</p>
+</header>
+<main>
+  <section class="panel controls">
+    <div class="buttons">
+      <button id="btnGen" class="primary">GENERAR VÍDEO</button>
+      <button id="btnPrev">PREVISUALIZAR</button>
+      <button id="btnWebm" hidden>GRABAR WEBM</button>
+      <a id="btnDl" class="button" hidden download>DESCARGAR MP4</a>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="msg" class="msg">Listo.</p>
+    <ul class="status">
+      <li><b>Voz (ElevenLabs)</b><span id="stVoz">—</span></li>
+      <li><b>Animación</b><span id="stAnim">—</span></li>
+      <li><b>Renderizado</b><span id="stRender">—</span></li>
+      <li><b>Audio y mezcla</b><span id="stAudio">—</span></li>
+      <li><b>Control de calidad</b><span id="stQa">—</span></li>
+    </ul>
+    <div id="notice" class="notice" hidden></div>
+    <details>
+      <summary>Comprobaciones del último vídeo</summary>
+      <ul id="qaList" class="qa"></ul>
+    </details>
+  </section>
+  <section class="panel viewer">
+    <div class="tabs"><button data-tab="video" class="on">Vídeo final</button><button data-tab="preview">Previsualización 3D</button></div>
+    <div class="screen">
+      <video id="video" controls loop playsinline></video>
+      <iframe id="stage" title="Previsualización" hidden></iframe>
+      <p id="empty" class="empty">Aún no hay vídeo. Pulsa <b>GENERAR VÍDEO</b>.</p>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

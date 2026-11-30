@@ -1,0 +1,19 @@
+{
+  "name": "estornudo3d",
+  "version": "1.0.0",
+  "description": "Generador automático de vídeos virales 3D cartoon: ¿Qué pasaría si estornudaras por el culo?",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js",
+    "generate": "node server/pipeline.js",
+    "render": "node server/pipeline.js --skip-voice",
+    "check-voice": "node server/elevenlabs.js --check"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "playwright": "1.63.0",
+    "three": "0.187.0"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,18 @@
+{
+  "title": ["¿QUÉ PASARÍA SI", "ESTORNUDARAS POR EL CULO?"],
+  "targetDuration": 38,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "tempoRange": [1.0, 1.1],
+  "keywords": ["ESTORNUDAR", "NASA", "SIN DIGNIDAD", "ASCENSOR", "REUNIÓN FAMILIAR", "OTRO COSQUILLEO", "COMENTARIOS"],
+  "question": ["¿ASCENSOR", "O", "REUNIÓN FAMILIAR?"],
+  "scenes": [
+    { "id": "hook",     "text": "Tu cuerpo tiene dos salidas de emergencia... pero imagina que una empieza a estornudar.", "pre": 0.12, "post": 0.25 },
+    { "id": "aviso",    "text": "Primero sentirías un cosquilleo... después, una presión capaz de cancelar tu contrato con la gravedad.", "pre": 0.1, "post": 0.4 },
+    { "id": "despegue", "text": "La NASA acaba de descubrir una nueva forma de viajar... y no piensa financiarla.", "pre": 0.95, "post": 0.35 },
+    { "id": "espacio",  "text": "Llegó al espacio sin traje, sin oxígeno... y sin dignidad. Su familia ya había empezado a vender sus cosas.", "pre": 0.3, "post": 0.25 },
+    { "id": "aliens",   "text": "Ahora dime: ¿qué crees que sería peor? ¿Estornudar así en un ascensor... o en una reunión familiar? ¡Déjalo en comentarios!", "pre": 0.2, "post": 0.25 },
+    { "id": "giro",     "text": "Pero lo verdaderamente aterrador... es que acaba de sentir otro cosquilleo.", "pre": 0.3, "post": 1.75 }
+  ]
+}

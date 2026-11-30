@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "name": "Vertical 1080x1920",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "name": "H.264",
+      "pass": true,
+      "detail": "h264"
+    },
+    {
+      "name": "30 fps",
+      "pass": true,
+      "detail": "30/1"
+    },
+    {
+      "name": "Audio AAC",
+      "pass": true,
+      "detail": "aac 48000 Hz"
+    },
+    {
+      "name": "Fotogramas",
+      "pass": true,
+      "detail": "1140/1140"
+    },
+    {
+      "name": "Duración",
+      "pass": true,
+      "detail": "38.00 s"
+    },
+    {
+      "name": "Bucle: último fotograma = primero",
+      "pass": true,
+      "detail": "PSNR 42.8 dB"
+    },
+    {
+      "name": "Sonoridad -14 LUFS ±2",
+      "pass": true,
+      "detail": "-14.7 LUFS, pico -1.5 dBTP"
+    },
+    {
+      "name": "Sin saturación (pico < -0.5 dBTP)",
+      "pass": true,
+      "detail": "-1.5 dBTP"
+    }
+  ],
+  "pass": true,
+  "consoleErrors": []
+}
