@@ -6,8 +6,9 @@
       "hash": "82efa0be55419315",
       "created": "2026-11-30T00:50:31+00:00",
       "name": "Plaza de día",
-      "episode": "EP001"
+      "episode": "EP001",
+      "approved_at": "2026-11-30T01:45:49+00:00"
     }
   ],
-  "approved": null
+  "approved": 1
 }

@@ -7,8 +7,9 @@
       "created": "2026-11-30T00:50:42+00:00",
       "name": "Paloma Delegada",
       "episode": "EP001",
-      "preview": "characters/paloma_delegada/v001/preview_sheet.png"
+      "preview": "characters/paloma_delegada/v001/preview_sheet.png",
+      "approved_at": "2026-11-30T01:45:49+00:00"
     }
   ],
-  "approved": null
+  "approved": 1
 }

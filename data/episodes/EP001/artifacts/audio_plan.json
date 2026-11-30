@@ -1,0 +1,94 @@
+{
+  "total_s": 35.666666666666664,
+  "dialogue": [
+    {
+      "line": "l01",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l01/v001.wav",
+      "at": 2.533333333333333,
+      "duration": 2.322
+    },
+    {
+      "line": "l02",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l02/v001.wav",
+      "at": 5.733333333333333,
+      "duration": 1.718
+    },
+    {
+      "line": "l03",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l03/v001.wav",
+      "at": 8.333333333333334,
+      "duration": 4.969
+    },
+    {
+      "line": "l04",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l04/v001.wav",
+      "at": 13.5,
+      "duration": 1.95
+    },
+    {
+      "line": "l05",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l05/v001.wav",
+      "at": 16.333333333333332,
+      "duration": 4.18
+    },
+    {
+      "line": "l06",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l06/v001.wav",
+      "at": 21.4,
+      "duration": 2.415
+    },
+    {
+      "line": "l07",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l07/v001.wav",
+      "at": 24.733333333333334,
+      "duration": 2.879
+    },
+    {
+      "line": "l08",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l08/v001.wav",
+      "at": 28.533333333333335,
+      "duration": 2.415
+    },
+    {
+      "line": "l09",
+      "file": "/home/user/ecoo/data/episodes/EP001/audio/lines/l09/v001.wav",
+      "at": 31.133333333333333,
+      "duration": 2.601
+    }
+  ],
+  "sfx": [
+    {
+      "tag": "sting",
+      "at": 0.0,
+      "gain": -6
+    },
+    {
+      "tag": "pop",
+      "at": 2.6666666666666665,
+      "gain": -6
+    },
+    {
+      "tag": "impact",
+      "at": 5.766666666666667,
+      "gain": -4
+    },
+    {
+      "tag": "whoosh",
+      "at": 8.0,
+      "gain": -8
+    },
+    {
+      "tag": "pop",
+      "at": 24.966666666666665,
+      "gain": -6
+    },
+    {
+      "tag": "impact",
+      "at": 30.6,
+      "gain": -4
+    }
+  ],
+  "music_tags": [
+    "comedy"
+  ]
+}

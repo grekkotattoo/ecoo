@@ -1,0 +1,9 @@
+{
+  "id": "EP002-development-8a928bd0",
+  "kind": "development",
+  "episode": "EP002",
+  "created": "2026-11-30T01:45:50+00:00",
+  "system": "Serie: ¿QUÉ PASARÍA SI...? Cortos animados 2D verticales (9:16) para ADULTOS, en español de España. Humor absurdo, surrealista, retorcido, satírico e irónico; situaciones imposibles tratadas con lógica implacable; giro inesperado y remate inteligente. Nada infantil. Sin humor de relleno, sin moralejas. Evita odio hacia colectivos reales y personas reales identificables. Responde SOLO con JSON válido.\nTarea: desarrollo creativo.",
+  "prompt": "Desarrolla esta idea para un corto de 20-45 s: {\"title\":\"El GPS con ansiedad\",\"question\":\"¿Qué pasaría si tu GPS tuviera ansiedad?\",\"premise\":\"Un repartidor de madrugada descubre que su GPS duda de cada giro, pide perdón y recalcula por miedo a decepcionarle. Cada rotonda se convierte en una sesión de terapia a 90 km/h.\",\"humor_type\":\"absurdo\",\"twist\":\"El repartidor le hace de psicólogo hasta curarlo, y el GPS, ya seguro de sí mismo, lo manda directo a la casa de su ex.\"}.\nFormato: {\"logline\":\"\",\"synopsis\":\"\",\"humor_type\":\"\",\"twist\":\"\",\"tone_notes\":\"\",\"beats\":[{\"description\":\"\"}]} (3-6 beats: planteamiento rápido, escalada absurda, giro, remate).",
+  "answer_with": "studio task submit EP002-development-8a928bd0 <fichero.json>"
+}

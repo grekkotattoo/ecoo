@@ -1,0 +1,9 @@
+{
+  "id": "GLOBAL-ideas-c36d3b64",
+  "kind": "ideas",
+  "episode": null,
+  "created": "2026-11-30T01:45:50+00:00",
+  "system": "Serie: ¿QUÉ PASARÍA SI...? Cortos animados 2D verticales (9:16) para ADULTOS, en español de España. Humor absurdo, surrealista, retorcido, satírico e irónico; situaciones imposibles tratadas con lógica implacable; giro inesperado y remate inteligente. Nada infantil. Sin humor de relleno, sin moralejas. Evita odio hacia colectivos reales y personas reales identificables. Responde SOLO con JSON válido.\nTarea: generación de ideas.",
+  "prompt": "Propón 5 ideas NUEVAS. Prohibido repetir o parafrasear estas preguntas ya usadas: [\"¿Qué pasaría si las palomas de ciudad se sindicaran?\",\"¿Qué pasaría si tu GPS tuviera ansiedad?\",\"¿Qué pasaría si tu reflejo se negara a imitarte?\",\"¿Qué pasaría si las máquinas de karaoke dijeran la verdad?\",\"¿Qué pasaría si las farolas decidieran a quién alumbrar?\"].\n\nFormato: {\"ideas\":[{\"title\":\"≤6 palabras\",\"question\":\"¿Qué pasaría si...?\",\"premise\":\"2 frases\",\"humor_type\":\"absurdo|surrealista|satírico|negro|ironía\",\"twist\":\"giro final\",\"tags\":[\"...\"]}]}",
+  "answer_with": "studio task submit GLOBAL-ideas-c36d3b64 <fichero.json>"
+}

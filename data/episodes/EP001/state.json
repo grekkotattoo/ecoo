@@ -4,10 +4,10 @@
   "idea_id": "I0001",
   "title": "Las palomas sindicadas",
   "question": "¿Qué pasaría si las palomas de ciudad se sindicaran?",
-  "status": "awaiting_approval",
+  "status": "producing",
   "test": false,
   "created": "2026-11-30T00:49:22+00:00",
-  "updated": "2026-11-30T00:51:45+00:00",
+  "updated": "2026-11-30T01:47:16+00:00",
   "phases": {
     "development": {
       "status": "done",
@@ -90,28 +90,60 @@
       "task": null
     },
     "voice": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 3,
+      "pid": 263,
+      "started": "2026-11-30T01:47:14+00:00",
+      "error": null,
+      "finished": "2026-11-30T01:47:15+00:00",
+      "output_hash": "203a7a1a88f5b8e3",
+      "task": null
     },
     "audio_sync": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:47:15+00:00",
+      "finished": "2026-11-30T01:47:15+00:00",
+      "output_hash": "5f7c304945583d51",
+      "error": null,
+      "task": null
     },
     "animation": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:47:15+00:00",
+      "finished": "2026-11-30T01:47:15+00:00",
+      "output_hash": "353cea0303adb692",
+      "error": null,
+      "task": null
     },
     "edit": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:47:15+00:00",
+      "finished": "2026-11-30T01:47:15+00:00",
+      "output_hash": "74997bf1ffd78b3d",
+      "error": null,
+      "task": null
     },
     "sound": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:47:15+00:00",
+      "finished": "2026-11-30T01:47:16+00:00",
+      "output_hash": "d3e737c8b60b2347",
+      "error": null,
+      "task": null
     },
     "render": {
-      "status": "pending",
-      "attempts": 0
+      "status": "running",
+      "attempts": 1,
+      "pid": 263,
+      "started": "2026-11-30T01:47:16+00:00"
     },
     "master": {
       "status": "pending",
@@ -136,10 +168,24 @@
   ],
   "humor_revisions": 1,
   "approval": {
-    "approved": false
+    "approved": true,
+    "proposal_hash": "250fcc42361f209e",
+    "at": "2026-11-30T01:45:49+00:00",
+    "by": "cli",
+    "asset_hashes": {
+      "alcalde": "413a9c92252c08e2",
+      "paloma_delegada": "a3dd97bc0a646761"
+    }
   },
-  "waiting": {
-    "type": "approval"
-  },
-  "history": []
+  "waiting": null,
+  "history": [
+    {
+      "ts": "2026-11-30T01:45:49+00:00",
+      "episode": "EP001",
+      "action": "APPROVE",
+      "feedback": "Aprobado por el usuario: 'Apruebo todo' (2026-11-30)",
+      "by": "cli",
+      "proposal_hash": "250fcc42361f209e"
+    }
+  ]
 }
