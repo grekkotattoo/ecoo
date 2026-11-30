@@ -1,0 +1,81 @@
+{
+  "title": "Las palomas sindicadas",
+  "punchline": "Bienvenido al régimen general.",
+  "beats": [
+    {
+      "location": "plaza_noche",
+      "action": "Plaza nocturna con neones. Cien palomas con pancartas diminutas. Un niño tira pan; todas le dan la espalda a la vez.",
+      "lines": [
+        {
+          "speaker": "narrador",
+          "text": "¿Qué pasaría si las palomas se sindicaran?",
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "paloma_delegada",
+          "text": "¡Ni una miga más!",
+          "emotion": "angry"
+        }
+      ]
+    },
+    {
+      "location": "despacho_alcalde",
+      "action": "La delegada, con chaleco reflectante y cigarro, se sienta frente al alcalde.",
+      "lines": [
+        {
+          "speaker": "paloma_delegada",
+          "text": "Masa madre. Catorce pagas. Y cotizar desde el huevo.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "alcalde",
+          "text": "¿Y quién paga eso?",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "location": "despacho_alcalde",
+      "action": "El alcalde le ofrece pipas. Ella exhala humo y desliza un formulario con una huella de pata.",
+      "lines": [
+        {
+          "speaker": "paloma_delegada",
+          "text": "O firma, o anidamos en su declaración de la renta.",
+          "emotion": "smug"
+        }
+      ]
+    },
+    {
+      "location": "plaza_dia",
+      "action": "El alcalde firma ante los flashes. Corte: su nómina se reparte en sobres entre palomas jubiladas en tumbonas.",
+      "lines": [
+        {
+          "speaker": "alcalde",
+          "text": "Firmado. ¡Sonrían!",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrador",
+          "text": "Las pensiones salían de su sueldo. Íntegro.",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "location": "plaza_dia",
+      "action": "El alcalde, en el suelo de la plaza, cabecea como una paloma y alza una pancarta diminuta. La delegada le tira una miga.",
+      "lines": [
+        {
+          "speaker": "alcalde",
+          "text": "Compañera, exijo masa madre.",
+          "emotion": "angry"
+        },
+        {
+          "speaker": "paloma_delegada",
+          "text": "Bienvenido al régimen general.",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ]
+}

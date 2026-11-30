@@ -1,0 +1,86 @@
+{
+  "title": "Las palomas sindicadas",
+  "punchline": "Bienvenido al régimen general.",
+  "beats": [
+    {
+      "location": "plaza_noche",
+      "action": "Plaza nocturna con neones. Cien palomas con pancartas diminutas. Un niño tira pan; todas le dan la espalda a la vez.",
+      "lines": [
+        {
+          "speaker": "narrador",
+          "text": "¿Qué pasaría si las palomas se sindicaran?",
+          "emotion": "neutral"
+        },
+        {
+          "speaker": "paloma_delegada",
+          "text": "¡Ni una miga más!",
+          "emotion": "angry"
+        }
+      ]
+    },
+    {
+      "location": "despacho_alcalde",
+      "action": "La delegada, con chaleco reflectante y cigarro, se sienta frente al alcalde.",
+      "lines": [
+        {
+          "speaker": "paloma_delegada",
+          "text": "Masa madre. Catorce pagas. Y cotizar desde el huevo.",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "alcalde",
+          "text": "Eso es inasumible.",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "location": "despacho_alcalde",
+      "action": "El alcalde le ofrece una bolsa de pipas. Ella exhala humo y señala por la ventana la estatua del fundador, cubierta de cagadas.",
+      "lines": [
+        {
+          "speaker": "alcalde",
+          "text": "¿Unas pipas, y lo hablamos?",
+          "emotion": "smug"
+        },
+        {
+          "speaker": "paloma_delegada",
+          "text": "Mañana le toca a su coche.",
+          "emotion": "smug"
+        }
+      ]
+    },
+    {
+      "location": "plaza_dia",
+      "action": "El alcalde firma ante los flashes. Corte: palomas jubiladas en tumbonas, contando billetes.",
+      "lines": [
+        {
+          "speaker": "alcalde",
+          "text": "Firmado. ¡Sonrían!",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrador",
+          "text": "Al día siguiente, las palomas jubiladas cobraban más que él.",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "location": "plaza_dia",
+      "action": "El alcalde, desaliñado, picotea migas en el suelo. La delegada le tira una miga.",
+      "lines": [
+        {
+          "speaker": "alcalde",
+          "text": "¿Me sobra alguna?",
+          "emotion": "sad"
+        },
+        {
+          "speaker": "paloma_delegada",
+          "text": "Bienvenido al régimen general.",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ]
+}

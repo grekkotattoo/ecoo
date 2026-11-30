@@ -1,0 +1,14 @@
+{
+  "id": "alcalde",
+  "versions": [
+    {
+      "version": 1,
+      "hash": "413a9c92252c08e2",
+      "created": "2026-11-30T00:50:42+00:00",
+      "name": "Alcalde Bermúdez",
+      "episode": "EP001",
+      "preview": "characters/alcalde/v001/preview_sheet.png"
+    }
+  ],
+  "approved": null
+}

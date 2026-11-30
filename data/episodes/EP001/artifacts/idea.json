@@ -1,0 +1,18 @@
+{
+  "title": "Las palomas sindicadas",
+  "question": "¿Qué pasaría si las palomas de ciudad se sindicaran?",
+  "premise": "Las palomas de una plaza convocan huelga indefinida exigiendo pan de masa madre y cotizar a la Seguridad Social. El ayuntamiento negocia con una paloma delegada que fuma y lleva chaleco reflectante.",
+  "humor_type": "satírico",
+  "twist": "Ganan todo lo que piden y al día siguiente las palomas jubiladas cobran más que el alcalde, que acaba picoteando migas en la plaza.",
+  "tags": [
+    "animales",
+    "trabajo",
+    "ciudad",
+    "sátira"
+  ],
+  "id": "I0001",
+  "status": "queued",
+  "source": "claude_code",
+  "created": "2026-11-30T00:49:22+00:00",
+  "episode": null
+}

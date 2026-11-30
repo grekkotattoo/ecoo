@@ -1,0 +1,96 @@
+{
+  "next_id": 6,
+  "items": [
+    {
+      "title": "Las palomas sindicadas",
+      "question": "¿Qué pasaría si las palomas de ciudad se sindicaran?",
+      "premise": "Las palomas de una plaza convocan huelga indefinida exigiendo pan de masa madre y cotizar a la Seguridad Social. El ayuntamiento negocia con una paloma delegada que fuma y lleva chaleco reflectante.",
+      "humor_type": "satírico",
+      "twist": "Ganan todo lo que piden y al día siguiente las palomas jubiladas cobran más que el alcalde, que acaba picoteando migas en la plaza.",
+      "tags": [
+        "animales",
+        "trabajo",
+        "ciudad",
+        "sátira"
+      ],
+      "id": "I0001",
+      "status": "in_episode",
+      "source": "claude_code",
+      "created": "2026-11-30T00:49:22+00:00",
+      "episode": "EP001",
+      "updated": "2026-11-30T00:49:22+00:00"
+    },
+    {
+      "title": "El GPS con ansiedad",
+      "question": "¿Qué pasaría si tu GPS tuviera ansiedad?",
+      "premise": "Un repartidor de madrugada descubre que su GPS duda de cada giro, pide perdón y recalcula por miedo a decepcionarle. Cada rotonda se convierte en una sesión de terapia a 90 km/h.",
+      "humor_type": "absurdo",
+      "twist": "El repartidor le hace de psicólogo hasta curarlo, y el GPS, ya seguro de sí mismo, lo manda directo a la casa de su ex.",
+      "tags": [
+        "tecnología",
+        "coche",
+        "salud mental",
+        "noche"
+      ],
+      "id": "I0002",
+      "status": "queued",
+      "source": "claude_code",
+      "created": "2026-11-30T00:49:22+00:00",
+      "episode": null
+    },
+    {
+      "title": "Okupas en tu reflejo",
+      "question": "¿Qué pasaría si tu reflejo se negara a imitarte?",
+      "premise": "Un chaval se mira en el escaparate de un bar y su reflejo sigue bebiendo cuando él ya se ha ido. Al día siguiente el reflejo ha montado una vida mejor dentro del cristal.",
+      "humor_type": "surrealista",
+      "twist": "El reflejo le cobra alquiler por usar su cara, y el banco le concede la hipoteca al reflejo, no a él.",
+      "tags": [
+        "identidad",
+        "noche",
+        "bar",
+        "vivienda"
+      ],
+      "id": "I0003",
+      "status": "queued",
+      "source": "claude_code",
+      "created": "2026-11-30T00:49:22+00:00",
+      "episode": null
+    },
+    {
+      "title": "El karaoke que juzga",
+      "question": "¿Qué pasaría si las máquinas de karaoke dijeran la verdad?",
+      "premise": "En un karaoke de barrio la máquina puntúa con comentarios brutalmente honestos sobre la vida de cada cantante. La cola para cantar se convierte en cola para confesarse.",
+      "humor_type": "ironía",
+      "twist": "El único que saca un 100 es el camarero, que no canta: solo dice que no piensa cantar.",
+      "tags": [
+        "música",
+        "noche",
+        "honestidad",
+        "bar"
+      ],
+      "id": "I0004",
+      "status": "queued",
+      "source": "claude_code",
+      "created": "2026-11-30T00:49:22+00:00",
+      "episode": null
+    },
+    {
+      "title": "Farolas en huelga de luz",
+      "question": "¿Qué pasaría si las farolas decidieran a quién alumbrar?",
+      "premise": "Las farolas de una calle empiezan a apagarse al paso de quien les cae mal y a seguir con foco a quien les gusta. El barrio entero intenta caerles bien a unas farolas.",
+      "humor_type": "absurdo",
+      "twist": "La farola más exigente solo alumbra a quien le ha dado una patada, y medio barrio acaba haciendo cola para pegarle.",
+      "tags": [
+        "ciudad",
+        "noche",
+        "neón",
+        "comunidad"
+      ],
+      "id": "I0005",
+      "status": "queued",
+      "source": "claude_code",
+      "created": "2026-11-30T00:49:22+00:00",
+      "episode": null
+    }
+  ]
+}

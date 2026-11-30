@@ -1,0 +1,175 @@
+{
+  "episode": 1,
+  "id": "EP001",
+  "title": "Las palomas sindicadas",
+  "question": "¿Qué pasaría si las palomas de ciudad se sindicaran?",
+  "summary": "Una plaza de noche, entre neones y pintadas: las palomas dejan de comer migas y montan piquete con pancartas diminutas. Su delegada, una paloma con chaleco reflectante y cigarro, negocia con el alcalde exigiendo masa madre y cotizar. El alcalde cede para salir en la foto. Al amanecer las palomas jubiladas cobran pensión máxima y el alcalde, arruinado, picotea migas junto a ellas.",
+  "logline": "Las palomas de una plaza se sindican, ganan la huelga y el alcalde termina viviendo como una paloma.",
+  "humor_type": "satírico",
+  "twist": "Ganan todas las reivindicaciones y el sistema funciona tan bien para ellas que el alcalde acaba siendo la paloma.",
+  "estimated_seconds": 30.5,
+  "humor": {
+    "overall": 7.5,
+    "passed": true,
+    "scores": {
+      "sorpresa": 7.0,
+      "absurdo": 8.0,
+      "satira": 8.0,
+      "remate": 8.0,
+      "ritmo": 7.0,
+      "originalidad": 7.0
+    },
+    "notes": "La cadena causal ya cierra (pensiones = su sueldo) y el remate funciona porque el alcalde ya habla como sindicalista paloma. Vigilar ritmo en el beat 3: plano corto."
+  },
+  "characters": [
+    {
+      "id": "alcalde",
+      "name": "Alcalde Bermúdez",
+      "role": "antagonista que acaba de paloma",
+      "voice_hint": "hombre 55 años, voz de político engolada, castellano peninsular",
+      "version": 1
+    },
+    {
+      "id": "paloma_delegada",
+      "name": "Paloma Delegada",
+      "role": "líder sindical",
+      "voice_hint": "mujer 50 años, voz ronca de fumadora, seca y segura, castellano peninsular",
+      "version": 1
+    }
+  ],
+  "locations": [
+    {
+      "id": "plaza_noche",
+      "name": "Plaza de noche",
+      "description": "Plaza de barrio con estatua, persianas pintadas y neones; suelo lleno de palomas en piquete.",
+      "version": 1
+    },
+    {
+      "id": "despacho_alcalde",
+      "name": "Despacho del alcalde",
+      "description": "Despacho rancio con bandera, retrato oficial y ventana a la plaza; mesa enorme con formularios.",
+      "version": 1
+    },
+    {
+      "id": "plaza_dia",
+      "name": "Plaza de día",
+      "description": "La misma plaza bajo sol duro: tumbonas de palomas jubiladas, flashes de prensa, migas por el suelo.",
+      "version": 1
+    }
+  ],
+  "script": [
+    {
+      "id": "l01",
+      "speaker": "narrador",
+      "text": "¿Qué pasaría si las palomas se sindicaran?"
+    },
+    {
+      "id": "l02",
+      "speaker": "paloma_delegada",
+      "text": "¡Ni una miga más!"
+    },
+    {
+      "id": "l03",
+      "speaker": "paloma_delegada",
+      "text": "Masa madre. Catorce pagas. Y cotizar desde el huevo."
+    },
+    {
+      "id": "l04",
+      "speaker": "alcalde",
+      "text": "¿Y quién paga eso?"
+    },
+    {
+      "id": "l05",
+      "speaker": "paloma_delegada",
+      "text": "O firma, o anidamos en su declaración de la renta."
+    },
+    {
+      "id": "l06",
+      "speaker": "alcalde",
+      "text": "Firmado. ¡Sonrían!"
+    },
+    {
+      "id": "l07",
+      "speaker": "narrador",
+      "text": "Las pensiones salían de su sueldo. Íntegro."
+    },
+    {
+      "id": "l08",
+      "speaker": "alcalde",
+      "text": "Compañera, exijo masa madre."
+    },
+    {
+      "id": "l09",
+      "speaker": "paloma_delegada",
+      "text": "Bienvenido al régimen general."
+    }
+  ],
+  "punchline": "Bienvenido al régimen general.",
+  "images": [
+    {
+      "kind": "key_frame",
+      "shot": "s01",
+      "file": "key_s01.png",
+      "caption": "Grúa baja sobre la plaza de neón llena de palomas con pancartas."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s03",
+      "file": "key_s03.png",
+      "caption": "Negociación: humo de puro, el alcalde da un respingo."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s05",
+      "file": "key_s05.png",
+      "caption": "El alcalde firma entre flashes de prensa."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s07",
+      "file": "key_s07.png",
+      "caption": "El alcalde cabecea como paloma con pancarta; la delegada le tira una miga y remata."
+    },
+    {
+      "kind": "character_sheet",
+      "character": "alcalde",
+      "file": "char_alcalde.png",
+      "caption": "Alcalde Bermúdez"
+    },
+    {
+      "kind": "character_sheet",
+      "character": "paloma_delegada",
+      "file": "char_paloma_delegada.png",
+      "caption": "Paloma Delegada"
+    },
+    {
+      "kind": "background",
+      "location": "plaza_noche",
+      "file": "bg_plaza_noche.png",
+      "caption": "Plaza de noche"
+    },
+    {
+      "kind": "background",
+      "location": "despacho_alcalde",
+      "file": "bg_despacho_alcalde.png",
+      "caption": "Despacho del alcalde"
+    },
+    {
+      "kind": "background",
+      "location": "plaza_dia",
+      "file": "bg_plaza_dia.png",
+      "caption": "Plaza de día"
+    }
+  ],
+  "test": false,
+  "actions": [
+    "APROBAR",
+    "CAMBIAR IDEA",
+    "CAMBIAR IMÁGENES",
+    "CAMBIAR PERSONAJES",
+    "REVISAR GUION",
+    "REVISAR HUMOR",
+    "CANCELAR"
+  ],
+  "hash": "250fcc42361f209e"
+}

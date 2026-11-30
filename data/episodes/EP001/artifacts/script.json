@@ -1,0 +1,96 @@
+{
+  "title": "Las palomas sindicadas",
+  "beats": [
+    {
+      "id": "b1",
+      "location": "plaza_noche",
+      "action": "Plaza nocturna con neones. Cien palomas con pancartas diminutas. Un niño tira pan; todas le dan la espalda a la vez.",
+      "lines": [
+        {
+          "id": "l01",
+          "speaker": "narrador",
+          "text": "¿Qué pasaría si las palomas se sindicaran?",
+          "emotion": "neutral"
+        },
+        {
+          "id": "l02",
+          "speaker": "paloma_delegada",
+          "text": "¡Ni una miga más!",
+          "emotion": "angry"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "location": "despacho_alcalde",
+      "action": "La delegada, con chaleco reflectante y cigarro, se sienta frente al alcalde.",
+      "lines": [
+        {
+          "id": "l03",
+          "speaker": "paloma_delegada",
+          "text": "Masa madre. Catorce pagas. Y cotizar desde el huevo.",
+          "emotion": "smug"
+        },
+        {
+          "id": "l04",
+          "speaker": "alcalde",
+          "text": "¿Y quién paga eso?",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "location": "despacho_alcalde",
+      "action": "El alcalde le ofrece pipas. Ella exhala humo y desliza un formulario con una huella de pata.",
+      "lines": [
+        {
+          "id": "l05",
+          "speaker": "paloma_delegada",
+          "text": "O firma, o anidamos en su declaración de la renta.",
+          "emotion": "smug"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "location": "plaza_dia",
+      "action": "El alcalde firma ante los flashes. Corte: su nómina se reparte en sobres entre palomas jubiladas en tumbonas.",
+      "lines": [
+        {
+          "id": "l06",
+          "speaker": "alcalde",
+          "text": "Firmado. ¡Sonrían!",
+          "emotion": "happy"
+        },
+        {
+          "id": "l07",
+          "speaker": "narrador",
+          "text": "Las pensiones salían de su sueldo. Íntegro.",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "location": "plaza_dia",
+      "action": "El alcalde, en el suelo de la plaza, cabecea como una paloma y alza una pancarta diminuta. La delegada le tira una miga.",
+      "lines": [
+        {
+          "id": "l08",
+          "speaker": "alcalde",
+          "text": "Compañera, exijo masa madre.",
+          "emotion": "angry"
+        },
+        {
+          "id": "l09",
+          "speaker": "paloma_delegada",
+          "text": "Bienvenido al régimen general.",
+          "emotion": "smug"
+        }
+      ]
+    }
+  ],
+  "punchline": "Bienvenido al régimen general.",
+  "word_count": 51
+}

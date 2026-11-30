@@ -1,0 +1,29 @@
+{
+  "logline": "Las palomas de una plaza se sindican, ganan la huelga y el alcalde termina viviendo como una paloma.",
+  "synopsis": "Una plaza de noche, entre neones y pintadas: las palomas dejan de comer migas y montan piquete con pancartas diminutas. Su delegada, una paloma con chaleco reflectante y cigarro, negocia con el alcalde exigiendo masa madre y cotizar. El alcalde cede para salir en la foto. Al amanecer las palomas jubiladas cobran pensión máxima y el alcalde, arruinado, picotea migas junto a ellas.",
+  "humor_type": "satírico",
+  "twist": "Ganan todas las reivindicaciones y el sistema funciona tan bien para ellas que el alcalde acaba siendo la paloma.",
+  "tone_notes": "Seco, burocrático, tratado como un telediario de conflicto laboral. Las palomas hablan con jerga sindical impecable; el alcalde, con frases hechas de político. Nadie se sorprende de que las palomas hablen.",
+  "beats": [
+    {
+      "id": "b1",
+      "description": "Plaza nocturna: cien palomas con pancartas 'NI UNA MIGA MÁS'. Un niño tira pan y las palomas le dan la espalda en bloque."
+    },
+    {
+      "id": "b2",
+      "description": "La delegada, chaleco reflectante y cigarro, se sienta frente al alcalde: 'Masa madre, catorce pagas y cotizar desde el huevo'."
+    },
+    {
+      "id": "b3",
+      "description": "Escalada: el alcalde intenta sobornarla con pipas; ella exhala humo y señala la estatua del fundador de la ciudad, cubierta de cagadas estratégicas."
+    },
+    {
+      "id": "b4",
+      "description": "El alcalde firma para la foto. Corte a la mañana siguiente: palomas jubiladas en tumbonas cobrando la pensión máxima."
+    },
+    {
+      "id": "b5",
+      "description": "Remate: el alcalde, en la ruina, picotea migas en la plaza. La delegada le tira una: 'Bienvenido al régimen general'."
+    }
+  ]
+}

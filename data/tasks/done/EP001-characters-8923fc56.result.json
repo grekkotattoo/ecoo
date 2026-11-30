@@ -1,0 +1,64 @@
+{
+  "characters": [
+    {
+      "id": "alcalde",
+      "name": "Alcalde Bermúdez",
+      "role": "antagonista que acaba de paloma",
+      "description": "Alcalde pera con traje gris brillante, peinado engominado tapando calva, sonrisa de cartel electoral y corbata roja.",
+      "voice_hint": "hombre 55 años, voz de político engolada, castellano peninsular",
+      "reuse": null,
+      "params": {
+        "body": "pear",
+        "head": "egg",
+        "hair": "slick",
+        "eyes": "tired",
+        "nose": "round",
+        "outfit": "suit",
+        "species": "human",
+        "skin": "#e8b48f",
+        "hair_color": "#2b2b2b",
+        "top_color": "#6b7280",
+        "bottom_color": "#4b5563",
+        "accent_color": "#d62828",
+        "eye_color": "#3a2a1a",
+        "height": 1.05,
+        "head_scale": 1.35,
+        "width": 1.3,
+        "accessories": [
+          "tie"
+        ],
+        "seed": 11
+      }
+    },
+    {
+      "id": "paloma_delegada",
+      "name": "Paloma Delegada",
+      "role": "líder sindical",
+      "description": "Paloma gris de ojos rojos cansados, chaleco reflectante naranja, puro en el pico y mirada de quien ha negociado mil convenios.",
+      "voice_hint": "mujer 50 años, voz ronca de fumadora, seca y segura, castellano peninsular",
+      "reuse": null,
+      "params": {
+        "body": "round",
+        "head": "round",
+        "hair": "none",
+        "eyes": "tired",
+        "nose": "pointy",
+        "outfit": "uniform",
+        "species": "creature",
+        "skin": "#8d93a0",
+        "hair_color": "#5c6270",
+        "top_color": "#ff6b00",
+        "bottom_color": "#6b7180",
+        "accent_color": "#c6ff00",
+        "eye_color": "#d62828",
+        "height": 0.8,
+        "head_scale": 1.4,
+        "width": 1.1,
+        "accessories": [
+          "cigar"
+        ],
+        "seed": 23
+      }
+    }
+  ]
+}

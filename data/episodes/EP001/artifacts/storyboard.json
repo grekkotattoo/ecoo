@@ -1,0 +1,251 @@
+{
+  "shots": [
+    {
+      "id": "s01",
+      "location": "plaza_noche",
+      "framing": "wide",
+      "camera": "crane_down",
+      "transition": "fade",
+      "effects": [
+        "textPop"
+      ],
+      "actors": [
+        {
+          "character": "paloma_delegada",
+          "position": "center",
+          "actions": [
+            "idle",
+            "lookAt"
+          ],
+          "expression": "smug",
+          "facing": "right"
+        }
+      ],
+      "lines": [
+        "l01"
+      ],
+      "seconds": 3.2,
+      "description": "Grúa baja sobre la plaza de neón llena de palomas con pancartas.",
+      "key_image": true,
+      "text_pop": "¿QUÉ PASARÍA SI."
+    },
+    {
+      "id": "s02",
+      "location": "plaza_noche",
+      "framing": "medium",
+      "camera": "crash_zoom",
+      "transition": "smash",
+      "effects": [
+        "impact",
+        "shake"
+      ],
+      "actors": [
+        {
+          "character": "paloma_delegada",
+          "position": "center",
+          "actions": [
+            "rage",
+            "point"
+          ],
+          "expression": "angry",
+          "facing": "right"
+        }
+      ],
+      "lines": [
+        "l02"
+      ],
+      "seconds": 2.0,
+      "description": "La delegada grita al niño del pan; todas le dan la espalda.",
+      "key_image": false,
+      "text_pop": ""
+    },
+    {
+      "id": "s03",
+      "location": "despacho_alcalde",
+      "framing": "medium",
+      "camera": "orbit_left",
+      "transition": "whip",
+      "effects": [
+        "smoke"
+      ],
+      "actors": [
+        {
+          "character": "paloma_delegada",
+          "position": "left",
+          "actions": [
+            "lean",
+            "talk"
+          ],
+          "expression": "smug",
+          "facing": "right"
+        },
+        {
+          "character": "alcalde",
+          "position": "right",
+          "actions": [
+            "take",
+            "tremble"
+          ],
+          "expression": "surprised",
+          "facing": "left"
+        }
+      ],
+      "lines": [
+        "l03",
+        "l04"
+      ],
+      "seconds": 5.0,
+      "description": "Negociación: humo de puro, el alcalde da un respingo.",
+      "key_image": true,
+      "text_pop": ""
+    },
+    {
+      "id": "s04",
+      "location": "despacho_alcalde",
+      "framing": "close",
+      "camera": "vertigo",
+      "transition": "cut",
+      "effects": [
+        "smoke",
+        "vignettePulse"
+      ],
+      "actors": [
+        {
+          "character": "paloma_delegada",
+          "position": "center",
+          "actions": [
+            "lean",
+            "talk"
+          ],
+          "expression": "smug",
+          "facing": "left"
+        },
+        {
+          "character": "alcalde",
+          "position": "right",
+          "actions": [
+            "cower"
+          ],
+          "expression": "scared",
+          "facing": "left"
+        }
+      ],
+      "lines": [
+        "l05"
+      ],
+      "seconds": 3.2,
+      "description": "Amenaza fiscal en vertigo; el alcalde se encoge.",
+      "key_image": false,
+      "text_pop": ""
+    },
+    {
+      "id": "s05",
+      "location": "plaza_dia",
+      "framing": "medium",
+      "camera": "push_in",
+      "transition": "smash",
+      "effects": [
+        "flash",
+        "confetti"
+      ],
+      "actors": [
+        {
+          "character": "alcalde",
+          "position": "center",
+          "actions": [
+            "celebrate",
+            "wave"
+          ],
+          "expression": "happy",
+          "facing": "right"
+        }
+      ],
+      "lines": [
+        "l06"
+      ],
+      "seconds": 2.2,
+      "description": "El alcalde firma entre flashes de prensa.",
+      "key_image": true,
+      "text_pop": ""
+    },
+    {
+      "id": "s06",
+      "location": "plaza_dia",
+      "framing": "wide",
+      "camera": "pan_right",
+      "transition": "wipe",
+      "effects": [
+        "textPop"
+      ],
+      "actors": [
+        {
+          "character": "alcalde",
+          "position": "left",
+          "actions": [
+            "take",
+            "faint"
+          ],
+          "expression": "scared",
+          "facing": "right"
+        },
+        {
+          "character": "paloma_delegada",
+          "position": "right",
+          "actions": [
+            "laugh"
+          ],
+          "expression": "smug",
+          "facing": "left"
+        }
+      ],
+      "lines": [
+        "l07"
+      ],
+      "seconds": 3.2,
+      "description": "Palomas jubiladas en tumbonas con sobres; el alcalde se desmaya.",
+      "key_image": false,
+      "text_pop": "NÓMINA: 0 €"
+    },
+    {
+      "id": "s07",
+      "location": "plaza_dia",
+      "framing": "close",
+      "camera": "swoop",
+      "transition": "iris",
+      "effects": [
+        "speedlines",
+        "impact"
+      ],
+      "actors": [
+        {
+          "character": "alcalde",
+          "position": "left",
+          "actions": [
+            "nod",
+            "rage"
+          ],
+          "expression": "crazy",
+          "facing": "right"
+        },
+        {
+          "character": "paloma_delegada",
+          "position": "right",
+          "actions": [
+            "shrug",
+            "talk"
+          ],
+          "expression": "smug",
+          "facing": "left"
+        }
+      ],
+      "lines": [
+        "l08",
+        "l09"
+      ],
+      "seconds": 4.2,
+      "description": "El alcalde cabecea como paloma con pancarta; la delegada le tira una miga y remata.",
+      "key_image": true,
+      "text_pop": ""
+    }
+  ]
+}

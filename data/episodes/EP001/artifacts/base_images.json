@@ -1,0 +1,70 @@
+{
+  "images": [
+    {
+      "kind": "key_frame",
+      "shot": "s01",
+      "file": "key_s01.png",
+      "caption": "Grúa baja sobre la plaza de neón llena de palomas con pancartas."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s03",
+      "file": "key_s03.png",
+      "caption": "Negociación: humo de puro, el alcalde da un respingo."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s05",
+      "file": "key_s05.png",
+      "caption": "El alcalde firma entre flashes de prensa."
+    },
+    {
+      "kind": "key_frame",
+      "shot": "s07",
+      "file": "key_s07.png",
+      "caption": "El alcalde cabecea como paloma con pancarta; la delegada le tira una miga y remata."
+    },
+    {
+      "kind": "character_sheet",
+      "character": "alcalde",
+      "file": "char_alcalde.png",
+      "caption": "Alcalde Bermúdez"
+    },
+    {
+      "kind": "character_sheet",
+      "character": "paloma_delegada",
+      "file": "char_paloma_delegada.png",
+      "caption": "Paloma Delegada"
+    },
+    {
+      "kind": "background",
+      "location": "plaza_noche",
+      "file": "bg_plaza_noche.png",
+      "caption": "Plaza de noche"
+    },
+    {
+      "kind": "background",
+      "location": "despacho_alcalde",
+      "file": "bg_despacho_alcalde.png",
+      "caption": "Despacho del alcalde"
+    },
+    {
+      "kind": "background",
+      "location": "plaza_dia",
+      "file": "bg_plaza_dia.png",
+      "caption": "Plaza de día"
+    }
+  ],
+  "estimated_seconds": 30.5,
+  "hashes": {
+    "key_s01.png": "799aedd6618c1bb5",
+    "key_s03.png": "4c833e2efb5f8647",
+    "key_s05.png": "ea360ed503b574b9",
+    "key_s07.png": "e1e6048c50489428",
+    "char_alcalde.png": "5656132680b3d564",
+    "char_paloma_delegada.png": "167172e17593fd0b",
+    "bg_plaza_noche.png": "77a50398bc433698",
+    "bg_despacho_alcalde.png": "072662e5ef3f20d0",
+    "bg_plaza_dia.png": "1a994623241c75f4"
+  }
+}

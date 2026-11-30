@@ -1,0 +1,245 @@
+{
+  "mood": "Conflicto laboral tratado como telediario nocturno: neón ácido, pintadas sindicales, luz dura de flash.",
+  "locations": [
+    {
+      "id": "plaza_noche",
+      "name": "Plaza de noche",
+      "description": "Plaza de barrio con estatua, persianas pintadas y neones; suelo lleno de palomas en piquete.",
+      "type": "city",
+      "sky": "#1a1b24",
+      "ground": "#2a2b36",
+      "accent": "#c6ff00",
+      "horizon": 0.62,
+      "mood": "neon",
+      "elements": [
+        {
+          "kind": "building",
+          "x": 0.15,
+          "y": 0.45,
+          "scale": 1.3,
+          "color": "#2b2d3a",
+          "depth": 0.2,
+          "text": ""
+        },
+        {
+          "kind": "building",
+          "x": 0.85,
+          "y": 0.42,
+          "scale": 1.4,
+          "color": "#23252f",
+          "depth": 0.2,
+          "text": ""
+        },
+        {
+          "kind": "column",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.0,
+          "color": "#8a8a8a",
+          "depth": 0.35,
+          "text": ""
+        },
+        {
+          "kind": "neon",
+          "x": 0.78,
+          "y": 0.3,
+          "scale": 0.8,
+          "color": "#ff2e88",
+          "depth": 0.3,
+          "text": "HUELGA"
+        },
+        {
+          "kind": "shutter",
+          "x": 0.2,
+          "y": 0.6,
+          "scale": 0.9,
+          "color": "#3a3c48",
+          "depth": 0.45,
+          "text": ""
+        },
+        {
+          "kind": "graffiti",
+          "x": 0.22,
+          "y": 0.58,
+          "scale": 0.8,
+          "color": "#c6ff00",
+          "depth": 0.46,
+          "text": "NI UNA MIGA MÁS"
+        },
+        {
+          "kind": "lamp",
+          "x": 0.9,
+          "y": 0.55,
+          "scale": 1.1,
+          "color": "#00d1ff",
+          "depth": 0.6,
+          "text": ""
+        },
+        {
+          "kind": "moon",
+          "x": 0.3,
+          "y": 0.12,
+          "scale": 0.6,
+          "color": "#f4f1ea",
+          "depth": 0.1,
+          "text": ""
+        }
+      ],
+      "ai_prompt": "plaza urbana nocturna, neones rosa y verde ácido, pintadas, estatua, estilo 2D plano contorno negro grueso"
+    },
+    {
+      "id": "despacho_alcalde",
+      "name": "Despacho del alcalde",
+      "description": "Despacho rancio con bandera, retrato oficial y ventana a la plaza; mesa enorme con formularios.",
+      "type": "office",
+      "sky": "#f4f1ea",
+      "ground": "#6b4a2b",
+      "accent": "#ff6b00",
+      "horizon": 0.7,
+      "mood": "normal",
+      "elements": [
+        {
+          "kind": "window",
+          "x": 0.75,
+          "y": 0.35,
+          "scale": 1.0,
+          "color": "#00d1ff",
+          "depth": 0.3,
+          "text": ""
+        },
+        {
+          "kind": "frame",
+          "x": 0.3,
+          "y": 0.3,
+          "scale": 0.9,
+          "color": "#c9a227",
+          "depth": 0.3,
+          "text": ""
+        },
+        {
+          "kind": "shelf",
+          "x": 0.12,
+          "y": 0.45,
+          "scale": 1.0,
+          "color": "#5a3d22",
+          "depth": 0.35,
+          "text": ""
+        },
+        {
+          "kind": "poster",
+          "x": 0.5,
+          "y": 0.25,
+          "scale": 0.7,
+          "color": "#ff2e88",
+          "depth": 0.3,
+          "text": "VOTA"
+        },
+        {
+          "kind": "table",
+          "x": 0.5,
+          "y": 0.8,
+          "scale": 1.4,
+          "color": "#4a2f18",
+          "depth": 0.8,
+          "text": ""
+        },
+        {
+          "kind": "chair",
+          "x": 0.5,
+          "y": 0.65,
+          "scale": 1.0,
+          "color": "#7a1f1f",
+          "depth": 0.6,
+          "text": ""
+        },
+        {
+          "kind": "lamp",
+          "x": 0.82,
+          "y": 0.72,
+          "scale": 0.7,
+          "color": "#c6ff00",
+          "depth": 0.75,
+          "text": ""
+        }
+      ],
+      "ai_prompt": "despacho oficial rancio, mesa enorme, retrato, ventana, estilo 2D plano contorno negro grueso"
+    },
+    {
+      "id": "plaza_dia",
+      "name": "Plaza de día",
+      "description": "La misma plaza bajo sol duro: tumbonas de palomas jubiladas, flashes de prensa, migas por el suelo.",
+      "type": "city",
+      "sky": "#00d1ff",
+      "ground": "#c9c3b5",
+      "accent": "#ff6b00",
+      "horizon": 0.62,
+      "mood": "absurdo",
+      "elements": [
+        {
+          "kind": "sun",
+          "x": 0.8,
+          "y": 0.12,
+          "scale": 0.8,
+          "color": "#ffd400",
+          "depth": 0.1,
+          "text": ""
+        },
+        {
+          "kind": "building",
+          "x": 0.15,
+          "y": 0.45,
+          "scale": 1.3,
+          "color": "#e6d9c3",
+          "depth": 0.2,
+          "text": ""
+        },
+        {
+          "kind": "building",
+          "x": 0.85,
+          "y": 0.42,
+          "scale": 1.4,
+          "color": "#d8c7aa",
+          "depth": 0.2,
+          "text": ""
+        },
+        {
+          "kind": "column",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 1.0,
+          "color": "#bdbdbd",
+          "depth": 0.35,
+          "text": ""
+        },
+        {
+          "kind": "sign",
+          "x": 0.25,
+          "y": 0.6,
+          "scale": 0.7,
+          "color": "#ff6b00",
+          "depth": 0.5,
+          "text": "CONVENIO FIRMADO"
+        },
+        {
+          "kind": "graffiti",
+          "x": 0.75,
+          "y": 0.6,
+          "scale": 0.7,
+          "color": "#ff2e88",
+          "depth": 0.5,
+          "text": "VICTORIA"
+        },
+        {
+          "kind": "cloud",
+          "x": 0.3,
+          "y": 0.15,
+          "scale": 0.8,
+          "color": "#f4f1ea",
+          "depth": 0.1,
+          "text": ""
+        }
+      ],
+      "ai_prompt": "plaza urbana a pleno sol, tumbonas, migas, carteles, estilo 2D plano contorno negro grueso"
+    }
+  ]
+}
