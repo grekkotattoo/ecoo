@@ -1,0 +1,66 @@
+{
+  "text": "Después, una presión interna capaz de cancelar tu contrato con la gravedad.",
+  "source": "elevenlabs-import+local-align",
+  "words": [
+    {
+      "text": "Después,",
+      "start": 0.1,
+      "end": 0.9400000000000001
+    },
+    {
+      "text": "una",
+      "start": 0.9400000000000001,
+      "end": 1.23
+    },
+    {
+      "text": "presión",
+      "start": 1.23,
+      "end": 1.6500000000000001
+    },
+    {
+      "text": "interna",
+      "start": 1.6500000000000001,
+      "end": 2.06
+    },
+    {
+      "text": "capaz",
+      "start": 2.06,
+      "end": 2.36
+    },
+    {
+      "text": "de",
+      "start": 2.36,
+      "end": 2.5100000000000002
+    },
+    {
+      "text": "cancelar",
+      "start": 2.5100000000000002,
+      "end": 3.0300000000000002
+    },
+    {
+      "text": "tu",
+      "start": 3.0300000000000002,
+      "end": 3.18
+    },
+    {
+      "text": "contrato",
+      "start": 3.18,
+      "end": 3.79
+    },
+    {
+      "text": "con",
+      "start": 3.79,
+      "end": 4.07
+    },
+    {
+      "text": "la",
+      "start": 4.07,
+      "end": 4.22
+    },
+    {
+      "text": "gravedad.",
+      "start": 4.22,
+      "end": 4.67
+    }
+  ]
+}

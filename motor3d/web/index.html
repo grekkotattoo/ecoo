@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio 3D Shorts</title>
+<style>
+@font-face { font-family: 'Montserrat'; font-weight: 900; src: url('/assets/fonts/montserrat-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('/assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+:root { --bg:#0e0d12; --panel:#18161f; --line:#2a2733; --txt:#f3f1f7; --mut:#9a95a8; --y:#FFE600; --r:#FF3B30; --g:#3ad07a; }
+* { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.45 system-ui, sans-serif; }
+header { padding:20px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+h1 { font:900 22px Montserrat, sans-serif; margin:0; letter-spacing:.5px } h1 span { color:var(--y) }
+.ep { color:var(--mut); font-weight:600 }
+main { display:grid; grid-template-columns: minmax(280px, 420px) 1fr; gap:24px; padding:24px; max-width:1200px; margin:auto }
+@media (max-width:820px){ main { grid-template-columns:1fr; padding:16px } }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px }
+.btns { display:flex; flex-direction:column; gap:10px }
+button, .btn { font:900 15px Montserrat, sans-serif; padding:14px 18px; border-radius:12px; border:0; cursor:pointer; text-align:center; text-decoration:none; display:block }
+.primary { background:var(--y); color:#111 } .sec { background:#2b2836; color:var(--txt) } .dl { background:var(--g); color:#06210f }
+button:disabled { opacity:.45; cursor:not-allowed }
+.phases { list-style:none; padding:0; margin:14px 0 0; display:flex; flex-direction:column; gap:8px }
+.phases li { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; background:#1f1c27 }
+.dot { width:12px; height:12px; border-radius:50%; background:#444; flex:none } .start .dot { background:var(--y); box-shadow:0 0 10px var(--y) } .done .dot { background:var(--g) } .failed .dot { background:var(--r) }
+.bar { height:8px; background:#2b2836; border-radius:6px; overflow:hidden; margin-top:12px } .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--y),var(--r)); transition:width .4s }
+#log { font:12px/1.4 ui-monospace, monospace; color:var(--mut); max-height:220px; overflow:auto; white-space:pre-wrap; margin-top:12px }
+.player { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start }
+video, iframe { width:min(100%, 340px); aspect-ratio:9/16; background:#000; border-radius:14px; border:1px solid var(--line) }
+.kv { font-size:13px; color:var(--mut) } .kv b { color:var(--txt) } .ok { color:var(--g) } .ko { color:var(--r) }
+</style></head><body>
+<header><h1>¿QUÉ PASARÍA SI<span>…?</span> · ESTUDIO 3D</h1><div class="ep">EP piloto: «¿Qué pasaría si estornudaras por el culo?» · 1080×1920 · 30 fps · H.264 + AAC</div></header>
+<main>
+  <section class="card">
+    <div class="btns">
+      <button class="primary" id="gen">▶ GENERAR VÍDEO</button>
+      <button class="sec" id="genAudio">♫ SOLO VOZ + LÍNEA DE TIEMPO + AUDIO</button>
+      <a class="btn sec" id="prev" href="/web/stage.html?mode=preview&scale=0.5" target="_blank">◉ PREVISUALIZAR EN TIEMPO REAL</a>
+    </div>
+    <ul class="phases" id="phases"></ul>
+    <div class="bar"><i id="bar"></i></div><div class="kv" id="eta"></div>
+    <div id="log"></div>
+  </section>
+  <section class="card">
+    <div class="player"><video id="vid" controls playsinline loop></video>
+      <div style="flex:1;min-width:220px"><a class="btn dl" id="dl" href="/download">⬇ DESCARGAR MP4</a><div class="kv" id="ver" style="margin-top:14px"></div></div></div>
+  </section>
+</main>
+<script>
+const PH = { voice: 'Voz ElevenLabs + timestamps', timeline: 'Línea de tiempo dinámica', audio: 'Diseño sonoro + mastering', render: 'Render 3D determinista', verify: 'Verificación MP4' };
+const ul = document.getElementById('phases'); const state = {};
+function draw() { ul.innerHTML = Object.entries(PH).map(([k, v]) => `<li class="${state[k] || ''}"><span class="dot"></span>${v}</li>`).join(''); } draw();
+const log = document.getElementById('log');
+async function status() { const s = await (await fetch('/api/status')).json();
+  document.getElementById('gen').disabled = document.getElementById('genAudio').disabled = s.running;
+  if (s.video) document.getElementById('vid').src = '/output/video_final.mp4?v=' + s.video.mtime; document.getElementById('dl').style.display = s.video ? 'block' : 'none';
+  const v = s.verify; document.getElementById('ver').innerHTML = v ? `<b>Verificación:</b> <span class="${v.ok ? 'ok' : 'ko'}">${v.ok ? 'OK' : 'FALLA'}</span><br>` + Object.entries(v.checks).map(([k, x]) => `${x ? '✔' : '✖'} ${k}`).join(' · ') + `<br>${v.duration}s · ${v.size_mb} MB · ${v.video.w}×${v.video.h} ${v.video.codec} ${v.video.fps} · ${v.audio.codec} ${v.audio.sr} Hz` : '';
+  document.getElementById('ver').innerHTML += `<br><br><b>Clave ElevenLabs:</b> ${s.apiKey ? 'configurada (timestamps reales)' : 'no configurada → clips importados / voz PREVIEW'}`; }
+status();
+const es = new EventSource('/api/events');
+es.onmessage = (m) => { const ev = JSON.parse(m.data);
+  if (ev.type === 'job' && ev.status === 'start') { for (const k in state) delete state[k]; log.textContent = ''; }
+  if (ev.type === 'phase') { state[ev.phase] = ev.status; draw(); }
+  if (ev.type === 'progress') { document.getElementById('bar').style.width = (ev.progress * 100).toFixed(1) + '%'; document.getElementById('eta').textContent = `${ev.done}/${ev.total} fotogramas · ETA ${ev.eta}s`; }
+  if (ev.msg && ev.type !== 'progress') { log.textContent += ev.msg + '\n'; log.scrollTop = 1e9; }
+  if (ev.type === 'job' && ev.status !== 'start') status(); };
+const go = (only) => fetch('/api/generate' + (only ? '?only=' + only : ''), { method: 'POST' }).then(status);
+document.getElementById('gen').onclick = () => go(); document.getElementById('genAudio').onclick = () => go('voice,timeline,audio');
+</script></body></html>

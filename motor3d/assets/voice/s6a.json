@@ -1,0 +1,26 @@
+{
+  "text": "Aunque lo verdaderamente aterrador...",
+  "source": "elevenlabs-import+local-align",
+  "words": [
+    {
+      "text": "Aunque",
+      "start": 0.08,
+      "end": 0.45
+    },
+    {
+      "text": "lo",
+      "start": 0.45,
+      "end": 0.59
+    },
+    {
+      "text": "verdaderamente",
+      "start": 0.59,
+      "end": 1.35
+    },
+    {
+      "text": "aterrador...",
+      "start": 1.35,
+      "end": 1.84
+    }
+  ]
+}

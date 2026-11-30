@@ -1,0 +1,31 @@
+{
+  "text": "Primero sentirías un cosquilleo traicionero.",
+  "source": "elevenlabs-import+local-align",
+  "words": [
+    {
+      "text": "Primero",
+      "start": 0.1,
+      "end": 0.48
+    },
+    {
+      "text": "sentirías",
+      "start": 0.48,
+      "end": 0.97
+    },
+    {
+      "text": "un",
+      "start": 0.97,
+      "end": 1.1
+    },
+    {
+      "text": "cosquilleo",
+      "start": 1.1,
+      "end": 1.6600000000000001
+    },
+    {
+      "text": "traicionero.",
+      "start": 1.6600000000000001,
+      "end": 2.27
+    }
+  ]
+}

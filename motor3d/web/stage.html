@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Stage</title>
+<style>
+@font-face { font-family: 'Montserrat'; font-weight: 900; src: url('/assets/fonts/montserrat-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; src: url('/assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+#stage { height:100vh; display:flex; align-items:center; justify-content:center; }
+#stage canvas { height:100vh; width:auto; display:block; }
+#play { display:none; position:fixed; inset:0; margin:auto; width:220px; height:80px; font:900 28px Montserrat, sans-serif; background:#FFE600; border:0; border-radius:40px; cursor:pointer; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><button id="play">▶ PLAY</button>
+<script type="module" src="/web/js/main.js"></script></body></html>

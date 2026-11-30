@@ -1,0 +1,106 @@
+{
+  "text": "Ahora orbitas la Tierra sin traje, sin oxígeno... y sin dignidad. Tu familia ya ha puesto tu habitación en alquiler.",
+  "source": "elevenlabs-import+local-align",
+  "words": [
+    {
+      "text": "Ahora",
+      "start": 0.04,
+      "end": 0.42
+    },
+    {
+      "text": "orbitas",
+      "start": 0.42,
+      "end": 0.9
+    },
+    {
+      "text": "la",
+      "start": 0.9,
+      "end": 1.07
+    },
+    {
+      "text": "Tierra",
+      "start": 1.07,
+      "end": 1.51
+    },
+    {
+      "text": "sin",
+      "start": 1.51,
+      "end": 1.73
+    },
+    {
+      "text": "traje,",
+      "start": 1.73,
+      "end": 2.15
+    },
+    {
+      "text": "sin",
+      "start": 2.15,
+      "end": 2.65
+    },
+    {
+      "text": "oxígeno...",
+      "start": 2.65,
+      "end": 3.16
+    },
+    {
+      "text": "y",
+      "start": 3.16,
+      "end": 3.25
+    },
+    {
+      "text": "sin",
+      "start": 3.25,
+      "end": 3.47
+    },
+    {
+      "text": "dignidad.",
+      "start": 3.47,
+      "end": 4.47
+    },
+    {
+      "text": "Tu",
+      "start": 4.47,
+      "end": 4.64
+    },
+    {
+      "text": "familia",
+      "start": 4.64,
+      "end": 5.16
+    },
+    {
+      "text": "ya",
+      "start": 5.16,
+      "end": 6.0200000000000005
+    },
+    {
+      "text": "ha",
+      "start": 6.0200000000000005,
+      "end": 6.19
+    },
+    {
+      "text": "puesto",
+      "start": 6.19,
+      "end": 6.62
+    },
+    {
+      "text": "tu",
+      "start": 6.62,
+      "end": 6.88
+    },
+    {
+      "text": "habitación",
+      "start": 6.88,
+      "end": 7.58
+    },
+    {
+      "text": "en",
+      "start": 7.58,
+      "end": 7.75
+    },
+    {
+      "text": "alquiler.",
+      "start": 7.75,
+      "end": 8.39
+    }
+  ]
+}

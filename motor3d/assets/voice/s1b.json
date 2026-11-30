@@ -1,0 +1,81 @@
+{
+  "text": "pero la evolución cometió un error fatal si alguna vez estornudas por la de atrás.",
+  "source": "elevenlabs-import+local-align",
+  "words": [
+    {
+      "text": "pero",
+      "start": 0.1,
+      "end": 0.36
+    },
+    {
+      "text": "la",
+      "start": 0.36,
+      "end": 0.5
+    },
+    {
+      "text": "evolución",
+      "start": 0.5,
+      "end": 1.06
+    },
+    {
+      "text": "cometió",
+      "start": 1.06,
+      "end": 1.51
+    },
+    {
+      "text": "un",
+      "start": 1.51,
+      "end": 1.6600000000000001
+    },
+    {
+      "text": "error",
+      "start": 1.6600000000000001,
+      "end": 2.07
+    },
+    {
+      "text": "fatal",
+      "start": 2.07,
+      "end": 2.5
+    },
+    {
+      "text": "si",
+      "start": 2.5,
+      "end": 2.64
+    },
+    {
+      "text": "alguna",
+      "start": 2.64,
+      "end": 3.02
+    },
+    {
+      "text": "vez",
+      "start": 3.02,
+      "end": 3.21
+    },
+    {
+      "text": "estornudas",
+      "start": 3.21,
+      "end": 3.7800000000000002
+    },
+    {
+      "text": "por",
+      "start": 3.7800000000000002,
+      "end": 4.07
+    },
+    {
+      "text": "la",
+      "start": 4.07,
+      "end": 4.21
+    },
+    {
+      "text": "de",
+      "start": 4.21,
+      "end": 4.36
+    },
+    {
+      "text": "atrás.",
+      "start": 4.36,
+      "end": 4.74
+    }
+  ]
+}

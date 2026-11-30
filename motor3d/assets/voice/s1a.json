@@ -1,0 +1,41 @@
+{
+  "text": "Tu cuerpo tiene dos salidas de emergencia...",
+  "source": "elevenlabs-import+local-align",
+  "words": [
+    {
+      "text": "Tu",
+      "start": 0.11,
+      "end": 0.22
+    },
+    {
+      "text": "cuerpo",
+      "start": 0.22,
+      "end": 0.58
+    },
+    {
+      "text": "tiene",
+      "start": 0.58,
+      "end": 0.84
+    },
+    {
+      "text": "dos",
+      "start": 0.84,
+      "end": 0.98
+    },
+    {
+      "text": "salidas",
+      "start": 0.98,
+      "end": 1.31
+    },
+    {
+      "text": "de",
+      "start": 1.31,
+      "end": 1.42
+    },
+    {
+      "text": "emergencia...",
+      "start": 1.42,
+      "end": 2.0300000000000002
+    }
+  ]
+}

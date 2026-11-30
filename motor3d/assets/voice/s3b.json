@@ -1,0 +1,101 @@
+{
+  "text": "Felicidades: acabas de inventar la propulsión hipersónica barata. La NASA quiere tu patente, pero tu salón ya no existe.",
+  "source": "elevenlabs-import+local-align",
+  "words": [
+    {
+      "text": "Felicidades:",
+      "start": 0.1,
+      "end": 0.9
+    },
+    {
+      "text": "acabas",
+      "start": 0.9,
+      "end": 1.81
+    },
+    {
+      "text": "de",
+      "start": 1.81,
+      "end": 2
+    },
+    {
+      "text": "inventar",
+      "start": 2,
+      "end": 2.57
+    },
+    {
+      "text": "la",
+      "start": 2.57,
+      "end": 2.7600000000000002
+    },
+    {
+      "text": "propulsión",
+      "start": 2.7600000000000002,
+      "end": 3.48
+    },
+    {
+      "text": "hipersónica",
+      "start": 3.48,
+      "end": 4.29
+    },
+    {
+      "text": "barata.",
+      "start": 4.29,
+      "end": 5.17
+    },
+    {
+      "text": "La",
+      "start": 5.17,
+      "end": 5.3500000000000005
+    },
+    {
+      "text": "NASA",
+      "start": 5.3500000000000005,
+      "end": 5.68
+    },
+    {
+      "text": "quiere",
+      "start": 5.68,
+      "end": 6.25
+    },
+    {
+      "text": "tu",
+      "start": 6.25,
+      "end": 6.44
+    },
+    {
+      "text": "patente,",
+      "start": 6.44,
+      "end": 7.37
+    },
+    {
+      "text": "pero",
+      "start": 7.37,
+      "end": 7.7
+    },
+    {
+      "text": "tu",
+      "start": 7.7,
+      "end": 7.88
+    },
+    {
+      "text": "salón",
+      "start": 7.88,
+      "end": 8.27
+    },
+    {
+      "text": "ya",
+      "start": 8.27,
+      "end": 8.45
+    },
+    {
+      "text": "no",
+      "start": 8.45,
+      "end": 8.64
+    },
+    {
+      "text": "existe.",
+      "start": 8.64,
+      "end": 9.1
+    }
+  ]
+}
