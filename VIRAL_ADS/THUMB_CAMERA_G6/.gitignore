@@ -1,0 +1,4 @@
+# fotogramas intermedios (se regeneran con PROYECTO/scripts/render_all.sh)
+RENDERS/*/
+RENDERS/*.log
+RENDERS/DONE
