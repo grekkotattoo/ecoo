@@ -55,29 +55,62 @@ bp=nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value=.35; nt.l
 cr=nt.nodes.new("ShaderNodeMix"); cr.data_type='RGBA'; cr.inputs["A"].default_value=(.05,.05,.055,1); cr.inputs["B"].default_value=(.16,.15,.14,1); nt.links.new(n.outputs["Fac"],cr.inputs["Factor"]); nt.links.new(cr.outputs["Result"],nt.nodes["Principled BSDF"].inputs["Base Color"])
 M_black=mat("blackplastic",(.015,.015,.017),.35); M_metal=mat("metal",(.8,.8,.82),.28,1)
 M_glass=mat("lens",(.03,.01,.16),.04,.4,Coat_Weight=1,Coat_Roughness=.02,Specular_IOR_Level=1)
-M_deck=mat("deck",(.55,.25,.08),.45); M_grip=mat("grip",(.02,.02,.02),.95)
+M_deck=mat("deck",(.55,.03,.02),.4); M_grip=mat("grip",(.02,.02,.02),.95)
 M_wheel=mat("wheel",(.95,.72,.05),.4); M_steel=mat("steel",(.7,.72,.75),.22,1)
 M_flash=mat("flashwin",(.04,.04,.05),.1,Emission_Color=(1,1,1),Emission_Strength=0.0)
 M_btn=mat("btn",(.02,.02,.02),.3)
-# ---------- cámara de producto
-CW,CH,CD=4.8,2.0,1.5
+# ---------- cámara de producto (medidas tomadas de las capturas originales)
+import bmesh
+CW,CH,CD=4.5,2.05,1.3; FW,FH=CW-.16,CH-.16
+SPEC={"yellow":dict(lens=(.59,.60),slot=(.15,.17,.12,.08)),"red":dict(lens=(.555,.64),slot=(.1335,.185,.113,.07)),
+      "blue":dict(lens=(.53,.62),slot=(.1225,.27,.115,.06)),"green":dict(lens=(.57,.62),slot=(.15,.17,.12,.08))}
+BODYC={"yellow":(.92,.62,.012),"red":(.76,.022,.012),"blue":(.016,.06,.58),"green":(.2,.6,.03)}
+def lathe(name,prof,m,loc,seg=72):
+    me=bpy.data.meshes.new(name); bm=bmesh.new(); rings=[]
+    for (r,d) in prof:
+        if r==0: rings.append([bm.verts.new((0,-d,0))])
+        else: rings.append([bm.verts.new((r*math.cos(2*math.pi*i/seg),-d,r*math.sin(2*math.pi*i/seg))) for i in range(seg)])
+    for A,B in zip(rings,rings[1:]):
+        for i in range(seg):
+            j=(i+1)%seg
+            if len(A)==1: f=(A[0],B[j],B[i])
+            elif len(B)==1: f=(A[i],A[j],B[0])
+            else: f=(A[i],A[j],B[j],B[i])
+            bm.faces.new(f)
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free()
+    o=bpy.data.objects.new(name,me); sc.collection.objects.link(o); o.location=loc; put(o,m)
+    for p in me.polygons: p.use_smooth=True
+    return o
+M_barrel=mat("barrel",(.012,.012,.014),.22,.2,Specular_IOR_Level=.8)
+M_lensglass=mat("lensglass",(.01,.005,.05),.05,.55,Coat_Weight=1,Coat_Roughness=.02,Emission_Color=(.35,.1,.9,1),Emission_Strength=.025)
 def make_camera(color,x=0,y=0,z=0,yaw=0):
-    root=bpy.data.objects.new("cam_"+color,None); sc.collection.objects.link(root); root.location=(x,y,z); root.rotation_euler=(0,0,yaw)
-    body_col={"yellow":(.9,.6,.015),"red":(.62,.02,.012),"blue":(.012,.06,.5),"green":(.18,.55,.03)}[color]
-    cube("body",(CW,CD,CH),(0,0,0),mat("b"+color,body_col,.4),bevel=.14,parent=root)
-    fm=img_mat("front"+color,TEX+f"front_{color}.png",.55)
-    plane("front",CW-.34,CH-.34,(0,-CD/2-.004,0),(math.pi/2,0,0),fm,root)
-    rm=img_mat("rear"+color,TEX+"rear.png",.25,emit=1.0)
-    plane("rear",CW-.34,CH-.34,(0,CD/2+.004,0),(math.pi/2,0,math.pi),rm,root)
-    lx=(.62-.5)*(CW-.34); lz=(.5-.58)*(CH-.34)
-    cyl("ring",.66,.34,(lx,-CD/2-.16,lz),M_black,(math.pi/2,0,0),root)
-    cyl("ring2",.5,.4,(lx,-CD/2-.2,lz),M_steel,(math.pi/2,0,0),root)
-    cyl("glass",.42,.42,(lx,-CD/2-.21,lz),M_glass,(math.pi/2,0,0),root)
-    fx=(.115-.5)*(CW-.34); fz=(.5-.145)*(CH-.34)
-    fl=plane("flash",.5,.2,(fx,-CD/2-.012,fz),(math.pi/2,0,0),M_flash.copy(),root)
-    cyl("b1",.17,.14,(-.2,0,CH/2+.05),M_btn,(0,0,0),root); cyl("b2",.17,.14,(.45,0,CH/2+.05),M_btn,(0,0,0),root)
-    cube("lug",(.35,.35,.5),(-CW/2-.1,0,.55),M_metal,.08,parent=root)
-    torus("keyring",.55,.07,(-CW/2-.55,0,.55),M_steel,(math.pi/2,0,0),root)
+    sp=SPEC[color]; root=bpy.data.objects.new("cam_"+color,None); sc.collection.objects.link(root); root.location=(x,y,z); root.rotation_euler=(0,0,yaw)
+    bm_=mat("b"+color,BODYC[color],.34,Specular_IOR_Level=.5,Coat_Weight=.25,Coat_Roughness=.2)
+    cube("body",(CW,CD,CH),(0,0,0),bm_,bevel=.09,parent=root)
+    def tex(n,rough=.38): return img_mat(n+color,TEX+f"{n}_{color}.png",rough)
+    plane("front",FW,FH,(0,-CD/2-.003,0),(math.pi/2,0,0),tex("front"),root)
+    plane("top",FW,CD-.16,(0,0,CH/2+.003),(0,0,0),tex("top"),root)
+    plane("end",CD-.16,FH,(CW/2+.003,0,0),(math.pi/2,0,math.pi/2),tex("end"),root)
+    plane("rear",FW,FH,(0,CD/2+.003,0),(math.pi/2,0,math.pi),img_mat("rear"+color,TEX+f"rear_{color}.png",.2,emit=0.9),root)
+    # objetivo: barril negro que sobresale y cristal HUNDIDO en su interior
+    lx=(sp["lens"][0]-.5)*FW; lz=(.5-sp["lens"][1])*FH; fy_=-CD/2
+    barrel=[(.50,.0),(.50,.20),(.485,.265),(.45,.285),(.415,.285),(.395,.24),(.39,.05),(.33,.04),(.325,.05)]
+    lathe("barrel",barrel,M_barrel,(lx,fy_,lz),72).parent=root
+    glass=[(0,.10),(.08,.098),(.16,.09),(.24,.075),(.325,.05)]
+    lathe("lensglass",glass,M_lensglass,(lx,fy_,lz),72).parent=root
+    ring=[(.325,.05),(.34,.06),(.39,.075)]
+    lathe("ringsteel",ring,M_steel,(lx,fy_,lz),72).parent=root
+    cx,cy,w,h=sp["slot"]; fl=plane("flash",w*FW*.96,h*FH*.9,((cx-.5)*FW,-CD/2-.006,(.5-cy)*FH),(math.pi/2,0,0),M_flash.copy(),root)
+    # botones superiores con collar del color del cuerpo
+    for bx,rc,rd in((-.78,.29,.21),(-.04,.25,.18)):
+        cyl("collar",rc,.10,(bx,.1,CH/2+.03),bm_,(0,0,0),root); cyl("dome",rd,.13,(bx,.1,CH/2+.09),M_btn,(0,0,0),root)
+    # pestaña plana con agujero (llavero) y cadena
+    tab=cube("tab",(.56,.5,.5),(-CW/2-.18,-CD/2+.25,0),bm_,.08,parent=root)
+    hole=cyl("hole",.12,1.0,(-CW/2-.28,-CD/2+.25,0),M_black,(math.pi/2,0,0),None,24)
+    md=tab.modifiers.new("h","BOOLEAN"); md.operation='DIFFERENCE'; md.object=hole
+    bpy.context.view_layer.objects.active=tab; bpy.ops.object.modifier_apply(modifier="b"); bpy.ops.object.modifier_apply(modifier="h"); bpy.data.objects.remove(hole)
+    for i in range(4):
+        lk=torus("link",.13,.032,(-CW/2-.28-.2*i-.05,-CD/2+.25,-.12*i*i*.35),M_steel,(0 if i%2==0 else math.pi/2,0,0),root); lk.scale=(1.4,1,1)
     root["flash_obj"]=fl.name
     return root
 # ---------- tabla de dedos
@@ -137,10 +170,8 @@ except: pass
 sc.cycles.max_bounces=6; sc.cycles.use_adaptive_sampling=True; sc.cycles.adaptive_threshold=.03
 sc.render.resolution_x=int(1080*SCALE); sc.render.resolution_y=int(1920*SCALE); sc.render.resolution_percentage=100
 sc.render.fps=FPS; sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.35
-sc.view_settings.view_transform='AgX'
-try: sc.view_settings.look='AgX - Medium High Contrast'
-except: pass
-sc.view_settings.exposure=-0.2
+sc.view_settings.view_transform='Standard'
+sc.view_settings.exposure=-0.6
 sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGB'
 sc.frame_start=F0; sc.frame_end=F1; sc.frame_step=int(os.environ.get('STEP','1')); sc.render.filepath=OUT+"/f_"
 # ============ ACCIÓN
@@ -163,7 +194,7 @@ def board_pose(ta):
     roll=math.radians(14)*math.sin(math.pi*u)
     return x,z,pitch,roll,yaw
 if SEG=="action":
-    board,wheels=make_board(); cam=make_camera("yellow",0,0,1.25); cam.parent=board
+    board,wheels=make_board(); cam=make_camera("yellow",0,0,1.22); cam.parent=board
     board.rotation_mode='QUATERNION'
     # partículas de polvo balísticas desde el borde de la rampa
     ps=[]
@@ -215,5 +246,6 @@ elif SEG=="hero":
             u=sstep(0,3.0,t); tgt=Vector((cx+.4,0,1.15)); pos=Vector((cx+lerp(1.8,-1.0,u),-lerp(13,15,u),lerp(2.4,3.4,u))); lens=lerp(85,75,u)
         else:
             u=sstep(3.0,5.4,t); tgt=Vector((lerp(cx+.4,0,u),lerp(0,4.3,u),lerp(1.15,.8,u))); pos=Vector((lerp(cx-1,0,u),-lerp(11,24,u),lerp(3.4,15,u))); lens=lerp(75,62,u)
+        if os.environ.get('CHECK')=='red': pos=Vector((-.6,-4.6,4.2)); tgt=Vector((2.0,2.8,1.0)); lens=105
         aim(rc,pos,tgt,lens)
 bpy.ops.render.render(animation=True)
