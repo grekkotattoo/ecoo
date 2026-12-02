@@ -1,103 +1,93 @@
-"""Texturas fieles a las referencias (posiciones medidas sobre las capturas). Uso: python make_textures.py [screen_img]"""
-import sys, math
+"""Texturas EXACTAS: coordenadas medidas sobre las caras enderezadas (homografía) de las capturas originales.
+Fracciones (u,v) de la cara: u izquierda->derecha, v arriba->abajo. Uso: python make_textures.py [screen_img]"""
+import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-OUT="../tex/"; FD="/usr/share/fonts/opentype/inter/"
-W,H=2300,1000          # cara frontal / trasera
-TW,TH=2300,600         # cara superior
-EW,EH=600,1000         # cara lateral
-def F(name,s): return ImageFont.truetype(FD+name,s)
-def box(im,text,fontname,bx,fill,rot=0,outline=None,ow=6):
-    """Dibuja 'text' escalado EXACTAMENTE al rectángulo bx=(x0,y0,x1,y1) en px."""
-    f=F(fontname,300 if len(text)<=12 else 110); l=Image.new("RGBA",(2600,500),(0,0,0,0)); d=ImageDraw.Draw(l)
-    d.text((40,40),text,font=f,fill=fill,stroke_width=(ow if outline else 0),stroke_fill=outline)
-    bb=l.getbbox(); l=l.crop(bb); w=int(bx[2]-bx[0]); h=int(bx[3]-bx[1]); l=l.resize((max(1,w),max(1,h)),Image.LANCZOS)
+D=os.path.dirname(os.path.abspath(__file__)); OUT=D+"/../tex/"; FD=D+"/../fonts/"
+W,H=2250,1000; TW,TH=2250,830; EW,EH=830,1000          # frente/trasera 2.25:1, tapa 4.5x1.66, lateral 1.66x2.0
+PX="PoppinsExtraBold-Regular.ttf"; PB="PoppinsBlack-Regular.ttf"; PM="PoppinsMedium-Regular.ttf"; PS="PoppinsSemiBold-Regular.ttf"; OS="Oswald-Light.ttf"
+BODY={"yellow":(247,208,40),"red":(230,46,34),"blue":(28,88,200),"green":(150,214,70)}
+def F(n,s): return ImageFont.truetype(FD+n,s)
+def box(im,text,font,b,fill,outline=None,ow=0,rot=0,keep_h=False):
+    """Texto escalado exactamente a la caja b=(x0,y0,x1,y1) en px (caja de tinta)."""
+    f=F(font,260); l=Image.new("RGBA",(len(text)*260+200,500),(0,0,0,0)); d=ImageDraw.Draw(l)
+    d.text((60,60),text,font=f,fill=fill,stroke_width=ow,stroke_fill=outline); l=l.crop(l.getbbox())
+    l=l.resize((max(1,int(b[2]-b[0])),max(1,int(b[3]-b[1]))),Image.LANCZOS)
     if rot: l=l.rotate(rot,expand=True)
-    im.paste(l,(int(bx[0]),int(bx[1])),l)
-def fx(v): return v*W
-def fy(v): return v*H
+    im.paste(l,(int(b[0]),int(b[1])),l)
+def U(u,w=W): return u*w
+def V(v,h=H): return v*h
+def R(u0,v0,u1,v1,w=W,h=H): return (U(u0,w),V(v0,h),U(u1,w),V(v1,h))
 def rr(d,b,r,fill): d.rounded_rectangle(b,radius=r,fill=fill)
-def slot(d,x0,x1,y0,y1): rr(d,(fx(x0),fy(y0),fx(x1),fy(y1)),int(fy(y1-y0)/2),(10,10,12))
-def vf(d,x0,x1,y0,y1,gray=False):
-    rr(d,(fx(x0),fy(y0),fx(x1),fy(y1)),18,(14,14,16))
-    if gray: rr(d,(fx(x0)+20,fy(y0)+16,fx(x1)-20,fy(y1)-16),10,(95,88,90))
-def poly(d,pts,fill): d.polygon([(fx(x),fy(y)) for x,y in pts],fill=fill)
-def curve(p0,p1,p2,n=40):
-    return [((1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]) for t in [i/n for i in range(n+1)]]
-# ------------------------------------------------------------------ AMARILLA
-def yellow():
-    Y=(246,206,28); im=Image.new("RGB",(W,H),Y); d=ImageDraw.Draw(im)
-    cols=[(26,26,118),(32,48,185),(30,64,205),(120,34,140),(214,32,60),(240,110,32),(246,168,34),(248,196,36)]
-    top=.27; bot=.97
-    # bloque de franjas completo (recortado por máscara)
-    st=Image.new("RGB",(W,H),Y); sd=ImageDraw.Draw(st); n=len(cols)
-    for i,c in enumerate(cols): sd.rectangle((0,fy(top+(bot-top)*i/n) if i else 0,W,fy(top+(bot-top)*(i+1)/n)+2),fill=c)
-    mask=Image.new("L",(W,H),0); md=ImageDraw.Draw(mask)
-    C1=curve((.31,.27),(.20,.55),(.12,.975)); C2=curve((.34,.29),(.25,.58),(.17,.975))   # hueco amarillo 'swoosh'
-    left=[(.03,.27)]+C1+[(.03,.975)]
-    main=[(.97,.975)]+C2[::-1]+curve((.34,.29),(.45,.18),(.62,.17))[1:]+[(.93,.17),(.985,.21),(.985,.975)]
-    md.polygon([(fx(x),fy(y)) for x,y in left],fill=255); md.polygon([(fx(x),fy(y)) for x,y in main],fill=255)
-    im.paste(st,(0,0),mask.filter(ImageFilter.GaussianBlur(1.2)))
-    box(im,"1984","Inter-Bold.otf",(fx(.80),fy(.24),fx(.945),fy(.43)),(245,245,250))
-    box(im,"THUMB","Inter-Black.otf",(fx(.29),fy(.065),fx(.345),fy(.09)),(190,28,36))
-    box(im,"CAMERA","Inter-Black.otf",(fx(.29),fy(.10),fx(.44),fy(.175)),(190,28,36))
-    box(im,"Record Anytime Anywhere","Inter-Medium.otf",(fx(.46),fy(.085),fx(.81),fy(.165)),(74,70,64))
-    d=ImageDraw.Draw(im); slot(d,.09,.21,.13,.21); vf(d,.85,.97,.03,.15,gray=True); return im
-# ------------------------------------------------------------------ ROJA
-def red():
-    R=(222,40,30); im=Image.new("RGB",(W,H),R); d=ImageDraw.Draw(im)
-    box(im,"THUMB","Inter-Black.otf",(fx(.03),fy(.31),fx(.295),fy(.46)),(252,252,252))
-    box(im,"CAMERA","Inter-Black.otf",(fx(.03),fy(.50),fx(.97),fy(.93)),(252,252,252))
+def common_front(im):
     d=ImageDraw.Draw(im)
-    for i in range(6): d.rectangle((fx(.75),fy(.23+i*.0345),fx(.82),fy(.23+i*.0345+.0185)),fill=(252,252,252))
-    slot(d,.077,.19,.15,.22); vf(d,.85,.97,.23,.43); return im
-# ------------------------------------------------------------------ AZUL
+    rr(d,R(.080,.155,.192,.215),int(V(.03)),(10,10,12))                  # ventana flash (ranura)
+    rr(d,R(.838,.090,.960,.280),16,(10,10,12)); rr(d,R(.848,.110,.950,.260),10,(38,38,42))  # visor
+    return d
+def bez(p0,p1,p2,n=40): return [((1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]) for t in [i/n for i in range(n+1)]]
+def yellow():
+    im=Image.new("RGB",(W,H),BODY["yellow"])
+    bands=[(.0,(24,22,100)),(.37,(36,30,140)),(.49,(14,32,205)),(.578,(150,14,108)),(.672,(236,12,34)),(.758,(250,96,26)),(.853,(252,166,30)),(.903,(252,196,40))]
+    st=Image.new("RGB",(W,H)); sd=ImageDraw.Draw(st)
+    for i,(v0,c) in enumerate(bands):
+        v1=bands[i+1][0] if i+1<len(bands) else 1.0; sd.rectangle(R(0,v0,1,v1),fill=c)
+    m=Image.new("L",(W,H),0); md=ImageDraw.Draw(m)
+    left=bez((.270,.335),(.170,.55),(.128,.935)); main_l=bez((.300,.335),(.195,.55),(.153,.935))
+    top=bez((.300,.335),(.37,.25),(.50,.25))
+    LB=[(.031,.375),(.045,.35),(.270,.335)]+left[1:]+[(.031,.935)]
+    MB=[(.153,.935)]+main_l[::-1][1:]+top[1:]+[(.955,.25),(.975,.265),(.982,.30),(.982,.935)]
+    md.polygon([(U(x),V(y)) for x,y in LB],fill=255); md.polygon([(U(x),V(y)) for x,y in MB],fill=255)
+    im.paste(st,(0,0),m.filter(ImageFilter.GaussianBlur(1.0)))
+    box(im,"1984",OS,R(.778,.320,.942,.524),(250,250,252))
+    box(im,"THUMB",PX,R(.273,.110,.311,.130),(200,30,40)); box(im,"CAMERA",PX,R(.273,.150,.413,.200),(200,30,40))
+    box(im,"Record Anytime Anywhere",PS,R(.433,.120,.791,.180),(98,92,80))
+    common_front(im); return im
+def red():
+    im=Image.new("RGB",(W,H),BODY["red"])
+    box(im,"THUMB",PX,R(.036,.330,.293,.440),(252,252,250)); box(im,"CAMERA",PB,R(.036,.520,.960,.860),(252,252,250))
+    d=common_front(im)
+    for i in range(6):
+        v=.106+i*(.28-.106-.016)/5; d.rectangle(R(.740,v,.810,v+.017),fill=(252,252,250))
+    return im
 def blue():
-    B=(34,70,200); im=Image.new("RGB",(W,H),B); d=ImageDraw.Draw(im)
-    teal=(70,196,215); d.rectangle((0,fy(.50),W,H),fill=teal)
-    d.rectangle((0,fy(.43),W,fy(.455)),fill=(70,170,235)); d.rectangle((0,fy(.47),W,fy(.49)),fill=(70,170,235))
-    poly(d,[(.20,.97),(.33,.60),(.44,.97)],(214,52,62)); poly(d,[(.44,.97),(.56,.62),(.70,.97)],(252,200,40))
-    poly(d,[(.77,.97),(.87,.55),(.985,.97)],(232,60,60)); poly(d,[(.03,.60),(.09,.52),(.13,.78),(.03,.80)],(252,200,40))
-    d.ellipse((fx(.52),fy(.66),fx(.70),fy(1.02)),fill=(30,190,200)); d.ellipse((fx(.12),fy(.78),fx(.15),fy(.84)),fill=(30,60,160)); d.ellipse((fx(.36),fy(.86),fx(.39),fy(.92)),fill=(30,60,160))
-    box(im,"CAMERA","Inter-Black.otf",(fx(.04),fy(.52),fx(.32),fy(.64)),(250,222,60),outline=(30,40,60),ow=5)
-    box(im,"THUMB","Inter-Black.otf",(fx(.04),fy(.66),fx(.22),fy(.76)),(210,230,220),outline=(30,40,60),ow=4)
-    box(im,"1984","Inter-Black.otf",(fx(.80),fy(.74),fx(.96),fy(.93)),(250,222,60),outline=(30,40,60),ow=5)
-    box(im,"THUMB","Inter-Bold.otf",(fx(.24),fy(.27),fx(.30),fy(.295)),(250,214,60))
-    box(im,"CAMERA","Inter-Black.otf",(fx(.24),fy(.305),fx(.34),fy(.365)),(250,214,60))
-    box(im,"Record Anytime Anywhere","Inter-Medium.otf",(fx(.355),fy(.30),fx(.66),fy(.36)),(240,245,255))
-    d=ImageDraw.Draw(im); slot(d,.065,.18,.24,.30); vf(d,.83,.96,.33,.57); return im
-# ------------------------------------------------------------------ VERDE
-def green():
-    G=(126,206,40); im=Image.new("RGB",(W,H),G); d=ImageDraw.Draw(im)
-    box(im,"THUMB","Inter-Black.otf",(fx(.29),fy(.065),fx(.345),fy(.09)),(30,70,16))
-    box(im,"CAMERA","Inter-Black.otf",(fx(.29),fy(.10),fx(.44),fy(.175)),(30,70,16))
-    box(im,"Record Anytime Anywhere","Inter-Medium.otf",(fx(.46),fy(.085),fx(.81),fy(.165)),(40,80,20))
-    d=ImageDraw.Draw(im); slot(d,.09,.21,.13,.21); vf(d,.85,.97,.05,.22); return im
-BODY={"yellow":(246,206,28),"red":(222,40,30),"blue":(34,70,200),"green":(126,206,40)}
-# ------------------------------------------------------------------ CARA SUPERIOR (texto girado, leído desde atrás)
+    im=Image.new("RGB",(W,H),BODY["blue"]); d=ImageDraw.Draw(im)
+    d.rectangle(R(0,.45,1,.48),fill=(96,196,240)); d.rectangle(R(0,.50,1,.52),fill=(96,196,240)); d.rectangle(R(0,.52,1,.975),fill=(62,192,222))
+    P=lambda pts,c: d.polygon([(U(x),V(y)) for x,y in pts],fill=c)
+    P([(.12,.66),(.20,.55),(.27,.66)],(252,204,44)); P([(.33,.97),(.43,.58),(.53,.97)],(222,52,72)); P([(.43,.97),(.50,.64),(.58,.97)],(252,204,44))
+    d.ellipse(R(.60,.66,.75,1.06),fill=(30,196,206)); P([(.82,.80),(.89,.54),(.965,.80)],(222,52,72)); P([(.70,.97),(.76,.78),(.83,.97)],(252,204,44))
+    for (u,v) in [(.30,.88),(.56,.60),(.93,.62),(.10,.90)]: d.ellipse(R(u-.008,v-.017,u+.008,v+.017),fill=(30,70,170))
+    O=(28,36,70)
+    box(im,"CAMERA",PB,R(.050,.640,.320,.740),(250,224,64),O,8); box(im,"THUMB",PB,R(.053,.770,.270,.860),(214,228,226),O,8)
+    box(im,"1984",PB,R(.800,.750,.940,.870),(250,224,64),O,8)
+    box(im,"THUMB",PX,R(.284,.130,.320,.155),(250,214,64)); box(im,"CAMERA",PX,R(.284,.170,.435,.240),(250,214,64))
+    box(im,"Record Anytime Anywhere",PM,R(.449,.200,.796,.260),(240,245,255))
+    common_front(im); return im
+def green():   # NOTA: las referencias solo muestran la TRASERA verde; frente = maqueta del molde común.
+    im=Image.new("RGB",(W,H),BODY["green"]); c=(30,72,18)
+    box(im,"THUMB",PX,R(.273,.110,.311,.130),c); box(im,"CAMERA",PX,R(.273,.150,.413,.200),c)
+    box(im,"Record Anytime Anywhere",PM,R(.433,.116,.791,.184),c); common_front(im); return im
+TXT={"red":(252,240,240),"yellow":(200,30,40),"blue":(250,214,60),"green":(30,72,18)}
 def top(color):
     im=Image.new("RGB",(TW,TH),BODY[color]); t=Image.new("RGBA",(TW,TH),(0,0,0,0))
-    col={"red":(252,240,240),"yellow":(190,28,36),"blue":(250,214,60),"green":(30,70,16)}[color]
-    box(t,"THUMB CAMERA","Inter-Black.otf",(340,300,920,380),col); box(t,"Record Anytime Anywhere","Inter-Medium.otf",(340,400,920,455),col)
-    t=t.rotate(180); im.paste(t,(0,0),t); return im
-# ------------------------------------------------------------------ CARA LATERAL DERECHA (altavoz: 2x3 puntos + texto vertical)
+    # medido: u .52-.91 ; v(desde el frente) .75-.84  -> en imagen (arriba = trasera) y = 1-v ; texto girado 180º
+    box(t,"THUMB CAMERA",PX,R(.52,.16,.80,.205,TW,TH),TXT[color]); box(t,"Record Anytime Anywhere",PM,R(.52,.215,.91,.25,TW,TH),TXT[color])
+    seg=t.crop((int(.52*TW),int(.16*TH),int(.91*TW),int(.25*TH))).rotate(180)
+    im.paste(seg,(int(.52*TW),int(.16*TH)),seg); return im
 def end(color):
     im=Image.new("RGB",(EW,EH),BODY[color]); d=ImageDraw.Draw(im)
     for r in range(3):
         for c in range(2):
-            x=EW*(.42+c*.16); y=EH*(.72+r*.07); d.ellipse((x-11,y-11,x+11,y+11),fill=(60,12,12) if color=="red" else (20,20,24))
-    col={"red":(252,240,240),"yellow":(190,28,36),"blue":(250,214,60),"green":(30,70,16)}[color]
-    t=Image.new("RGBA",(EW,EH),(0,0,0,0)); box(t,"THUMB","Inter-Bold.otf",(120,150,200,185),col); box(t,"CAMERA","Inter-Black.otf",(120,195,540,285),col)
-    t=t.rotate(0); im.paste(t,(0,0),t); return im
-# ------------------------------------------------------------------ CARA TRASERA
+            x=U(.48+c*.23,EW); y=V(.64+r*.09,EH); d.ellipse((x-17,y-17,x+17,y+17),fill=(90,18,14) if color=="red" else (22,22,26))
+    box(im,"THUMB",PX,R(.19,.10,.45,.155,EW,EH),TXT[color]); box(im,"CAMERA",PX,R(.19,.18,.97,.40,EW,EH),TXT[color]); return im
 def rear(color,screen=None):
     im=Image.new("RGB",(W,H),BODY[color]); d=ImageDraw.Draw(im)
-    bx=(fx(.21),fy(.18),fx(.75),fy(.86)); rr(d,bx,34,(8,8,10))
-    ix=(fx(.235),fy(.245),fx(.725),fy(.795))
-    if screen is None: rr(d,ix,12,(14,16,20))
-    else: im.paste(screen.resize((int(ix[2]-ix[0]),int(ix[3]-ix[1])),Image.LANCZOS),(int(ix[0]),int(ix[1])))
-    for yy in(.26,.51,.79):
-        cx,cy=fx(.87),fy(yy); r=fy(.095); d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(14,14,16)); d.ellipse((cx-r*.6,cy-r*.6,cx+r*.6,cy+r*.6),outline=(48,48,52),width=5)
-    rr(d,(fx(.04),fy(.15),fx(.14),fy(.28)),10,(14,14,16)); return im
+    rr(d,R(.04,.145,.145,.32),14,(12,12,14))
+    rr(d,R(.22,.19,.77,.88),40,(8,8,10))
+    sb=R(.307,.33,.697,.748)
+    if screen is None: rr(d,sb,8,(16,18,22))
+    else: im.paste(screen.resize((int(sb[2]-sb[0]),int(sb[3]-sb[1])),Image.LANCZOS),(int(sb[0]),int(sb[1])))
+    for v in(.25,.51,.80):
+        cx,cy,r=U(.877),V(v),U(.0425); d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(14,14,16)); d.ellipse((cx-r*.62,cy-r*.62,cx+r*.62,cy+r*.62),outline=(52,52,56),width=6)
+    return im
 if __name__=="__main__":
     scr=Image.open(sys.argv[1]).convert("RGB") if len(sys.argv)>1 else None
     for n,f in [("yellow",yellow),("red",red),("blue",blue),("green",green)]:
