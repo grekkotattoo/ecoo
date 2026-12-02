@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 D=os.path.dirname(os.path.abspath(__file__)); OUT=D+"/../tex/"; FD=D+"/../fonts/"
 W,H=2250,1000; TW,TH=2250,830; EW,EH=830,1000          # frente/trasera 2.25:1, tapa 4.5x1.66, lateral 1.66x2.0
 PX="PoppinsExtraBold-Regular.ttf"; PB="PoppinsBlack-Regular.ttf"; PM="PoppinsMedium-Regular.ttf"; PS="PoppinsSemiBold-Regular.ttf"; OS="Oswald-Light.ttf"
-BODY={"yellow":(247,208,40),"red":(230,46,34),"blue":(28,88,200),"green":(150,214,70)}
+BODY={"yellow":(247,208,40),"red":(230,46,34),"blue":(28,88,200),"green":(160,212,84)}
 def F(n,s): return ImageFont.truetype(FD+n,s)
 def box(im,text,font,b,fill,outline=None,ow=0,rot=0,keep_h=False):
     """Texto escalado exactamente a la caja b=(x0,y0,x1,y1) en px (caja de tinta)."""
@@ -65,6 +65,7 @@ def green():   # NOTA: las referencias solo muestran la TRASERA verde; frente = 
     im=Image.new("RGB",(W,H),BODY["green"]); c=(30,72,18)
     box(im,"THUMB",PX,R(.273,.110,.311,.130),c); box(im,"CAMERA",PX,R(.273,.150,.413,.200),c)
     box(im,"Record Anytime Anywhere",PM,R(.433,.116,.791,.184),c); common_front(im); return im
+REAR_BTN=[(.880,.245,1.0),(.880,.510,1.0),(.866,.805,1.08)]   # medido: el de abajo algo a la izquierda y mayor
 TXT={"red":(252,240,240),"yellow":(200,30,40),"blue":(250,214,60),"green":(30,72,18)}
 def top(color):
     im=Image.new("RGB",(TW,TH),BODY[color]); t=Image.new("RGBA",(TW,TH),(0,0,0,0))
@@ -74,6 +75,9 @@ def top(color):
     im.paste(seg,(int(.52*TW),int(.16*TH)),seg); return im
 def end(color):
     im=Image.new("RGB",(EW,EH),BODY[color]); d=ImageDraw.Draw(im)
+    if color=="blue":
+        d.rectangle(R(0,.45,1,.48,EW,EH),fill=(96,196,240)); d.rectangle(R(0,.50,1,.52,EW,EH),fill=(96,196,240)); d.rectangle(R(0,.52,1,.975,EW,EH),fill=(62,192,222))
+        d.polygon([(U(.05,EW),V(.95,EH)),(U(.25,EW),V(.62,EH)),(U(.45,EW),V(.95,EH))],fill=(252,204,44)); d.polygon([(U(.55,EW),V(.95,EH)),(U(.78,EW),V(.58,EH)),(U(.98,EW),V(.95,EH))],fill=(222,52,72))
     for r in range(3):
         for c in range(2):
             x=U(.48+c*.23,EW); y=V(.64+r*.09,EH); d.ellipse((x-17,y-17,x+17,y+17),fill=(90,18,14) if color=="red" else (22,22,26))
@@ -85,11 +89,15 @@ def rear(color,screen=None):
     sb=R(.307,.33,.697,.748)
     if screen is None: rr(d,sb,8,(16,18,22))
     else: im.paste(screen.resize((int(sb[2]-sb[0]),int(sb[3]-sb[1])),Image.LANCZOS),(int(sb[0]),int(sb[1])))
-    for v in(.25,.51,.80):
-        cx,cy,r=U(.877),V(v),U(.0425); d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(14,14,16)); d.ellipse((cx-r*.62,cy-r*.62,cx+r*.62,cy+r*.62),outline=(52,52,56),width=6)
+    for (u,v,k) in REAR_BTN:
+        cx,cy,r=U(u),V(v),U(.0425*k)*1.08; d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=tuple(int(c*.72) for c in BODY[color]))
+    rr(d,R(.050,.160,.135,.285),10,(40,40,44)); rr(d,R(.058,.175,.127,.270),8,(16,16,18))
     return im
+def crop(im,mx,my):
+    w,h=im.size; return im.crop((int(mx*w),int(my*h),w-int(mx*w),h-int(my*h)))
 if __name__=="__main__":
     scr=Image.open(sys.argv[1]).convert("RGB") if len(sys.argv)>1 else None
     for n,f in [("yellow",yellow),("red",red),("blue",blue),("green",green)]:
-        f().save(f"{OUT}front_{n}.png"); top(n).save(f"{OUT}top_{n}.png"); end(n).save(f"{OUT}end_{n}.png"); rear(n,scr).save(f"{OUT}rear_{n}.png")
+        crop(f(),.03/4.5,.03/2.0).save(f"{OUT}front_{n}.png"); crop(top(n),.16/4.5,.18/1.66).save(f"{OUT}top_{n}.png")
+        crop(end(n),.18/1.66,.16/2.0).save(f"{OUT}end_{n}.png"); crop(rear(n,scr),.15/4.5,.15/2.0).save(f"{OUT}rear_{n}.png")
     print("ok")

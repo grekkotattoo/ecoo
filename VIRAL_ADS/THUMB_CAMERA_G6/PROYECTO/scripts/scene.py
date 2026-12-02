@@ -21,7 +21,7 @@ def mat(name,col,rough=.5,metal=0,**kw):
 def img_mat(name,path,rough=.35,emit=0):
     m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; b=nt.nodes["Principled BSDF"]
     t=nt.nodes.new("ShaderNodeTexImage"); t.image=bpy.data.images.load(path); t.image.colorspace_settings.name="sRGB"
-    nt.links.new(t.outputs["Color"],b.inputs["Base Color"]); sin_(b,"Roughness",rough)
+    nt.links.new(t.outputs["Color"],b.inputs["Base Color"]); sin_(b,"Roughness",rough); sin_(b,"Coat Weight",.3); sin_(b,"Coat Roughness",.15); sin_(b,"Specular IOR Level",.5)
     if emit:
         nt.links.new(t.outputs["Color"],b.inputs["Emission Color"]); sin_(b,"Emission Strength",emit); sin_(b,"Base Color",(0,0,0,1))
     return m
@@ -65,7 +65,7 @@ CW,CH,CD=4.5,2.0,1.66
 LENS=(.567,.655)                      # centro del objetivo (u,v) en la cara frontal, común al molde
 SLOT=(.136,.185,.112,.06)             # ranura del flash (cu,cv,w,h)
 BTN=[(.197,.70,.32,.255),(.367,.70,.27,.20)]   # botones tapa: u, v desde el frente, radio collar, radio cúpula
-BODYC={"yellow":(.93,.63,.021),"red":(.86,.035,.018),"blue":(.012,.095,.58),"green":(.30,.67,.06)}
+BODYC={"yellow":(.93,.63,.021),"red":(.86,.035,.018),"blue":(.012,.095,.58),"green":(.35,.66,.09)}
 def lathe(name,prof,m,loc,seg=72):
     me=bpy.data.meshes.new(name); bm=bmesh.new(); rings=[]
     for (r,d) in prof:
@@ -82,6 +82,7 @@ def lathe(name,prof,m,loc,seg=72):
     o=bpy.data.objects.new(name,me); sc.collection.objects.link(o); o.location=loc; put(o,m)
     for p in me.polygons: p.use_smooth=True
     return o
+M_rbface=mat("rbface",(.03,.03,.033),.45)
 M_ringd=mat("ringd",(.12,.12,.14),.25,1)
 M_barrel=mat("barrel",(.010,.010,.012),.18,.15,Specular_IOR_Level=.8)
 M_lensglass=mat("lensglass",(.008,.004,.035),.04,.6,Coat_Weight=1,Coat_Roughness=.02,Emission_Color=(.35,.1,.9,1),Emission_Strength=.02)
@@ -97,11 +98,15 @@ def make_camera(color,x=0,y=0,z=0,yaw=0):
     fr=cube("rim",(CW,RIM*2,CH),(0,-CD/2+RIM,0),bm_,bevel=.13,parent=None)
     cutter=cube("cut",(CW-.14,1,CH-.14),(0,-CD/2,0),bm_,bevel=.06,parent=None)
     md=fr.modifiers.new("c","BOOLEAN"); md.operation='DIFFERENCE'; md.object=cutter; apply_all(fr); bpy.data.objects.remove(cutter); fr.parent=root
-    def tex(n,rough=.36): return img_mat(n+color,TEX+f"{n}_{color}.png",rough)
+    def tex(n,rough=.32): return img_mat(n+color,TEX+f"{n}_{color}.png",rough)
     plane("front",CW-.06,CH-.06,(0,-CD/2+RIM-.004,0),(math.pi/2,0,0),tex("front"),root)
     plane("top",CW-.32,CD-.36,(0,0,CH/2+.003),(0,0,0),tex("top"),root)
     plane("end",CD-.36,CH-.32,(CW/2+.003,0,0),(math.pi/2,0,math.pi/2),tex("end"),root)
-    plane("rear",CW-.3,CH-.3,(0,CD/2+.003,0),(math.pi/2,0,math.pi),img_mat("rear"+color,TEX+f"rear_{color}.png",.2,emit=0.9),root)
+    plane("rear",CW-.3,CH-.3,(0,CD/2+.003,0),(math.pi/2,0,math.pi),img_mat("rear"+color,TEX+f"rear_{color}.png",.3),root)
+    if os.path.exists(TEX+"screen.png"):
+        sm=img_mat("screen",TEX+"screen.png",.08,emit=1.0)
+    else: sm=mat("screenoff",(.01,.01,.012),.08)
+    plane("screen",.39*CW,.418*CH,(-(.502-.5)*CW,CD/2+.006,(.5-.539)*CH),(math.pi/2,0,math.pi),sm,root)
     # objetivo: barril negro saliente, anillo grueso y cristal hundido
     lx=(LENS[0]-.5)*(CW-.06); lz=(.5-LENS[1])*(CH-.06); fy_=-CD/2+RIM-.004
     lathe("barrel",[(.50,0),(.50,.17),(.488,.235),(.46,.26),(.415,.26),(.39,.225),(.37,.07),(.33,.06)],M_barrel,(lx,fy_,lz)).parent=root
@@ -116,7 +121,11 @@ def make_camera(color,x=0,y=0,z=0,yaw=0):
     tab=cube("tab",(.66,.5,.44),(-CW/2-.14,-CD/2+.3,0),bm_,.1,parent=None)
     hole=cyl("hole",.085,2.0,(-CW/2-.21,-CD/2+.3,0),M_black,(math.pi/2,0,0),None,24)
     md=tab.modifiers.new("h","BOOLEAN"); md.operation='DIFFERENCE'; md.object=hole; apply_all(tab); bpy.data.objects.remove(hole); tab.parent=root
-    cyl("mic",.035,.05,(-CW/2-.005,0,CH*.32),M_black,(0,math.pi/2,0),root,16)
+    for (u,v,k) in [(.880,.245,1.0),(.880,.510,1.0),(.866,.805,1.08)]:      # botones traseros 3D (medidos)
+        bx=-(u-.5)*CW; bz=(.5-v)*CH; r=.19*k
+        o=cyl("rbtn",r,.10,(bx,CD/2+.02,bz),M_btn,(math.pi/2,0,0),None,48); m3=o.modifiers.new("b","BEVEL"); m3.width=.03; m3.segments=3; apply_all(o); o.parent=root
+        cyl("rbtnface",r*.66,.012,(bx,CD/2+.072,bz),M_rbface,(math.pi/2,0,0),root,48)
+    cyl("mic",.035,.05,(-CW/2-.005,-CD*.07,CH*.36),M_black,(0,math.pi/2,0),root,16)
     root["flash_obj"]=fl.name
     return root
 # ---------- tabla de dedos
@@ -237,13 +246,15 @@ if SEG=="action":
         aim(rc,pos,tgt,lens)
 elif SEG=="match":
     import json
-    P=json.load(open(os.environ["POSES"]))[os.environ["COLOR"]]
+    _J=json.load(open(os.environ["POSES"])); P=_J.get(os.environ["COLOR"],_J["red"])
     ramp.hide_render=True
     for o in list(sc.objects):
         if o.name.startswith(("Icosphere","Sphere","Plane")): o.hide_render=True
     make_camera(os.environ["COLOR"],0,0,0)
     from mathutils import Matrix
     Rm=Matrix(P["R"]); rc.matrix_world=Matrix.Translation(Vector(P["C"]))@Rm.to_4x4()
+    if os.environ.get("REARCHK"):
+        rc.matrix_world=Matrix.Translation(Vector((0,120,0)))@Euler((math.pi/2,0,math.pi)).to_matrix().to_4x4(); P=dict(P,f=29300,w=1125,h=500)
     rc.data.lens=P["f"]*36/P["w"]; rc.data.dof.use_dof=False; rc.data.clip_end=1e6
     sc.render.resolution_x=P["w"]; sc.render.resolution_y=P["h"]
     bg.inputs[0].default_value=(.6,.58,.55,1)
