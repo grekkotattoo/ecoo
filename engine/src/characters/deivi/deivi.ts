@@ -34,7 +34,7 @@ export const DEIVI_PALETTE = {
 let C: typeof DEIVI_PALETTE = DEIVI_PALETTE;
 export type CharacterOpts = {
   id: string; name: string; palette: typeof DEIVI_PALETTE;
-  hair: 'curly' | 'straight'; beard: 'full' | 'short'; noseRings: 1 | 2; cap: boolean; swatches: [string, keyof typeof DEIVI_PALETTE][];
+  hair: 'curly' | 'straight'; beard: 'full' | 'short'; noseRings: 1 | 2; cap: boolean; coat?: boolean; version?: number; swatches: [string, keyof typeof DEIVI_PALETTE][];
   reference?: string;
 };
 let O: CharacterOpts;
@@ -167,6 +167,42 @@ const torso = () => {
   ]);
   g += cel('dv-cross', cross, C.gold, [{d: poly([[300, 470], [320, 470], [320, 530], [300, 530]]), c: C.goldDark}], 3.5);
   g += `<circle cx="300" cy="474" r="4.5" fill="${C.gold}" stroke="${INK}" stroke-width="2.5"/>`;
+  if (O.coat) g += labCoat();
+  return g;
+};
+
+// ------------------------------------------------------------------ BATA BLANCA DE DOCTOR (abierta en medio)
+const COAT = '#f6f7f9', COAT_D = '#c8cfdb', COAT_L = '#ffffff';
+const labCoat = () => {
+  let g = '';
+  for (const s of ['L', 'R'] as const) {
+    const m = sideMul(s);
+    const X = (dx: number) => CX + m * dx; // dx medido desde el centro hacia fuera
+    const P2 = (pts: [number, number][]): Pt[] => pts.map(([dx, y]) => [X(dx), y]);
+    // panel delantero: del hombro hasta medio muslo, borde interior abierto
+    const panel = P2([[56, 384], [94, 396], [120, 436], [126, 540], [124, 660], [122, 780], [118, 902], [44, 906], [46, 780], [42, 600], [38, 470], [32, 420]]);
+    const sh = s === 'R'
+      ? [{d: smooth(P2([[60, 380], [140, 380], [140, 920], [70, 920], [84, 700], [76, 500]])), c: COAT_D}]
+      : [{d: smooth(P2([[98, 440], [140, 440], [140, 920], [104, 920], [112, 700]])), c: COAT_D, o: 0.6}];
+    g += cel(`gk-coat-${s}`, smooth(panel, true, 0.7), COAT, sh);
+    // pliegues
+    g += stroke(smooth(P2([[100, 560], [92, 680], [96, 860]]), false), COAT_D, 3);
+    g += stroke(smooth(P2([[62, 620], [58, 760], [64, 890]]), false), COAT_D, 2.5);
+    // solapa con muesca
+    const lapel = P2([[32, 386], [58, 382], [74, 420], [62, 432], [74, 444], [56, 520], [44, 520], [38, 470]]);
+    g += cel(`gk-lapel-${s}`, smooth(lapel, true, 0.5), COAT_L, [{d: smooth(P2([[40, 380], [80, 380], [80, 530], [52, 530]])), c: COAT_D, o: s === 'R' ? 0.8 : 0.35}], 4);
+    // bolsillo inferior
+    g += cel(`gk-coatpk-${s}`, poly(P2([[58, 760], [112, 758], [112, 830], [60, 832]])), COAT, [{d: poly(P2([[58, 760], [112, 758], [112, 772], [58, 774]])), c: COAT_D}], 3.5);
+    // botones en el borde
+    for (const y of [560, 650, 740]) g += `<circle cx="${X(52)}" cy="${y}" r="5" fill="${COAT_L}" stroke="${INK}" stroke-width="2.5"/>`;
+  }
+  // bolsillo del pecho (lado derecho de pantalla) con máquina de tatuar asomando
+  g += `<g transform="translate(366 470) rotate(-12)">` +
+    cel('gk-mach-grip', smooth([[-6, -40], [6, -40], [6, 10], [-6, 10]], true, 0.3), '#3a3a42', [], 3) +
+    cel('gk-mach-body', smooth([[-13, -70], [13, -70], [13, -38], [-13, -38]], true, 0.4), C.gold, [{d: poly([[0, -72], [16, -72], [16, -36], [0, -36]]), c: C.goldDark}], 3) +
+    stroke(poly([[0, -70], [0, -84]], false), INK, 5) + stroke(poly([[0, -70], [0, -84]], false), '#9aa3b2', 2.5) +
+    `</g>`;
+  g += cel('gk-chestpk', poly([[340, 452], [394, 448], [396, 508], [342, 512]]), COAT, [{d: poly([[340, 452], [394, 448], [394, 462], [340, 466]]), c: COAT_D}], 3.5);
   return g;
 };
 
@@ -174,13 +210,14 @@ const torso = () => {
 const arm = (s: 'L' | 'R') => {
   const m = sideMul(s);
   const upPts = limb(SH[s], EL[s], 80, 66, 1.08, 0.3);
-  const up = cel(`dv-armup-${s}`, smooth(upPts), C.blue, [
-    {d: smooth([[SH[s][0] + m * 10, 400], [SH[s][0] + m * 60, 400], [EL[s][0] + m * 50, 580], [EL[s][0] + m * 10, 580]]), c: C.blueDark},
+  const sl = O.coat ? COAT : C.blue, slD = O.coat ? COAT_D : C.blueDark;
+  const up = cel(`dv-armup-${s}`, smooth(upPts), sl, [
+    {d: smooth([[SH[s][0] + m * 10, 400], [SH[s][0] + m * 60, 400], [EL[s][0] + m * 50, 580], [EL[s][0] + m * 10, 580]]), c: slD},
   ]) + stroke(smooth([[SH[s][0] - m * 8, 470], [SH[s][0] + m * 4, 500], [EL[s][0] - m * 6, 530]], false), INK, 2.5, 'opacity="0.5"');
   const cuffTop: Pt = [WR[s][0], 672];
   const loPts = limb(EL[s], cuffTop, 66, 60, 1.04, 0.1);
-  let lo = cel(`dv-armlo-${s}`, smooth(loPts), C.blue, [
-    {d: smooth([[EL[s][0] + m * 8, 550], [EL[s][0] + m * 50, 550], [WR[s][0] + m * 50, 690], [WR[s][0] + m * 10, 690]]), c: C.blueDark},
+  let lo = cel(`dv-armlo-${s}`, smooth(loPts), sl, [
+    {d: smooth([[EL[s][0] + m * 8, 550], [EL[s][0] + m * 50, 550], [WR[s][0] + m * 50, 690], [WR[s][0] + m * 10, 690]]), c: slD},
   ]);
   lo += stroke(smooth([[EL[s][0] - m * 18, 600], [EL[s][0] - m * 2, 612], [EL[s][0] + m * 16, 604]], false), INK, 2.5, 'opacity="0.5"');
   // puño elástico
@@ -564,8 +601,8 @@ export const GREKO_PALETTE: typeof DEIVI_PALETTE = {
   beard: '#22140b', beardDark: '#120a05',
 };
 export const GREKO_OPTS: CharacterOpts = {
-  id: 'greko', name: 'GREKO', palette: GREKO_PALETTE, hair: 'straight', beard: 'short', noseRings: 2, cap: true,
-  swatches: [['Negro', 'blue'], ['Negro Profundo', 'blueDark'], ['Piel', 'skin'], ['Pelo', 'hair'], ['Barba', 'beard'], ['Oro', 'gold'], ['Gris', 'blueLight'], ['Blanco', 'white']],
+  id: 'greko', name: 'GREKO', palette: GREKO_PALETTE, hair: 'straight', beard: 'short', noseRings: 2, cap: true, coat: true, version: 2,
+  swatches: [['Negro', 'blue'], ['Negro Profundo', 'blueDark'], ['Piel', 'skin'], ['Pelo', 'hair'], ['Barba', 'beard'], ['Oro', 'gold'], ['Gris', 'blueLight'], ['Bata', 'white']],
 };
 
 export const buildDeiviRig = (): Rig => buildCharacterRig(DEIVI_OPTS);
@@ -614,7 +651,7 @@ const assemble = (): Rig => {
   }
   return {
     id: O.id,
-    version: 1,
+    version: O.version ?? 1,
     name: O.name,
     width: 600,
     height: 1200,
