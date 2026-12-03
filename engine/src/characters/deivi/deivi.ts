@@ -30,7 +30,14 @@ export const DEIVI_PALETTE = {
   mouth: '#43100f',
   tongue: '#d9534f',
 };
-const C = DEIVI_PALETTE;
+// Paleta y variante de diseño activas (las fija buildCharacterRig; por defecto DEIVI).
+let C: typeof DEIVI_PALETTE = DEIVI_PALETTE;
+export type CharacterOpts = {
+  id: string; name: string; palette: typeof DEIVI_PALETTE;
+  hair: 'curly' | 'straight'; beard: 'full' | 'short'; noseRings: 1 | 2; cap: boolean; swatches: [string, keyof typeof DEIVI_PALETTE][];
+  reference?: string;
+};
+let O: CharacterOpts;
 
 const CX = 300;
 export const DEIVI_ANCHOR: Pt = [300, 1182];
@@ -481,10 +488,61 @@ const mustache = (lift = 0) => {
     stroke(smooth([[300, 268], [300, 280]], false), C.beardDark, 2);
 };
 
-// ------------------------------------------------------------------ PIERCING NASAL (aro dorado en la aleta izquierda)
-const faceAcc = () =>
-  `<path d="M282 258A7 7 0 1 0 292 266" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/>` +
-  `<path d="M282 258A7 7 0 1 0 292 266" fill="none" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>`;
+// ------------------------------------------------------------------ PIERCING NASAL (aro dorado en una o ambas aletas)
+const ring = (d: string) =>
+  `<path d="${d}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>`;
+const faceAcc = () => ring('M282 258A7 7 0 1 0 292 266') + (O.noseRings === 2 ? ring('M318 258A7 7 0 1 1 308 266') : '');
+
+// ------------------------------------------------------------------ VARIANTE "LISO + GORRA + BARBA CORTA" (Greko)
+// Mechones lisos: poco giro, puntas afiladas, asoman bajo la gorra (despeinado).
+const STRAIGHT_BACK: Lock[] = [
+  [222, 160, 82, 104, 34, 5], [378, 160, 82, 76, 34, -5], [236, 150, 70, 96, 30, -4], [364, 150, 70, 84, 30, 4],
+];
+const STRAIGHT_FRONT: Lock[] = [
+  [228, 146, 62, 122, 26, 7], [218, 154, 56, 140, 20, 5], [238, 152, 50, 102, 20, -6],
+  [372, 146, 62, 58, 26, -7], [382, 154, 56, 40, 20, -5], [362, 152, 50, 78, 20, 6],
+  [264, 166, 30, 104, 14, 9], [286, 170, 24, 92, 12, -6], [322, 168, 28, 76, 13, -9],
+];
+const straightHairBack = () => lockSet('gk-hb', STRAIGHT_BACK, C.hairDark, null, '#120a05');
+const straightHairFront = () => lockSet('gk-hf', STRAIGHT_FRONT, C.hair, C.hairLight, C.hairDark);
+
+const cap = () => {
+  let g = '';
+  // copa de la gorra
+  const crown = smooth([[208, 156], [212, 108], [244, 70], [300, 58], [356, 70], [388, 108], [392, 156], [300, 146]], true, 0.9);
+  g += cel('gk-cap', crown, C.blue, [
+    {d: smooth([[330, 50], [410, 90], [410, 170], [350, 150], [360, 100]]), c: C.blueDark},
+    {d: smooth([[230, 80], [262, 64], [262, 92], [236, 110]]), c: C.blueLight, o: 0.55},
+  ]);
+  // costuras de los paneles + botón superior
+  g += stroke(smooth([[300, 60], [282, 100], [262, 146]], false), INK, 2.5, 'opacity="0.6"');
+  g += stroke(smooth([[300, 60], [318, 100], [338, 146]], false), INK, 2.5, 'opacity="0.6"');
+  g += `<circle cx="300" cy="60" r="6" fill="${C.blue}" stroke="${INK}" stroke-width="3"/>`;
+  // logo frontal: "G" bordada
+  g += `<text x="300" y="132" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="40" fill="${C.white}" stroke="${INK}" stroke-width="1.5">G</text>`;
+  // visera (vista frontal, curvada) con sombra inferior
+  const brim = smooth([[200, 152], [300, 138], [400, 152], [406, 170], [300, 184], [194, 170]], true, 0.8);
+  g += cel('gk-brim', brim, C.blue, [{d: smooth([[190, 166], [300, 176], [410, 166], [410, 190], [190, 190]]), c: C.blueDark}]);
+  g += stroke(smooth([[214, 158], [300, 148], [386, 158]], false), INK, 2, 'opacity="0.5"');
+  return g;
+};
+
+const shortBeard = () => {
+  // barba recortada: línea fina por la mandíbula + perilla corta
+  const outer: Pt[] = [[380, 222], [374, 256], [358, 294], [336, 326], [316, 346], [300, 352], [284, 346], [264, 326], [242, 294], [226, 256], [220, 222]];
+  const inner: Pt[] = [[226, 226], [234, 262], [250, 292], [270, 304], [286, 308], [300, 309], [314, 308], [330, 304], [350, 292], [366, 262], [374, 226]];
+  const d = smooth([...outer, ...inner], true, 0.75);
+  let g = cel('gk-beard', d, C.beard, [{d: smooth([[330, 280], [400, 230], [390, 330], [320, 360]]), c: C.beardDark}], 3.5);
+  // sombra de barba de pocos días
+  g += fill(smooth([[232, 236], [250, 270], [272, 292], [252, 292], [234, 262]]), C.beard, 'opacity="0.14"');
+  g += fill(smooth(mirrorX([[232, 236], [250, 270], [272, 292], [252, 292], [234, 262]], 300)), C.beard, 'opacity="0.14"');
+  return g;
+};
+const thinMustache = (lift = 0) => {
+  const L: Pt[] = [[300, 277], [282, 275], [266, 279], [256, 283 - lift], [262, 288], [280, 285], [300, 284]];
+  const R: Pt[] = mirrorX(L, CX).reverse();
+  return cel(`gk-mus-${lift}`, smooth([...L, ...R.slice(1, -1)], true, 0.8), C.beard, [], 3);
+};
 
 // ------------------------------------------------------------------ ENSAMBLADO
 export const DEIVI_EYES = ['open', 'half', 'closed', 'wide', 'angry', 'sad', 'happy', 'crazy', 'smug', 'side', 'up', 'squint', 'crylaugh'];
@@ -492,7 +550,38 @@ export const DEIVI_BROWS = Object.keys(BROWS);
 export const DEIVI_MOUTHS = Object.keys(MOUTHS);
 export const DEIVI_HANDS = ['relaxed', 'open', 'fist', 'point', 'rock', 'cheek'];
 
-export const buildDeiviRig = (): Rig => {
+export const DEIVI_OPTS: CharacterOpts = {
+  id: 'deivi', name: 'DEIVI', palette: DEIVI_PALETTE, hair: 'curly', beard: 'full', noseRings: 1, cap: false,
+  reference: 'library/characters/deivi/reference_master.png',
+  swatches: [['Azul Eléctrico', 'blue'], ['Azul Oscuro', 'blueDark'], ['Piel', 'skin'], ['Pelo', 'hair'], ['Barba', 'beard'], ['Oro', 'gold'], ['Negro', 'black'], ['Blanco', 'white']],
+};
+// GREKO: derivado de DEIVI. Todo negro, gorra negra, pelo liso despeinado, barba corta, dos aros en la nariz.
+export const GREKO_PALETTE: typeof DEIVI_PALETTE = {
+  ...DEIVI_PALETTE,
+  blue: '#2a2a30', blueDark: '#151518', blueLight: '#4b4b56', // sudadera y gorra negras
+  black: '#1c1c21', blackDark: '#0c0c0f', blackLight: '#33333b', // pantalón negro
+  hair: '#2c1a10', hairDark: '#160c06', hairLight: '#5a3a24',
+  beard: '#22140b', beardDark: '#120a05',
+};
+export const GREKO_OPTS: CharacterOpts = {
+  id: 'greko', name: 'GREKO', palette: GREKO_PALETTE, hair: 'straight', beard: 'short', noseRings: 2, cap: true,
+  swatches: [['Negro', 'blue'], ['Negro Profundo', 'blueDark'], ['Piel', 'skin'], ['Pelo', 'hair'], ['Barba', 'beard'], ['Oro', 'gold'], ['Gris', 'blueLight'], ['Blanco', 'white']],
+};
+
+export const buildDeiviRig = (): Rig => buildCharacterRig(DEIVI_OPTS);
+export const buildGrekoRig = (): Rig => buildCharacterRig(GREKO_OPTS);
+
+export const buildCharacterRig = (opts: CharacterOpts): Rig => {
+  O = opts;
+  C = opts.palette;
+  try {
+    return assemble();
+  } finally {
+    C = DEIVI_PALETTE;
+  }
+};
+
+const assemble = (): Rig => {
   const parts: RigPart[] = [];
   const part = (id: string, parent: string | null, pivot: Pt, z: number, svg?: string, variants?: Record<string, string>, def?: string) => {
     const p: RigPart = {id, parent, pivot, z};
@@ -506,15 +595,17 @@ export const buildDeiviRig = (): Rig => {
     part(`leg${s}_lo`, `leg${s}_up`, KNEE[s], z - 0.5, l.lo);
   }
   part('torso', null, [CX, HIP_Y], 5, torso());
-  part('hair_back', 'head', HEAD_C, 8, hairBack());
+  part('hair_back', 'head', HEAD_C, 8, O.hair === 'straight' ? straightHairBack() : hairBack());
   part('head', 'torso', NECK, 10, head());
-  part('beard', 'head', [300, 300], 11, beard());
+  part('beard', 'head', [300, 300], 11, O.beard === 'short' ? shortBeard() : beard());
   part('eyes', 'head', [CX, EYE_Y], 12, undefined, Object.fromEntries(DEIVI_EYES.map((k) => [k, eyes(k)])), 'open');
   part('mouth', 'head', MOUTH, 13, undefined, Object.fromEntries(DEIVI_MOUTHS.map((k) => [k, MOUTHS[k]()])), 'smirk');
-  part('mustache', 'head', [300, 276], 14, undefined, {flat: mustache(0), up: mustache(6)}, 'up');
+  const mus = O.beard === 'short' ? thinMustache : mustache;
+  part('mustache', 'head', [300, 276], 14, undefined, {flat: mus(0), up: mus(O.beard === 'short' ? 5 : 6)}, 'up');
   part('face_acc', 'head', [287, 262], 15, faceAcc());
   part('brows', 'head', [CX, 190], 16, undefined, Object.fromEntries(DEIVI_BROWS.map((k) => [k, brows(k)])), 'neutral');
-  part('hair', 'head', HEAD_C, 17, hairFront());
+  part('hair', 'head', HEAD_C, 17, O.hair === 'straight' ? straightHairFront() : hairFront());
+  if (O.cap) part('cap', 'head', HEAD_C, 18, cap());
   for (const [s, z] of [['L', 6], ['R', 7]] as const) {
     const a = arm(s);
     part(`arm${s}_up`, 'torso', SH[s], z, a.up);
@@ -522,9 +613,9 @@ export const buildDeiviRig = (): Rig => {
     part(`hand${s}`, `arm${s}_lo`, WR[s], z + 0.1, undefined, Object.fromEntries(DEIVI_HANDS.map((k) => [k, hand(s, k)])), 'relaxed');
   }
   return {
-    id: 'deivi',
+    id: O.id,
     version: 1,
-    name: 'DEIVI',
+    name: O.name,
     width: 600,
     height: 1200,
     anchor: DEIVI_ANCHOR,
@@ -532,8 +623,9 @@ export const buildDeiviRig = (): Rig => {
     meta: {
       bbox: [140, 20, 470, 1190],
       headBox: [140, 20, 460, 420],
-      reference: 'library/characters/deivi/reference_master.png',
-      palette: DEIVI_PALETTE,
+      reference: O.reference,
+      palette: C,
+      swatches: O.swatches.map(([label, key]) => [label, C[key]]),
       handmade: true,
     },
   };

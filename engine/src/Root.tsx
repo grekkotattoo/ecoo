@@ -47,5 +47,8 @@ export const Root: React.FC = () => (
     <Composition id="DeiviSheet" component={DeiviSheet} width={1920} height={1280} fps={30} durationInFrames={1} />
     <Composition id="DeiviCompare" component={DeiviCompare} width={1920} height={1080} fps={30} durationInFrames={1} />
     <Composition id="DeiviDemo" component={DeiviDemo} width={1080} height={1920} fps={30} durationInFrames={300} />
+    {/* GREKO: derivado de DEIVI (todo negro, gorra, pelo liso, barba corta, dos aros nasales) */}
+    <Composition id="GrekoSheet" component={DeiviSheet} width={1920} height={1280} fps={30} durationInFrames={1} defaultProps={{who: 'greko' as const}} />
+    <Composition id="GrekoDemo" component={DeiviDemo} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{who: 'greko' as const}} />
   </>
 );

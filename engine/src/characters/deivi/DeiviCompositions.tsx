@@ -3,7 +3,9 @@ import {AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig} from 'remotio
 import {useFonts} from '../../Episode';
 import {ActorView, RigView} from '../../rig/Rig';
 import type {Actor, Rig, Style, Track} from '../../types';
-import {DEIVI_EXPRESSIONS, DEIVI_PALETTE as P, DEIVI_POSES, buildDeiviRig} from './deivi';
+import {DEIVI_EXPRESSIONS, DEIVI_PALETTE, DEIVI_POSES, buildDeiviRig, buildGrekoRig} from './deivi';
+
+export type Who = 'deivi' | 'greko';
 
 const FONT = 'Bangers, Impact, sans-serif';
 const useDeiviFont = () => useFonts({fonts: {title: FONT, subtitle: FONT, urls: {Bangers: staticFile('fonts/Bangers.woff')}}} as unknown as Style);
@@ -14,10 +16,12 @@ const baseVariants = (rig: Rig) => {
   for (const p of rig.parts) if (p.variants) out[p.id] = p.defaultVariant ?? Object.keys(p.variants)[0];
   return out;
 };
-export const useDeivi = () => {
+export const useDeivi = () => useChar('deivi');
+export const useChar = (who: Who) => {
   useDeiviFont();
-  return useMemo(() => buildDeiviRig(), []);
+  return useMemo(() => (who === 'greko' ? buildGrekoRig() : buildDeiviRig()), [who]);
 };
+const pal = (rig: Rig) => (rig.meta?.palette ?? DEIVI_PALETTE) as typeof DEIVI_PALETTE;
 
 /** Encaja una región del rig [x0,y0,x1,y1] dentro de una caja de pantalla. */
 const Fit: React.FC<{box: number[]; x: number; y: number; w: number; h: number; children: React.ReactNode; dy?: number}> = ({box, x, y, w, h, children, dy = 0}) => {
@@ -32,15 +36,14 @@ const Fit: React.FC<{box: number[]; x: number; y: number; w: number; h: number; 
 };
 
 /** Hoja de personaje con la misma maquetación que la referencia oficial. */
-export const DeiviSheet: React.FC = () => {
-  const rig = useDeivi();
+export const DeiviSheet: React.FC<{who?: Who}> = ({who = 'deivi'}) => {
+  const rig = useChar(who);
+  const P = pal(rig);
   const base = baseVariants(rig);
   const head = rig.meta!.headBox as number[];
   const hero = DEIVI_POSES.hero;
   const poses = ['point', 'shrug', 'think', 'crouch', 'rock'].map((k) => DEIVI_POSES[k]);
-  const swatches: [string, string][] = [
-    ['Azul Eléctrico', P.blue], ['Azul Oscuro', P.blueDark], ['Piel', P.skin], ['Pelo', P.hair], ['Barba', P.beard], ['Oro', P.gold], ['Negro', P.black], ['Blanco', P.white],
-  ];
+  const swatches = rig.meta!.swatches as [string, string][];
   return (
     <AbsoluteFill style={{background: '#ffffff'}}>
       <svg width={1920} height={1280}>
@@ -57,7 +60,7 @@ export const DeiviSheet: React.FC = () => {
             <RigView rig={rig} frame={0} fps={30} variants={{...base, ...p.set}} tracks={toTracks(p.tracks)} />
           </Fit>
         ))}
-        <text x={1770} y={190} textAnchor="middle" fontFamily={FONT} fontSize={120} fill={P.blue} stroke="#0b1a5c" strokeWidth={3} transform="rotate(-6 1760 190)">DEIVI</text>
+        <text x={1770} y={190} textAnchor="middle" fontFamily={FONT} fontSize={120} fill={P.blue} stroke={P.blueDark} strokeWidth={3} transform="rotate(-6 1760 190)">{rig.name}</text>
         <text x={1770} y={290} textAnchor="middle" fontFamily={FONT} fontSize={46} fill="#111">CHARACTER ENGINE</text>
         <text x={1770} y={330} textAnchor="middle" fontFamily="sans-serif" fontSize={20} fill="#555">React + SVG · rig modular v1</text>
         {swatches.map(([n, c], i) => (
@@ -112,12 +115,13 @@ export const DeiviCompare: React.FC = () => {
 };
 
 /** Demo animada vertical: acciones del motor + expresiones + visemas sobre fondo urbano. */
-export const DeiviDemo: React.FC = () => {
+export const DeiviDemo: React.FC<{who?: Who}> = ({who = 'deivi'}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
-  const rig = useDeivi();
+  const rig = useChar(who);
+  const P = pal(rig);
   const actor: Actor = useMemo(() => ({
-    id: 'deivi', rig: 'deivi', x: width / 2, y: height * 0.88, scale: 1.0, idle: true,
+    id: who, rig: who, x: width / 2, y: height * 0.88, scale: 1.0, idle: true,
     actions: [
       {type: 'wave', start: 10, dur: 50, params: {side: 'L'}},
       {type: 'talk', start: 70, dur: 60},
@@ -134,12 +138,12 @@ export const DeiviDemo: React.FC = () => {
       {f: 235, set: {eyes: 'angry', brows: 'angry', mouth: 'shout', handL: 'point', handR: 'fist'}},
     ],
     visemes: Array.from({length: 15}, (_, i) => ({f: 70 + i * 4, v: ['D', 'C', 'B', 'E', 'A', 'H', 'G', 'F'][i % 8]})).concat([{f: 132, v: 'X'}]),
-  }), [width, height]);
+  }), [width, height, who]);
   return (
     <AbsoluteFill style={{background: 'linear-gradient(#1b1036 0%, #3a1d5c 55%, #20122f 100%)'}}>
       <svg width={width} height={height}>
         <rect x={0} y={height * 0.9} width={width} height={height * 0.1} fill="#151020" />
-        <text x={width / 2} y={230} textAnchor="middle" fontFamily={FONT} fontSize={130} fill={P.blue} stroke="#fff" strokeWidth={4}>DEIVI</text>
+        <text x={width / 2} y={230} textAnchor="middle" fontFamily={FONT} fontSize={130} fill={P.blue} stroke="#fff" strokeWidth={4}>{rig.name}</text>
         <ActorView actor={actor} rig={rig} frame={frame} fps={fps} />
       </svg>
     </AbsoluteFill>
