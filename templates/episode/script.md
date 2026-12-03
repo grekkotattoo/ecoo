@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 0.0 | | | |
 
-- **Palabras totales:**  · **Ritmo:** ≤ 2,6 palabras/s (el validador falla por encima de 2,9)
+- **Palabras totales:**  · **Ritmo:** ritmo natural de la voz ≈ 3,8 palabras/s → 20–30 s ≈ 65–100 palabras (el validador falla si el guion no cabe)
 - **Remate final:**
 - **Pregunta para comentarios:**
 - **Loop (final → inicio):**

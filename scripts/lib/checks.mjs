@@ -189,8 +189,14 @@ export function checkEpisode(epDir, {final = false} = {}) {
   const speech = cues.reduce((acc, c) => acc + (c.end - c.start), 0);
   if (speech > 0) {
     const wps = words / speech;
-    info.push(`Texto: ${words} palabras, ${wps.toFixed(2)} palabras/s hablando`);
-    if (wps > SPEECH.maxWps) errors.push(`Ritmo de ${wps.toFixed(2)} palabras/s > ${SPEECH.maxWps}: guion demasiado largo. Recorta texto, no aceleres.`);
+    const aligned = cues.length > 0 && cues.every((c) => c.words?.length);
+    const voiceWps = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/audio.json'), 'utf8')).voice?.wordsPerSecond ?? SPEECH.comfortableWps;
+    info.push(`Texto: ${words} palabras, ${wps.toFixed(2)} palabras/s hablando${aligned ? ' (medido sobre la voz real)' : ''}`);
+    if (aligned) {
+      if (wps > voiceWps * 1.2) warnings.push(`La voz va a ${wps.toFixed(2)} palabras/s, más rápido que su ritmo natural (${voiceWps}): ¿se ha acelerado?`);
+    } else if (wps > voiceWps * 1.1) {
+      errors.push(`Ritmo previsto de ${wps.toFixed(2)} palabras/s > ${(voiceWps * 1.1).toFixed(2)} (voz del Dr. Greko Tatu a ${voiceWps}): guion demasiado largo. Recorta texto, no aceleres.`);
+    }
   }
   // ---------- estilo (vocabulario prohibido)
   const textBlobs = [cues.map((c) => c.text).join(' ')];

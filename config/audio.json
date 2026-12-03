@@ -3,29 +3,87 @@
   "policy": "Voces, efectos y ambiente SIEMPRE con ElevenLabs. Los sintéticos de ffmpeg solo sirven para pruebas técnicas (status: test).",
   "voice": {
     "name": "Dr. Greko Tatu",
-    "voiceId": null,
+    "voiceId": "ok7NMyujag6j21v3Ms34",
     "modelId": "eleven_multilingual_v2",
     "languageCode": "es",
     "outputFormat": "mp3_44100_128",
-    "settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true, "speed": 1.0},
+    "settings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.35,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
     "design": {
-      "description": "Hombre español de unos 45 años, acento de España peninsular neutro. Barítono medio-grave, dicción precisa y seca, ritmo pausado con silencios de superioridad intelectual. Sarcástico, irónico, ligeramente perturbador; nunca entusiasta ni de locutor comercial. Voz de científico excéntrico que disfruta incomodando. Grabación limpia de estudio, sin reverberación.",
+      "description": "Hombre español de unos 45 años, acento de España peninsular neutro. Voz de tono medio-agudo, nerviosa y eléctrica, habla rápido con aceleraciones repentinas y pequeñas pausas tensas, como un científico excéntrico hiperactivo. Dicción precisa, sarcástico, irónico, ligeramente desquiciado y perturbador; nunca locutor comercial. Grabación limpia de estudio.",
       "sampleText": "Durante cinco mil años, la humanidad ha pagado por que le hagan daño con una aguja. Y aún lo llamamos decorarse. Yo lo llamo un experimento muy largo sobre la tolerancia al arrepentimiento."
+    },
+    "chosen": {
+      "preview": "voz-6",
+      "designModel": "eleven_ttv_v3",
+      "date": "2026-12-03",
+      "note": "Elegida por el usuario: medio-aguda, nerviosa, rápida, teatral."
+    },
+    "cleanChain": "scripts/lib/voicefx.mjs (siempre aplicada a la narración)",
+    "wordsPerSecond": 3.8,
+    "wordsPerSecondNote": "Medido con eleven_multilingual_v2 (tomas de 7,9–8,2 s para 31 palabras). Guion de 20–30 s ≈ 65–100 palabras."
+  },
+  "sfx": {
+    "modelId": "eleven_text_to_sound_v2",
+    "promptInfluence": 0.5
+  },
+  "music": {
+    "modelId": "music_v1",
+    "forceInstrumental": true
+  },
+  "library": {
+    "whoosh": {
+      "prompt": "Fast cartoon whoosh, air swish passing quickly, clean, no music",
+      "duration": 0.7
+    },
+    "pop": {
+      "prompt": "Comedic cartoon pop, character popping up suddenly from behind furniture",
+      "duration": 0.5
+    },
+    "thud": {
+      "prompt": "Soft body thud of someone ducking down behind a wooden desk",
+      "duration": 0.6
+    },
+    "needle": {
+      "prompt": "Close-up tattoo machine buzzing, coil machine running, short burst",
+      "duration": 1.5
+    },
+    "stamp": {
+      "prompt": "Rubber stamp slammed hard on paper on a wooden desk",
+      "duration": 0.5
+    },
+    "paper": {
+      "prompt": "Old archive paper sheet being picked up and rustled",
+      "duration": 1.0
+    },
+    "drawer": {
+      "prompt": "Heavy metal filing cabinet drawer sliding open",
+      "duration": 1.2
+    },
+    "glass": {
+      "prompt": "Glass laboratory jar clinking on a metal shelf",
+      "duration": 0.8
+    },
+    "camera-flash": {
+      "prompt": "Vintage camera flash pop with shutter click",
+      "duration": 0.6
+    },
+    "record-scratch": {
+      "prompt": "Vinyl record scratch, comedic stop",
+      "duration": 0.8
     }
   },
-  "sfx": {"modelId": "eleven_text_to_sound_v2", "promptInfluence": 0.5},
-  "music": {"modelId": "music_v1", "forceInstrumental": true},
-  "library": {
-    "whoosh": {"prompt": "Fast cartoon whoosh, air swish passing quickly, clean, no music", "duration": 0.7},
-    "pop": {"prompt": "Comedic cartoon pop, character popping up suddenly from behind furniture", "duration": 0.5},
-    "thud": {"prompt": "Soft body thud of someone ducking down behind a wooden desk", "duration": 0.6},
-    "needle": {"prompt": "Close-up tattoo machine buzzing, coil machine running, short burst", "duration": 1.5},
-    "stamp": {"prompt": "Rubber stamp slammed hard on paper on a wooden desk", "duration": 0.5},
-    "paper": {"prompt": "Old archive paper sheet being picked up and rustled", "duration": 1.0},
-    "drawer": {"prompt": "Heavy metal filing cabinet drawer sliding open", "duration": 1.2},
-    "glass": {"prompt": "Glass laboratory jar clinking on a metal shelf", "duration": 0.8},
-    "camera-flash": {"prompt": "Vintage camera flash pop with shutter click", "duration": 0.6},
-    "record-scratch": {"prompt": "Vinyl record scratch, comedic stop", "duration": 0.8}
+  "budget": {
+    "maxCreditsPerRun": 8000,
+    "minRemainingCredits": 3000
   },
-  "budget": {"maxCreditsPerRun": 8000, "minRemainingCredits": 3000}
+  "access": {
+    "route": "connector",
+    "note": "La cuenta de ElevenLabs se usa a través del conector de Claude (la clave REST del entorno está caducada). Claude genera con el conector, descarga y ejecuta npm run voice:import."
+  }
 }

@@ -8,9 +8,9 @@ El usuario escribe `/malatinta <prompt del episodio>` o "produce un episodio de 
 ## Reglas duras
 1. **Verificación**: ninguna afirmación del guion sin fila en `research.md` (hecho / hipótesis / interpretación / recreación) y fuente en `sources.json`. No inventes citas, fechas, personas ni sucesos. Si no se puede verificar, se descarta o se presenta como hipótesis.
 2. **Imágenes**: solo de fuentes con licencia comprobada (dominio público, CC, museo con licencia abierta). Registra url, licencia, autor y crédito antes de descargar. Las recreaciones llevan `"recreation": true` (etiqueta en pantalla).
-3. **Dinero y servicios**: el proyecto usará cuentas y conectores NUEVOS. No uses ningún conector ni API (ElevenLabs, Kling, Canva, Gmail, Drive…) hasta que el usuario confirme que es la cuenta nueva de MALA TINTA y autorice el gasto para ese episodio. Si falta un recurso, dilo y usa placeholder.
-4. **Audio**: voces, efectos, ambiente y música SIEMPRE con ElevenLabs (`npm run audio`, ver `docs/AUDIO.md`). Nunca uses los sonidos sintéticos en un episodio real.
-5. **Ritmo**: el guion cabe a ≤ 2,6 palabras/s. Nunca aceleres la voz para encajar; recorta texto o alarga escenas.
+3. **Dinero y servicios**: ElevenLabs se usa con la cuenta conectada al conector de Claude (decisión del usuario). Generar gasta créditos: usa el mínimo de tomas y reutiliza la caché. Ningún otro servicio de pago sin autorización expresa.
+4. **Audio**: voces, efectos, ambiente y música SIEMPRE con ElevenLabs. Voz fija: "Dr. Greko Tatu" (`ok7NMyujag6j21v3Ms34`). Flujo actual: genera con el conector, descarga a `public/audio/elevenlabs/…` y ejecuta `npm run voice:import` (limpieza + subtítulos + boca). Ver `docs/AUDIO.md`. Nunca uses los sonidos sintéticos en un episodio real.
+5. **Ritmo**: el guion se dimensiona al ritmo natural de la voz (≈ 3,8 palabras/s; 20–30 s ≈ 65–100 palabras). Nunca aceleres la voz para encajar; recorta texto o alarga escenas.
 6. **Calidad**: no declares terminado hasta que `npm run produce -- <dir> --final` pase y hayas mirado `out/EPxxx/contact-sheet.jpg`.
 7. **Continuidad**: respeta `src/character/design.ts` (CONTINUITY). No cambies el diseño del personaje desde un episodio.
 8. **Humor**: 8/10, británico seco, sarcasmo, humor negro adulto, absurdo con lógica. Prohibido: "¿Sabías que…?", chistes infantiles, bromas fáciles sobre muertos, frases de IA (ver `config/style-rules.json`), moralejas, fórmulas repetidas. Sin odio a colectivos ni burla de culturas: el blanco del chiste es el comportamiento humano, no un pueblo.

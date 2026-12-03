@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {tts, soundEffect, music, subscription} from './lib/elevenlabs.mjs';
+import {cleanVoice} from './lib/voicefx.mjs';
 import {totalFrames} from '../shared/timing.js';
 import {FORMAT} from '../shared/format.js';
 
@@ -56,7 +57,9 @@ if (wantsNarration) {
   log('voz', r, {chars: narrationText.length});
   const al = r.meta.alignment;
   const off = a.narration?.offset ?? 0.25;
-  a.narration = {...(a.narration ?? {}), src: rel(r.file), offset: off, volume: a.narration?.volume ?? 1, provider: 'elevenlabs', voiceId: cfg.voice.voiceId};
+  const clean = r.file.replace(/\.mp3$/, '.clean.wav');
+  if (!fs.existsSync(clean)) cleanVoice(r.file, clean);
+  a.narration = {...(a.narration ?? {}), src: rel(clean), offset: off, volume: a.narration?.volume ?? 1, provider: 'elevenlabs', voiceId: cfg.voice.voiceId};
   if (!a.narration.text) delete a.narration.text;
   if (al && !a.narration.text && cues.length) {
     // localizar cada subtítulo y cada palabra en el texto alineado
@@ -79,7 +82,8 @@ if (wantsNarration) {
       cursor = idx + c.text.length;
     }
     // mantener cada subtítulo visible hasta el siguiente (máx. +0,6 s)
-    cues.forEach((c, i) => { const next = cues[i + 1]?.start ?? Infinity; c.end = +Math.min(next - 0.02, c.end + 0.6).toFixed(3); });
+    const vidEnd = totalFrames(ep, FORMAT.fps) / FORMAT.fps;
+    cues.forEach((c, i) => { const next = cues[i + 1]?.start ?? vidEnd; c.end = +Math.min(next - 0.02, c.end + 0.6).toFixed(3); });
     // lipsync por carácter (formato compatible Rhubarb)
     const V = {a: 'D', á: 'D', e: 'C', é: 'C', i: 'C', í: 'C', o: 'E', ó: 'E', u: 'F', ú: 'F', m: 'A', b: 'A', p: 'A', f: 'G', v: 'G', l: 'H'};
     const mouthCues = [];

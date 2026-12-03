@@ -15,7 +15,8 @@
     "produce": "node scripts/produce.mjs",
     "still": "node scripts/stills.mjs",
     "audio": "node scripts/audio.mjs",
-    "voice": "node scripts/voice-design.mjs"
+    "voice": "node scripts/voice-design.mjs",
+    "voice:import": "node scripts/import-voice.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "5.1.0",

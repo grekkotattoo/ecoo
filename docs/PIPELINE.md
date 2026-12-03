@@ -5,7 +5,7 @@
 | 1 | Recibir prompt | Usuario → Claude | `npm run new-episode -- EPxxx slug "prompt"` → `brief.md` | — |
 | 2 | Investigar y verificar | Claude (búsqueda web) | `research.md` (4 categorías) + `sources.json` | `verified`, `license` por fuente |
 | 3 | Proponer 5 ganchos | Claude | `hooks.md` (★ el elegido) | validador: 5 ganchos, sin frases prohibidas |
-| 4 | Guion final | Claude | `script.md`: narración, remate, pregunta, loop | ≤ 2,6 palabras/s |
+| 4 | Guion final | Claude | `script.md`: narración, remate, pregunta, loop | ≈ 3,8 palabras/s (ritmo natural de la voz elegida) |
 | 5 | Storyboard | Claude | `storyboard.md` (escena, set, fondo, acción con intención, cámara, SFX) | — |
 | 6 | Escenas y recursos | Claude (+ usuario si hay que pagar) | imágenes en `public/episodes/EPxxx/`, registro en `sources.json` | rutas/licencias en validador |
 | 7 | Animación | Claude | `episode.json` (escenas, pista del personaje, overlays) | `npm run validate` |
