@@ -19,7 +19,7 @@ const Section: React.FC<{title: string; children: React.ReactNode}> = ({title, c
 );
 
 const Body: React.FC<{turn?: number; pose?: string; expr?: string; w: number; prop?: string; id: string}> = ({turn = 0.35, pose = 'idle', expr = 'deadpan', w, prop, id}) => (
-  <svg viewBox="80 40 440 980" width={w} height={(w * 980) / 440}>
+  <svg viewBox="40 0 520 1020" width={w} height={(w * 980) / 440}>
     <GrekoTatu id={id} turn={turn} pose={POSES[pose]} expression={EXPRESSIONS[expr]} prop={prop} />
   </svg>
 );
@@ -59,8 +59,8 @@ export const CharacterSheet: React.FC = () => (
       ))}
     </Section>
     <Section title="POSES Y GESTOS">
-      {['idle', 'lecture', 'point', 'shrug', 'hips', 'hold', 'present', 'recoil', 'think', 'magnify'].map((p, i) => (
-        <div key={p}><Body id={`po${i}`} pose={p} w={180} expr={p === 'recoil' ? 'alarm' : p === 'present' ? 'smug' : 'deadpan'} prop={p === 'hold' ? 'skull' : p === 'magnify' ? 'magnifier' : undefined} /><Label size={24}>{p}</Label></div>
+      {['idle', 'lecture', 'point', 'shrug', 'hips', 'hold', 'present', 'recoil', 'think', 'magnify', 'queDices', 'escuchame', 'meParto', 'facepalm', 'teLoExplico', 'tomaYa'].map((p, i) => (
+        <div key={p}><Body id={`po${i}`} pose={p} w={180} expr={({recoil: 'alarm', present: 'smug', queDices: 'contempt', escuchame: 'smug', meParto: 'maniac', facepalm: 'disgust', tomaYa: 'maniac'} as Record<string, string>)[p] ?? 'deadpan'} prop={p === 'hold' ? 'skull' : p === 'magnify' ? 'magnifier' : undefined} /><Label size={24}>{p}</Label></div>
       ))}
     </Section>
     <div style={{display: 'flex', gap: 40}}>

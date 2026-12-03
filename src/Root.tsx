@@ -15,7 +15,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Episode" component={EpisodeComposition as any} width={FORMAT.width} height={FORMAT.height} fps={FORMAT.fps} durationInFrames={150} defaultProps={testEpisode as unknown as Episode} calculateMetadata={calc as any} />
     {/* Prueba técnica de 5 s (agacharse / desaparecer / volver) */}
     <Composition id="TestScene5s" component={EpisodeComposition as any} width={FORMAT.width} height={FORMAT.height} fps={FORMAT.fps} durationInFrames={150} defaultProps={testEpisode as unknown as Episode} calculateMetadata={calc as any} />
-    <Still id="CharacterSheet" component={CharacterSheet} width={2160} height={3700} />
+    <Still id="CharacterSheet" component={CharacterSheet} width={2160} height={4200} />
     <Still id="SetsGallery" component={SetsGallery} width={1720} height={3110} />
   </>
 );

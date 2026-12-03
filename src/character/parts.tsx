@@ -29,11 +29,15 @@ export function mixExpr(a: ExpressionSpec, b: ExpressionSpec, t: number): Expres
 const mixArm = (a: ArmSpec, b: ArmSpec, t: number): ArmSpec => ({
   sh: lerp(a.sh, b.sh, t), el: lerp(a.el, b.el, t), hand: t < 0.5 ? a.hand : b.hand, handRot: lerp(a.handRot ?? 0, b.handRot ?? 0, t),
 });
+const NUM_FIELDS = ['lean', 'crouch', 'shrugL', 'shrugR', 'knees', 'headDown', 'browBoost', 'bounce', 'jump', 'beat'] as const;
 export function mixPose(a: PoseSpec, b: PoseSpec, t: number): PoseSpec {
-  return {
-    L: mixArm(a.L, b.L, t), R: mixArm(a.R, b.R, t), lean: lerp(a.lean ?? 0, b.lean ?? 0, t),
-    headTilt: lerp(a.headTilt ?? 0, b.headTilt ?? 0, t), crouch: lerp(a.crouch ?? 0, b.crouch ?? 0, t),
+  const out: PoseSpec = {
+    L: mixArm(a.L, b.L, t), R: mixArm(a.R, b.R, t),
+    headTilt: lerp((a.headTilt ?? 0) + (a.tilt ?? 0), (b.headTilt ?? 0) + (b.tilt ?? 0), t),
+    scale: lerp(a.scale ?? 1, b.scale ?? 1, t),
   };
+  for (const k of NUM_FIELDS) (out as any)[k] = lerp((a as any)[k] ?? 0, (b as any)[k] ?? 0, t);
+  return out;
 }
 
 // ---------------------------------------------------------------- boca

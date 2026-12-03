@@ -125,7 +125,46 @@ export const EXPRESSIONS: Record<string, ExpressionSpec> = {
 
 export type ArmSpec = {sh: number; el: number; hand: HandShape; handRot?: number};
 export type HandShape = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'spread' | 'pinch';
-export type PoseSpec = {L: ArmSpec; R: ArmSpec; lean?: number; headTilt?: number; crouch?: number};
+export type PoseSpec = {
+  L: ArmSpec; R: ArmSpec;
+  lean?: number; // inclinación de torso ±12°
+  headTilt?: number; // ladeo de cabeza (alias: tilt) ±15°
+  tilt?: number;
+  crouch?: number;
+  // --- articulación ampliada (todo opcional, 0 por defecto)
+  shrugL?: number; shrugR?: number; // hombros independientes: −1 (caídos) … 1 (encogidos)
+  knees?: number; // flexión de rodillas 0..1 (baja el cuerpo, pliegue en el cargo)
+  headDown?: number; // cabeza hundida 0..1
+  browBoost?: number; // cejas extra (px) que acompañan al gesto
+  scale?: number; // acercamiento a cámara (1 = normal)
+  bounce?: number; // rebote rítmico (risa) en px
+  jump?: number; // salto al entrar en la pose (px), con squash & stretch
+  beat?: number; // los brazos marcan el ritmo de la voz (grados)
+};
+
+
+// ---------------------------------------------------------------- cinemática inversa
+// Calcula hombro/codo para que la MANO llegue a un punto local (vista frontal, 600×1000).
+// side L = brazo izquierdo de pantalla; R se resuelve en espejo. elbow 'out' = codo hacia fuera.
+const SHOULDER_L = {x: 300 - 82, y: 312};
+export function ik(side: 'L' | 'R', tx: number, ty: number, elbow: 'out' | 'in' = 'out', hand: HandShape = 'open', handRot = 0): ArmSpec {
+  const x = side === 'L' ? tx : 600 - tx; // espejo para el brazo derecho
+  const U = 140, F = 150; // brazo y antebrazo+mano (hasta la palma)
+  const vx = x - SHOULDER_L.x, vy = ty - SHOULDER_L.y;
+  const d = Math.min(U + F - 1, Math.max(Math.abs(U - F) + 1, Math.hypot(vx, vy)));
+  const deg = 180 / Math.PI;
+  const thetaV = Math.atan2(-vx, vy) * deg; // convención del rig: 0 = abajo, + = hacia fuera
+  const alpha = Math.acos((U * U + d * d - F * F) / (2 * U * d)) * deg;
+  const beta = Math.acos((U * U + F * F - d * d) / (2 * U * F)) * deg;
+  // dos soluciones (codo a un lado u otro de la línea hombro→mano): elegimos por la posición real del codo
+  const sols = [1, -1].map((s) => {
+    const sh = thetaV + s * alpha;
+    const ex = SHOULDER_L.x - U * Math.sin(sh / deg);
+    return {sh, el: -s * (180 - beta), ex};
+  });
+  const pick = elbow === 'out' ? (sols[0].ex <= sols[1].ex ? sols[0] : sols[1]) : (sols[0].ex > sols[1].ex ? sols[0] : sols[1]);
+  return {sh: pick.sh, el: pick.el, hand, handRot};
+}
 
 // sh: rotación del hombro (+ = hacia fuera/arriba). el: codo (+ = fuera, − = hacia el cuerpo).
 // L = brazo a la izquierda de pantalla (brazo derecho del personaje).
@@ -143,6 +182,13 @@ export const POSES: Record<string, PoseSpec> = {
   gestureA: {L: {sh: 10, el: -40, hand: 'open', handRot: 15}, R: {sh: 20, el: -70, hand: 'pinch'}},
   gestureB: {L: {sh: 18, el: -65, hand: 'open', handRot: 25}, R: {sh: 12, el: -30, hand: 'relaxed'}},
   lean: {L: {sh: 4, el: -10, hand: 'relaxed'}, R: {sh: 30, el: -60, hand: 'open'}, lean: 8},
+  // --- gestos de personaje (encargo GESTOS.md)
+  queDices: {L: ik('L', 128, 430, 'in', 'open', -70), R: ik('R', 472, 430, 'in', 'open', -70), tilt: 11, shrugL: 1, shrugR: 1, browBoost: 9},
+  escuchame: {L: {sh: 40, el: -78, hand: 'fist'}, R: ik('R', 440, 150, 'out', 'point', 170), lean: 6, tilt: -7, scale: 1.05, knees: 0.12, browBoost: 4},
+  meParto: {L: ik('L', 292, 478, 'out', 'open', -100), R: {sh: 10, el: 6, hand: 'open', handRot: -10}, lean: 11, tilt: 9, knees: 0.55, headDown: 0.4, bounce: 7},
+  facepalm: {L: {sh: 4, el: -10, hand: 'relaxed'}, R: ik('R', 316, 168, 'out', 'open', 180), tilt: 6, headDown: 0.6, shrugL: -0.8, shrugR: -0.6},
+  teLoExplico: {L: ik('L', 222, 450, 'out', 'open', -95), R: ik('R', 378, 450, 'out', 'open', -95), beat: 9, browBoost: 3},
+  tomaYa: {L: ik('L', 262, 440, 'out', 'fist', -60), R: ik('R', 432, 70, 'out', 'fist', 180), knees: 0.45, jump: 46, tilt: -5, browBoost: 6},
 };
 
 export const PROPS = ['none', 'tattooMachine', 'magnifier', 'skull', 'flask', 'scroll'] as const;

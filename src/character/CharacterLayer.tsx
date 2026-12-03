@@ -9,16 +9,8 @@ import {MOUTHS} from './design';
 import {mixMouth} from './parts';
 import {ResolvedLighting} from '../sets/lighting';
 import {useViseme} from '../audio/lipsync';
-import {hash} from '../../shared/easing.js';
+import {chainPose, idleMotion, blinkAt as naturalBlink} from './motion';
 
-function blinkAt(frame: number, fps: number) {
-  const period = Math.round(fps * 3.3);
-  const cycle = Math.floor(frame / period);
-  const start = cycle * period + Math.floor(hash(cycle + 7) * period * 0.7);
-  const d = frame - start;
-  if (d < 0 || d > 4) return 0;
-  return [0.5, 1, 1, 0.6, 0.2][d];
-}
 
 export const CharacterLayer: React.FC<{cfg: CharacterConfig; episode: Episode; sceneStart: number; light: ResolvedLighting; sceneId: string}> = ({cfg, episode, sceneStart, light, sceneId}) => {
   const frame = useCurrentFrame();
@@ -29,8 +21,8 @@ export const CharacterLayer: React.FC<{cfg: CharacterConfig; episode: Episode; s
   if (cfg.visible === false || st.opacity <= 0.001) return null;
 
   const rig = resolveRig({pose: st.pose, expression: st.expression});
-  // gestos automáticos al hablar desde "idle" → nunca estático
-  let pose = rig.pose;
+  // pose con solapamiento por cadena, anticipación y sobrepaso
+  let pose = chainPose(st.pose.from, st.pose.to, st.pose.age ?? 999, st.pose.len ?? 7);
   const speaking = (visemeNow && visemeNow !== 'X') || st.talking;
   const viseme = visemeNow ? mixMouth(MOUTHS[visemePrev ?? visemeNow] ?? MOUTHS.X, MOUTHS[visemeNow] ?? MOUTHS.X, 0.6) : st.talking ? MOUTHS[['B', 'C', 'D', 'C', 'X'][Math.floor(frame / 3) % 5]] : null;
   if (speaking && st.pose.to === 'idle') {
@@ -38,6 +30,14 @@ export const CharacterLayer: React.FC<{cfg: CharacterConfig; episode: Episode; s
     const g = Math.sin(frame / 23) > 0 ? 'gestureA' : 'gestureB';
     pose = resolveRig({pose: {from: 'idle', to: g, t: w * 0.8}, expression: st.expression}).pose;
   }
+  // idle vivo, inercia de la bata (velocidad horizontal real) y pulso de la voz
+  const seed = sceneId.length * 7 + sceneId.charCodeAt(0);
+  const idle = idleMotion((sceneStart + frame) / fps, seed);
+  const prev = resolveCharacter(cfg.base ?? {}, cfg.track ?? [], Math.max(0, frame - 3), fps);
+  const vx = (st.x - prev.x) / Math.max(0.5, st.scale);
+  const vy = (st.y - prev.y) / Math.max(0.5, st.scale);
+  const coatSwing = Math.max(-9, Math.min(9, -vx * 0.18 + vy * 0.03 + (st.rotation - prev.rotation) * 0.6)) + Math.sin((sceneStart + frame) / 11) * 0.6;
+  const talkPulse = speaking && viseme ? Math.min(1, (viseme.h ?? 0) / 18) : 0;
   // coordenadas locales del objetivo para la IK de señalar / mirada
   const toLocal = (p: {x: number; y: number}) => ({
     x: LOCAL_FEET.x + (p.x - st.x) / st.scale,
@@ -78,7 +78,12 @@ export const CharacterLayer: React.FC<{cfg: CharacterConfig; episode: Episode; s
           pose={pose}
           expression={rig.expression}
           viseme={speaking ? viseme : null}
-          blink={blinkAt(frame + sceneStart, fps)}
+          blink={naturalBlink(frame + sceneStart, fps, seed)}
+          idle={idle}
+          coatSwing={coatSwing}
+          talkPulse={talkPulse}
+          poseAge={st.pose.age ?? 999}
+          time={(sceneStart + frame) / fps}
           look={look}
           pointAt={pointAt}
           prop={st.prop}

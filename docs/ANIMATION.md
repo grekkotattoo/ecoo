@@ -29,7 +29,18 @@ Tiempos de la pista del personaje en segundos **relativos a la escena**. Coorden
 
 ## Poses
 `idle` `lecture` `point` `shrug` `hips` `hold` `present` `recoil` `think` `magnify` `gestureA` `gestureB` `lean`
+**Gestos de personaje:** `queDices` (encogido, palmas arriba) · `escuchame` (índice arriba, mano en jarra, se acerca) · `meParto` (se dobla riendo, rebote) · `facepalm` (mano a la cara, hombros caídos) · `teLoExplico` (sujeta una caja invisible, marca el ritmo de la voz) · `tomaYa` (puño arriba con salto)
 (al hablar desde `idle` alterna gestos automáticamente: nunca se queda quieto).
+
+## Movimiento natural (automático, `src/character/motion.ts`)
+- **Cadena**: cada cambio de pose mueve torso → hombro (+2 f) → codo (+3 f) → mano (+4 f); cabeza +3 f.
+- **Anticipación** (~15 % en contra) y **sobrepaso** (~8 %) con asentamiento, escalados por el tamaño del gesto.
+- **Idle vivo**: respiración, balanceo de peso, micro-giros de cabeza, parpadeo cada 2–6 s con doble parpadeo ocasional.
+- **Bata con inercia**: los faldones reaccionan a la velocidad real del personaje.
+- **Al hablar**: cabeceo en las sílabas abiertas; `teLoExplico` mueve los brazos al ritmo de la voz.
+- Campos de pose opcionales: `shrugL/shrugR` (−1..1), `knees` (0..1), `tilt`, `lean`, `headDown`, `browBoost`, `scale`, `bounce`, `jump`, `beat`.
+- **Cinemática inversa** (`ik(side, x, y, codo, mano, giro)` en `design.ts`): define poses nuevas diciendo dónde va la mano; el rig calcula hombro y codo.
+- Consejo de dirección: usa `turn` (3/4 y perfil) en los cortes y en los momentos de "confidencia".
 
 ## Expresiones
 `deadpan` (por defecto) `smug` `contempt` `surprise` `maniac` `disgust` `thinking` `alarm` `satisfied` `angry`

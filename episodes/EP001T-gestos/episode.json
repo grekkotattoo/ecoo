@@ -1,0 +1,152 @@
+{
+  "id": "EP001T",
+  "title": "Prueba de gestos encadenados",
+  "status": "test",
+  "qc": {
+    "minSeconds": 6,
+    "maxSeconds": 6,
+    "allowPlaceholders": true,
+    "requireNarration": false
+  },
+  "lipsync": {
+    "mode": "subtitles"
+  },
+  "audio": {
+    "narration": null,
+    "music": {
+      "src": "audio/music/placeholder-drone.wav",
+      "volume": 0.25,
+      "duckTo": 0.14
+    },
+    "sfx": []
+  },
+  "subtitles": {
+    "cues": [
+      {
+        "text": "¿Qué dices?",
+        "start": 0.15,
+        "end": 0.95
+      },
+      {
+        "text": "Escúchame bien.",
+        "start": 1.05,
+        "end": 1.9
+      },
+      {
+        "text": "Ja, ja, ja.",
+        "start": 2.05,
+        "end": 2.9
+      },
+      {
+        "text": "Madre mía.",
+        "start": 3.05,
+        "end": 3.85
+      },
+      {
+        "text": "Te lo explico.",
+        "start": 4.0,
+        "end": 4.85
+      },
+      {
+        "text": "¡Toma ya!",
+        "start": 5.0,
+        "end": 5.9
+      }
+    ]
+  },
+  "fx": {
+    "grain": 0.14,
+    "vignette": 0.45
+  },
+  "scenes": [
+    {
+      "id": "g1",
+      "duration": 6.0,
+      "set": {
+        "id": "tattooStudio"
+      },
+      "camera": {
+        "from": {
+          "zoom": 1.0
+        },
+        "to": {
+          "zoom": 1.03
+        }
+      },
+      "character": {
+        "base": {
+          "anchor": "bottomCenter",
+          "pose": "idle",
+          "expression": "deadpan",
+          "turn": 0.2,
+          "startHidden": false
+        },
+        "track": [
+          {
+            "at": 0.0,
+            "dur": 0,
+            "action": "place",
+            "x": 540,
+            "y": 1935,
+            "scale": 0.97
+          },
+          {
+            "at": 0.0,
+            "action": "pose",
+            "name": "queDices",
+            "expression": "contempt"
+          },
+          {
+            "at": 1.0,
+            "action": "pose",
+            "name": "escuchame",
+            "expression": "smug"
+          },
+          {
+            "at": 1.05,
+            "action": "turn",
+            "value": 0.0
+          },
+          {
+            "at": 2.0,
+            "action": "pose",
+            "name": "meParto",
+            "expression": "maniac"
+          },
+          {
+            "at": 3.0,
+            "action": "pose",
+            "name": "facepalm",
+            "expression": "disgust"
+          },
+          {
+            "at": 3.0,
+            "action": "turn",
+            "value": 0.4
+          },
+          {
+            "at": 4.0,
+            "action": "pose",
+            "name": "teLoExplico",
+            "expression": "deadpan"
+          },
+          {
+            "at": 4.0,
+            "action": "turn",
+            "value": 0.15
+          },
+          {
+            "at": 5.0,
+            "action": "pose",
+            "name": "tomaYa",
+            "expression": "maniac"
+          }
+        ],
+        "layer": "front"
+      },
+      "transitionOut": {
+        "type": "cut"
+      }
+    }
+  ]
+}

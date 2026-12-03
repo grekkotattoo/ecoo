@@ -156,12 +156,13 @@ export function resolveCharacter(base = {}, track = [], frame = 0, fps = FORMAT.
     const chan = (type) => acts.filter((a) => a.action === type && a.start <= frame);
     const blendChannel = (type, initial) => {
       const list = chan(type);
-      let prev = initial, cur = initial, t = 1;
+      let prev = initial, cur = initial, t = 1, age = 9999, len = 0;
       for (const a of list) {
         prev = cur; cur = a.name ?? a.value;
         t = a.len === 0 ? 1 : clamp01((frame - a.start) / a.len);
+        age = frame - a.start; len = a.len;
       }
-      return {from: prev, to: cur, t};
+      return {from: prev, to: cur, t, age, len}; // age/len: frames, para el solapamiento por cadena
     };
     const pose = blendChannel('pose', base.pose ?? 'idle');
     const expression = blendChannel('expression', base.expression ?? 'deadpan');
