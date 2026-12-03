@@ -2,7 +2,7 @@
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 
-export function master(raw, out, {lufs = -14, tp = -1.0} = {}) {
+export function master(raw, out, {lufs = -14, tp = -1.5} = {}) {
   const pass1 = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', raw, '-af', `loudnorm=I=${lufs}:TP=${tp}:LRA=11:print_format=json`, '-f', 'null', '-'], {encoding: 'utf8'});
   const m = pass1.stderr.match(/\{[\s\S]*?\}/g);
   if (!m) return {ok: false, error: 'loudnorm pasada 1 sin datos'};

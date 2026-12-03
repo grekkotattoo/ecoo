@@ -10,6 +10,7 @@ export const LIGHT_PRESETS: Record<LightingPreset, Omit<ResolvedLighting, 'direc
   moon: {key: '#9fb7ff', ambient: '#070b18', secondary: '#2b3f6b', intensity: 0.8, flicker: 0},
   darkroom: {key: '#ff2a1f', ambient: '#120404', secondary: '#5a0d0a', intensity: 1, flicker: 0.04},
   daylight: {key: '#fff3d8', ambient: '#2a2a30', secondary: '#9cc7e8', intensity: 0.8, flicker: 0},
+  alpine: {key: '#e4f1ff', ambient: '#1a2a3f', secondary: '#9fc3e6', intensity: 0.85, flicker: 0, direction: 'right'},
   surreal: {key: '#c86bff', ambient: '#10061c', secondary: '#3dffc5', intensity: 1.2, flicker: 0.15},
 };
 

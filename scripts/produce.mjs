@@ -12,7 +12,8 @@ const step = (name, args) => {
 };
 import fs from 'node:fs';
 const ep = JSON.parse(fs.readFileSync(`${dir}/episode.json`, 'utf8'));
-if (ep.status !== 'test') step('0/3 Audio ElevenLabs (voz, efectos, ambiente, música; caché = sin coste extra)', ['scripts/audio.mjs', dir]);
+const route = JSON.parse(fs.readFileSync('config/audio.json', 'utf8')).access?.route;
+if (ep.status !== 'test' && route !== 'connector') step('0/3 Audio ElevenLabs (voz, efectos, ambiente, música; caché = sin coste extra)', ['scripts/audio.mjs', dir]);
 step('1/3 Validación previa', ['scripts/validate-episode.mjs', dir, ...(final ? ['--final'] : [])]);
 step('2/3 Render + masterización', ['scripts/render.mjs', dir]);
 step('3/3 QC del MP4', ['scripts/qc-render.mjs', dir, ...(final ? ['--final'] : [])]);

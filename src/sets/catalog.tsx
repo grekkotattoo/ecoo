@@ -359,9 +359,80 @@ const surreal: SetDef = {
 };
 
 // v2: todos los sets reciben atmósfera (suciedad, haz de luz, polvo, profundidad) y viñeta de integración.
+
+// ---------------------------------------------------------------- 10. Alpes (glaciar del Tisenjoch) — recreación
+const Otzi: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  // Recreación ilustrada: cuerpo boca abajo sobre la roca, parcialmente en el hielo. NO es una fotografía.
+  <g transform={`translate(${x},${y}) scale(${s})`}>
+    <ellipse cx={0} cy={40} rx={260} ry={46} fill="#5f7a8c" opacity={0.55} />
+    <path d="M-230,10 C-160,-30 -40,-40 60,-30 C140,-24 200,-10 240,6 C230,30 150,44 60,44 C-40,46 -160,44 -230,30 Z" fill="#7a5232" stroke={INK} strokeWidth={5} />
+    <path d="M-60,-28 C-20,-36 40,-36 80,-28" stroke="#5b3a20" strokeWidth={6} fill="none" opacity={0.7} />
+    {/* tatuajes lumbares (grupos de líneas) */}
+    <g stroke="#1d2230" strokeWidth={5} strokeLinecap="round">
+      <path d="M-30,-14 l0,16 M-22,-14 l0,16 M-14,-14 l0,16 M6,-12 l0,16 M14,-12 l0,16 M22,-12 l0,16" />
+    </g>
+    {/* cabeza ladeada y brazo izquierdo cruzado */}
+    <ellipse cx={268} cy={-4} rx={40} ry={32} fill="#6e4a2c" stroke={INK} strokeWidth={5} />
+    <path d="M250,-30 C262,-40 290,-38 300,-24" stroke="#3b2414" strokeWidth={8} fill="none" />
+    <path d="M150,30 C200,52 250,58 300,40 L304,52 C250,72 196,66 146,44 Z" fill="#7a5232" stroke={INK} strokeWidth={4} />
+    {/* hielo y agua de deshielo sobre las piernas */}
+    <path d="M-280,-6 C-240,-26 -180,-22 -150,-4 L-130,46 L-300,50 Z" fill="#cfe6f2" opacity={0.92} stroke="#8fb3c9" strokeWidth={4} />
+    <path d="M-270,10 L-200,4 M-250,28 L-170,22" stroke="#ffffff" strokeWidth={4} opacity={0.8} />
+  </g>
+);
+const alps: SetDef = {
+  id: 'alps', name: 'Alpes · glaciar', lighting: 'alpine', slotStyle: 'paper',
+  description: 'Recreación del Tisenjoch (Alpes de Ötztal): montañas, glaciar, niebla y nieve. props.otzi muestra la recreación de Ötzi en el hielo.',
+  slot: SLOT_DEFAULT,
+  Background: ({frame, light, props}) => {
+    const drift = frame * 0.25;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="alps-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7f9bb8" /><stop offset="0.55" stopColor="#c9d8e6" /><stop offset="1" stopColor="#eef3f7" /></linearGradient>
+          <linearGradient id="alps-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4f8fb" /><stop offset="1" stopColor="#b8cfdf" /></linearGradient>
+        </defs>
+        <rect width={1080} height={1920} fill="url(#alps-sky)" />
+        <circle cx={820} cy={300} r={70} fill="#fdfcf5" opacity={0.75} />
+        {/* cordillera lejana */}
+        <g transform={`translate(${-drift * 0.3},0)`}>
+          <path d="M-100,900 L80,560 L200,700 L360,430 L520,690 L660,520 L820,760 L980,470 L1180,880 Z" fill="#8ea6bd" />
+          <path d="M80,560 L130,640 L100,650 L60,600 Z M360,430 L420,540 L380,560 L330,500 Z M980,470 L1040,580 L1000,590 L950,540 Z" fill="#f4f8fb" />
+        </g>
+        {/* cordillera media */}
+        <g transform={`translate(${-drift * 0.6},0)`}>
+          <path d="M-120,1180 L120,760 L300,980 L470,700 L680,1000 L860,780 L1200,1180 Z" fill="#5d7387" stroke={INK} strokeWidth={4} />
+          <path d="M120,760 L180,860 L140,880 L90,820 Z M470,700 L540,820 L500,840 L440,780 Z M860,780 L930,880 L890,900 L830,850 Z" fill="#f4f8fb" />
+        </g>
+        {/* niebla */}
+        {[0, 1, 2].map((i) => (
+          <ellipse key={i} cx={((i * 420 + drift * (1 + i * 0.4)) % 1600) - 260} cy={1080 + i * 70} rx={520} ry={60} fill="#ffffff" opacity={0.35} />
+        ))}
+        {/* glaciar y hondonada rocosa */}
+        <path d="M-20,1150 C300,1110 760,1170 1100,1130 L1100,1920 L-20,1920 Z" fill="url(#alps-snow)" stroke={INK} strokeWidth={4} />
+        <path d="M120,1260 L260,1290 M600,1230 L760,1270 M380,1360 L470,1350" stroke="#9db8cc" strokeWidth={5} />
+        <path d="M300,1430 C380,1380 560,1370 760,1400 C860,1420 900,1480 860,1540 C700,1580 420,1580 300,1530 Z" fill="#6c6f73" stroke={INK} strokeWidth={5} />
+        <path d="M360,1470 C460,1440 640,1440 800,1470" stroke="#8a8d91" strokeWidth={8} fill="none" />
+        {props.otzi && <Otzi x={600} y={1470} s={0.85} />}
+        {/* nieve cayendo */}
+        {Array.from({length: 40}).map((_, i) => (
+          <circle key={i} cx={(i * 137 + Math.sin(frame / 20 + i) * 30 + frame * 0.6) % 1080} cy={(i * 211 + frame * (2 + (i % 3))) % 1920} r={2 + (i % 3)} fill="#ffffff" opacity={0.85} />
+        ))}
+      </g>
+    );
+  },
+  Foreground: () => (
+    <g>
+      <path d="M-20,1700 C160,1640 380,1680 560,1720 C700,1750 900,1700 1100,1730 L1100,1920 L-20,1920 Z" fill="#e9f1f7" stroke={INK} strokeWidth={5} />
+      <path d="M-20,1760 C120,1720 260,1740 380,1780" stroke="#b8cfdf" strokeWidth={8} fill="none" />
+      <path d="M860,1760 L920,1700 L990,1720 L1040,1690 L1100,1740 L1100,1800 Z" fill="#5d6166" stroke={INK} strokeWidth={4} />
+    </g>
+  ),
+};
+
 const enhance = (s: SetDef): SetDef => {
   const Bg = s.Background, Fg = s.Foreground;
-  const floorY = s.id === 'excavation' || s.id === 'surreal' ? 1400 : 1500;
+  const floorY = s.id === 'excavation' || s.id === 'surreal' || s.id === 'alps' ? 1400 : 1500;
   return {
     ...s,
     Background: (p) => (<g><Bg {...p} /><Atmosphere id={s.id} frame={p.frame} glow={p.glow} light={p.light} floorY={floorY} /></g>),
@@ -370,5 +441,5 @@ const enhance = (s: SetDef): SetDef => {
 };
 
 export const SETS: Record<string, SetDef> = Object.fromEntries(
-  [labClandestino, tattooStudio, archive, anatomyRoom, scienceLab, excavation, historical, researchRoom, surreal].map((s) => [s.id, enhance(s)]),
+  [labClandestino, tattooStudio, archive, anatomyRoom, scienceLab, excavation, historical, researchRoom, surreal, alps].map((s) => [s.id, enhance(s)]),
 );

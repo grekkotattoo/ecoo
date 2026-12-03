@@ -1,0 +1,9 @@
+{
+  "episode": "EP001",
+  "date": "2026-12-03T15:39:27.108Z",
+  "command": "npx remotion render src/index.ts Episode out/EP001/EP001.raw.mp4 --props=episodes/EP001-otzi/episode.json --log=error",
+  "renderSeconds": 232.602,
+  "loudnessIn": -18.69,
+  "node": "v22.23.5",
+  "remotion": "4.0.547"
+}

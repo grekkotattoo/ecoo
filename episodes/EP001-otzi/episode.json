@@ -1,0 +1,1219 @@
+{
+  "id": "EP001",
+  "title": "Ötzi: el hombre que ya iba tatuado hace 5.300 años",
+  "status": "final",
+  "lipsync": {
+    "mode": "alignment",
+    "src": "episodes/EP001/lipsync.json"
+  },
+  "audio": {
+    "narration": {
+      "volume": 1,
+      "offset": 0.15,
+      "src": "audio/elevenlabs/tts/83a040120878be31.clean.wav",
+      "provider": "elevenlabs",
+      "voiceId": "ok7NMyujag6j21v3Ms34"
+    },
+    "music": {
+      "src": "audio/elevenlabs/music/EP001-musica.mp3",
+      "volume": 0.2,
+      "duckTo": 0.085,
+      "fadeIn": 0.3,
+      "fadeOut": 0.6
+    },
+    "sfx": [
+      {
+        "src": "audio/elevenlabs/sfx/pop.mp3",
+        "at": 0.02,
+        "volume": 0.55
+      },
+      {
+        "src": "audio/elevenlabs/sfx/sello.mp3",
+        "at": 2.75,
+        "volume": 0.7
+      },
+      {
+        "src": "audio/elevenlabs/sfx/whoosh.mp3",
+        "at": 3.25,
+        "volume": 0.35,
+        "dur": 0.6,
+        "fade": 0.1
+      },
+      {
+        "src": "audio/elevenlabs/sfx/hielo-cruje.mp3",
+        "at": 3.42,
+        "volume": 0.75
+      },
+      {
+        "src": "audio/elevenlabs/ambience/viento-glaciar.mp3",
+        "at": 3.45,
+        "volume": 0.3,
+        "dur": 6.1,
+        "fade": 0.5,
+        "loop": true
+      },
+      {
+        "src": "audio/elevenlabs/sfx/sello.mp3",
+        "at": 9.62,
+        "volume": 0.65
+      },
+      {
+        "src": "audio/elevenlabs/sfx/maquina-tatuar.mp3",
+        "at": 10.85,
+        "volume": 0.35,
+        "dur": 0.95,
+        "fade": 0.12
+      },
+      {
+        "src": "audio/elevenlabs/sfx/pop.mp3",
+        "at": 11.8,
+        "volume": 0.45
+      },
+      {
+        "src": "audio/elevenlabs/sfx/sello.mp3",
+        "at": 17.5,
+        "volume": 0.65
+      },
+      {
+        "src": "audio/elevenlabs/sfx/whoosh.mp3",
+        "at": 20.95,
+        "volume": 0.35,
+        "dur": 0.6,
+        "fade": 0.1
+      },
+      {
+        "src": "audio/elevenlabs/sfx/maquina-tatuar.mp3",
+        "at": 21.25,
+        "volume": 0.3,
+        "dur": 1.1,
+        "fade": 0.15
+      },
+      {
+        "src": "audio/elevenlabs/sfx/whoosh.mp3",
+        "at": 23.2,
+        "volume": 0.4,
+        "dur": 0.6,
+        "fade": 0.1
+      },
+      {
+        "src": "audio/elevenlabs/sfx/whoosh.mp3",
+        "at": 25.6,
+        "volume": 0.3,
+        "dur": 0.6,
+        "fade": 0.1
+      },
+      {
+        "src": "audio/elevenlabs/sfx/pop.mp3",
+        "at": 28.98,
+        "volume": 0.35
+      }
+    ]
+  },
+  "subtitles": {
+    "cues": [
+      {
+        "text": "Sesenta y un tatuajes.",
+        "words": [
+          {
+            "w": "Sesenta",
+            "start": 0.15,
+            "end": 0.55
+          },
+          {
+            "w": "y",
+            "start": 0.63,
+            "end": 0.71
+          },
+          {
+            "w": "un",
+            "start": 0.75,
+            "end": 0.79
+          },
+          {
+            "w": "tatuajes.",
+            "start": 0.87,
+            "end": 1.91
+          }
+        ],
+        "start": 0.15,
+        "end": 1.97
+      },
+      {
+        "text": "Ni un solo dragón.",
+        "words": [
+          {
+            "w": "Ni",
+            "start": 1.99,
+            "end": 2.07
+          },
+          {
+            "w": "un",
+            "start": 2.15,
+            "end": 2.31
+          },
+          {
+            "w": "solo",
+            "start": 2.39,
+            "end": 2.63
+          },
+          {
+            "w": "dragón.",
+            "start": 2.75,
+            "end": 3.19
+          }
+        ],
+        "start": 1.99,
+        "end": 3.73
+      },
+      {
+        "text": "Este es Ötzi.",
+        "words": [
+          {
+            "w": "Este",
+            "start": 3.75,
+            "end": 4.07
+          },
+          {
+            "w": "es",
+            "start": 4.15,
+            "end": 4.23
+          },
+          {
+            "w": "Ötzi.",
+            "start": 4.27,
+            "end": 4.83
+          }
+        ],
+        "start": 3.75,
+        "end": 5.01
+      },
+      {
+        "text": "Vivió hace cinco mil trescientos años...",
+        "words": [
+          {
+            "w": "Vivió",
+            "start": 5.03,
+            "end": 5.27
+          },
+          {
+            "w": "hace",
+            "start": 5.323,
+            "end": 5.43
+          },
+          {
+            "w": "cinco",
+            "start": 5.51,
+            "end": 5.67
+          },
+          {
+            "w": "mil",
+            "start": 5.75,
+            "end": 5.83
+          },
+          {
+            "w": "trescientos",
+            "start": 5.91,
+            "end": 6.31
+          },
+          {
+            "w": "años...",
+            "start": 6.39,
+            "end": 7.03
+          }
+        ],
+        "start": 5.03,
+        "end": 7.05
+      },
+      {
+        "text": "y pasó los siguientes cinco mil en el hielo.",
+        "words": [
+          {
+            "w": "y",
+            "start": 7.07,
+            "end": 7.11
+          },
+          {
+            "w": "pasó",
+            "start": 7.19,
+            "end": 7.35
+          },
+          {
+            "w": "los",
+            "start": 7.39,
+            "end": 7.43
+          },
+          {
+            "w": "siguientes",
+            "start": 7.51,
+            "end": 7.83
+          },
+          {
+            "w": "cinco",
+            "start": 7.91,
+            "end": 8.07
+          },
+          {
+            "w": "mil",
+            "start": 8.15,
+            "end": 8.23
+          },
+          {
+            "w": "en",
+            "start": 8.39,
+            "end": 8.47
+          },
+          {
+            "w": "el",
+            "start": 8.51,
+            "end": 8.55
+          },
+          {
+            "w": "hielo.",
+            "start": 8.63,
+            "end": 9.23
+          }
+        ],
+        "start": 7.07,
+        "end": 9.49
+      },
+      {
+        "text": "Rayas y cruces, hechas con hollín.",
+        "words": [
+          {
+            "w": "Rayas",
+            "start": 9.51,
+            "end": 9.83
+          },
+          {
+            "w": "y",
+            "start": 9.91,
+            "end": 9.95
+          },
+          {
+            "w": "cruces,",
+            "start": 9.99,
+            "end": 10.63
+          },
+          {
+            "w": "hechas",
+            "start": 10.71,
+            "end": 10.95
+          },
+          {
+            "w": "con",
+            "start": 11.03,
+            "end": 11.11
+          },
+          {
+            "w": "hollín.",
+            "start": 11.163,
+            "end": 11.75
+          }
+        ],
+        "start": 9.51,
+        "end": 11.77
+      },
+      {
+        "text": "Y muchas, justo donde tenía",
+        "words": [
+          {
+            "w": "Y",
+            "start": 11.79,
+            "end": 11.83
+          },
+          {
+            "w": "muchas,",
+            "start": 11.95,
+            "end": 12.39
+          },
+          {
+            "w": "justo",
+            "start": 12.47,
+            "end": 12.71
+          },
+          {
+            "w": "donde",
+            "start": 12.79,
+            "end": 12.95
+          },
+          {
+            "w": "tenía",
+            "start": 13.03,
+            "end": 13.19
+          }
+        ],
+        "start": 11.79,
+        "end": 13.25
+      },
+      {
+        "text": "las articulaciones hechas polvo:",
+        "words": [
+          {
+            "w": "las",
+            "start": 13.27,
+            "end": 13.35
+          },
+          {
+            "w": "articulaciones",
+            "start": 13.47,
+            "end": 13.99
+          },
+          {
+            "w": "hechas",
+            "start": 14.03,
+            "end": 14.23
+          },
+          {
+            "w": "polvo:",
+            "start": 14.31,
+            "end": 14.87
+          }
+        ],
+        "start": 13.27,
+        "end": 14.93
+      },
+      {
+        "text": "lumbares, rodillas, tobillos.",
+        "words": [
+          {
+            "w": "lumbares,",
+            "start": 14.95,
+            "end": 15.67
+          },
+          {
+            "w": "rodillas,",
+            "start": 15.75,
+            "end": 16.39
+          },
+          {
+            "w": "tobillos.",
+            "start": 16.47,
+            "end": 16.95
+          }
+        ],
+        "start": 14.95,
+        "end": 17.33
+      },
+      {
+        "text": "Hipótesis: era un tratamiento.",
+        "words": [
+          {
+            "w": "Hipótesis:",
+            "start": 17.35,
+            "end": 18.23
+          },
+          {
+            "w": "era",
+            "start": 18.31,
+            "end": 18.39
+          },
+          {
+            "w": "un",
+            "start": 18.43,
+            "end": 18.47
+          },
+          {
+            "w": "tratamiento.",
+            "start": 18.51,
+            "end": 19.11
+          }
+        ],
+        "start": 17.35,
+        "end": 19.41
+      },
+      {
+        "text": "Demostrado: todavía nada.",
+        "words": [
+          {
+            "w": "Demostrado:",
+            "start": 19.43,
+            "end": 20.23
+          },
+          {
+            "w": "todavía",
+            "start": 20.27,
+            "end": 20.63
+          },
+          {
+            "w": "nada.",
+            "start": 20.67,
+            "end": 21.15
+          }
+        ],
+        "start": 19.43,
+        "end": 21.33
+      },
+      {
+        "text": "Nosotros nos tatuamos aunque duela.",
+        "words": [
+          {
+            "w": "Nosotros",
+            "start": 21.35,
+            "end": 21.75
+          },
+          {
+            "w": "nos",
+            "start": 21.83,
+            "end": 21.91
+          },
+          {
+            "w": "tatuamos",
+            "start": 21.963,
+            "end": 22.31
+          },
+          {
+            "w": "aunque",
+            "start": 22.35,
+            "end": 22.55
+          },
+          {
+            "w": "duela.",
+            "start": 22.59,
+            "end": 22.95
+          }
+        ],
+        "start": 21.35,
+        "end": 23.25
+      },
+      {
+        "text": "Él, quizá, para que dejara de doler.",
+        "words": [
+          {
+            "w": "Él,",
+            "start": 23.27,
+            "end": 23.67
+          },
+          {
+            "w": "quizá,",
+            "start": 23.75,
+            "end": 24.23
+          },
+          {
+            "w": "para",
+            "start": 24.31,
+            "end": 24.39
+          },
+          {
+            "w": "que",
+            "start": 24.43,
+            "end": 24.47
+          },
+          {
+            "w": "dejara",
+            "start": 24.55,
+            "end": 24.79
+          },
+          {
+            "w": "de",
+            "start": 24.87,
+            "end": 24.91
+          },
+          {
+            "w": "doler.",
+            "start": 24.95,
+            "end": 25.27
+          }
+        ],
+        "start": 23.27,
+        "end": 25.65
+      },
+      {
+        "text": "¿Tú dónde te tatuarías el dolor?",
+        "words": [
+          {
+            "w": "¿Tú",
+            "start": 25.67,
+            "end": 25.75
+          },
+          {
+            "w": "dónde",
+            "start": 25.83,
+            "end": 25.99
+          },
+          {
+            "w": "te",
+            "start": 26.03,
+            "end": 26.07
+          },
+          {
+            "w": "tatuarías",
+            "start": 26.15,
+            "end": 26.63
+          },
+          {
+            "w": "el",
+            "start": 26.67,
+            "end": 26.71
+          },
+          {
+            "w": "dolor?",
+            "start": 26.75,
+            "end": 27.31
+          }
+        ],
+        "start": 25.67,
+        "end": 27.57
+      },
+      {
+        "text": "Yo sigo buscando el dragón.",
+        "words": [
+          {
+            "w": "Yo",
+            "start": 27.59,
+            "end": 27.75
+          },
+          {
+            "w": "sigo",
+            "start": 27.99,
+            "end": 28.15
+          },
+          {
+            "w": "buscando",
+            "start": 28.23,
+            "end": 28.55
+          },
+          {
+            "w": "el",
+            "start": 28.59,
+            "end": 28.63
+          },
+          {
+            "w": "dragón.",
+            "start": 28.75,
+            "end": 29.35
+          }
+        ],
+        "start": 27.59,
+        "end": 29.813
+      }
+    ]
+  },
+  "overlays": [
+    {
+      "type": "stamp",
+      "at": 2.75,
+      "dur": 0.8,
+      "text": "DRAGONES: 0",
+      "x": 690,
+      "y": 600,
+      "angle": -9
+    },
+    {
+      "type": "label",
+      "at": 3.6,
+      "dur": 5.7,
+      "text": "RECREACIÓN",
+      "x": 215,
+      "y": 285,
+      "angle": -3
+    },
+    {
+      "type": "factCard",
+      "at": 5,
+      "dur": 4.1,
+      "text": "Hallado el 19-9-1991",
+      "subtext": "Tisenjoch · Alpes de Ötztal · 3.210 m",
+      "x": 560,
+      "y": 560,
+      "angle": 2
+    },
+    {
+      "type": "stamp",
+      "at": 9.62,
+      "dur": 1.9,
+      "text": "HECHO",
+      "x": 800,
+      "y": 330,
+      "angle": -7
+    },
+    {
+      "type": "stamp",
+      "at": 17.5,
+      "dur": 1.85,
+      "text": "HIPÓTESIS",
+      "x": 720,
+      "y": 360,
+      "angle": -8
+    },
+    {
+      "type": "label",
+      "at": 19.5,
+      "dur": 1.65,
+      "text": "NO DEMOSTRADO",
+      "x": 700,
+      "y": 560,
+      "angle": 4
+    },
+    {
+      "type": "arrow",
+      "at": 14.95,
+      "dur": 0.85,
+      "x": 362,
+      "y": 562,
+      "angle": 180
+    },
+    {
+      "type": "arrow",
+      "at": 15.75,
+      "dur": 0.8,
+      "x": 394,
+      "y": 632,
+      "angle": 180
+    },
+    {
+      "type": "arrow",
+      "at": 16.47,
+      "dur": 0.9,
+      "x": 344,
+      "y": 800,
+      "angle": 180
+    }
+  ],
+  "fx": {
+    "grain": 0.14,
+    "vignette": 0.5
+  },
+  "scenes": [
+    {
+      "id": "A-lab",
+      "duration": 3.8,
+      "notes": "Gancho. Aparece con la lupa buscando un dragón.",
+      "set": {
+        "id": "labClandestino",
+        "lighting": {
+          "preset": "tungsten",
+          "flicker": 0.06
+        }
+      },
+      "camera": {
+        "from": {
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "zoom": 1.05,
+          "x": -8,
+          "y": -10
+        }
+      },
+      "media": [
+        {
+          "kind": "image",
+          "src": "episodes/EP001/piel-lineas.svg",
+          "layout": "slot",
+          "recreation": true,
+          "sourceId": "S1",
+          "kenBurns": {
+            "fromZoom": 1,
+            "toZoom": 1.1
+          }
+        }
+      ],
+      "character": {
+        "base": {
+          "anchor": "bottomLeft",
+          "pose": "idle",
+          "expression": "deadpan",
+          "turn": 0.35
+        },
+        "track": [
+          {
+            "at": 0,
+            "dur": 0.45,
+            "action": "popUp",
+            "from": "bottom",
+            "expression": "smug",
+            "pose": "magnify"
+          },
+          {
+            "at": 0,
+            "action": "prop",
+            "name": "magnifier"
+          },
+          {
+            "at": 0.3,
+            "dur": 1.6,
+            "action": "lookAt",
+            "x": 520,
+            "y": 560
+          },
+          {
+            "at": 1.95,
+            "action": "pose",
+            "name": "queDices",
+            "dur": 0.25
+          },
+          {
+            "at": 1.95,
+            "action": "expression",
+            "name": "contempt"
+          },
+          {
+            "at": 2,
+            "action": "prop",
+            "name": "none"
+          },
+          {
+            "at": 2.75,
+            "dur": 0.3,
+            "action": "jolt",
+            "strength": 0.5
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "whip",
+        "duration": 0.35
+      }
+    },
+    {
+      "id": "B-alpes",
+      "duration": 6.35,
+      "notes": "Contexto. Se asoma, señala a Ötzi y entra en la recreación tiritando.",
+      "set": {
+        "id": "alps",
+        "props": {
+          "otzi": true
+        }
+      },
+      "camera": {
+        "from": {
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "zoom": 1.08,
+          "x": -10,
+          "y": -30
+        },
+        "shakes": [
+          {
+            "at": 0.02,
+            "strength": 10,
+            "dur": 0.35
+          }
+        ]
+      },
+      "character": {
+        "base": {
+          "anchor": "bottomRight",
+          "pose": "idle",
+          "expression": "surprise",
+          "turn": -0.4,
+          "startHidden": true
+        },
+        "track": [
+          {
+            "at": 0.25,
+            "dur": 0.6,
+            "action": "peek",
+            "side": "right",
+            "amount": 0.65,
+            "expression": "surprise"
+          },
+          {
+            "at": 0.9,
+            "dur": 1.4,
+            "action": "point",
+            "x": 820,
+            "y": 1460
+          },
+          {
+            "at": 2.4,
+            "action": "expression",
+            "name": "deadpan"
+          },
+          {
+            "at": 3.55,
+            "dur": 0.8,
+            "action": "moveTo",
+            "x": 330,
+            "y": 1660,
+            "scale": 0.56
+          },
+          {
+            "at": 3.55,
+            "dur": 0.3,
+            "action": "turn",
+            "value": 0.5
+          },
+          {
+            "at": 4.4,
+            "action": "expression",
+            "name": "alarm"
+          },
+          {
+            "at": 4.4,
+            "dur": 0.25,
+            "action": "pose",
+            "name": "recoil"
+          },
+          {
+            "at": 4.7,
+            "dur": 0.6,
+            "action": "jolt",
+            "strength": 0.7
+          },
+          {
+            "at": 5.3,
+            "dur": 0.6,
+            "action": "jolt",
+            "strength": 0.5
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "inkBleed",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "C1-microscopio",
+      "duration": 2.35,
+      "notes": "Rayas y cruces, hollín: primer plano de la piel en el monitor.",
+      "set": {
+        "id": "scienceLab"
+      },
+      "camera": {
+        "from": {
+          "zoom": 1.04
+        },
+        "to": {
+          "zoom": 1
+        }
+      },
+      "media": [
+        {
+          "kind": "image",
+          "src": "episodes/EP001/piel-lineas.svg",
+          "layout": "slot",
+          "recreation": true,
+          "sourceId": "S1",
+          "kenBurns": {
+            "fromZoom": 1.35,
+            "toZoom": 1.6,
+            "fromX": -60,
+            "toX": -80,
+            "fromY": -40,
+            "toY": -60
+          }
+        }
+      ],
+      "character": {
+        "base": {
+          "anchor": "bottomLeft",
+          "pose": "lecture",
+          "expression": "deadpan",
+          "turn": 0.35,
+          "startHidden": true
+        },
+        "track": [
+          {
+            "at": 0,
+            "dur": 0.5,
+            "action": "enter",
+            "from": "left",
+            "pose": "lecture"
+          },
+          {
+            "at": 1.5,
+            "dur": 0.25,
+            "action": "pose",
+            "name": "present"
+          },
+          {
+            "at": 1.5,
+            "action": "expression",
+            "name": "smug"
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "cut"
+      }
+    },
+    {
+      "id": "C2-mapa",
+      "duration": 9.75,
+      "notes": "Señala lumbares, rodillas y tobillos; hipótesis; desaparece en 'nada'.",
+      "set": {
+        "id": "anatomyRoom"
+      },
+      "camera": {
+        "from": {
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "zoom": 1.05,
+          "x": 20,
+          "y": -10
+        }
+      },
+      "media": [
+        {
+          "kind": "image",
+          "src": "episodes/EP001/mapa-tatuajes.svg",
+          "layout": "slot",
+          "recreation": true,
+          "sourceId": "R2",
+          "credit": "Basado en Samadelli et al. 2015",
+          "kenBurns": {
+            "fromZoom": 1,
+            "toZoom": 1
+          }
+        }
+      ],
+      "character": {
+        "base": {
+          "anchor": "bottomLeft",
+          "pose": "idle",
+          "expression": "deadpan",
+          "turn": 0.35,
+          "startHidden": true
+        },
+        "track": [
+          {
+            "at": 0.05,
+            "dur": 0.45,
+            "action": "popUp",
+            "from": "bottom",
+            "expression": "smug"
+          },
+          {
+            "at": 3.1,
+            "dur": 0.3,
+            "action": "pose",
+            "name": "lecture"
+          },
+          {
+            "at": 3.1,
+            "action": "expression",
+            "name": "smug"
+          },
+          {
+            "at": 3.1,
+            "dur": 2.4,
+            "action": "lookAt",
+            "x": 360,
+            "y": 640
+          },
+          {
+            "at": 5.6,
+            "dur": 0.3,
+            "action": "pose",
+            "name": "think"
+          },
+          {
+            "at": 5.6,
+            "action": "expression",
+            "name": "thinking"
+          },
+          {
+            "at": 7.68,
+            "dur": 0.3,
+            "action": "pose",
+            "name": "shrug"
+          },
+          {
+            "at": 7.68,
+            "action": "expression",
+            "name": "deadpan"
+          },
+          {
+            "at": 8.95,
+            "dur": 0.4,
+            "action": "duck"
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "whip",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "D-estudio",
+      "duration": 6.5,
+      "notes": "Remate: se acerca exageradamente a cámara; pregunta a cámara.",
+      "set": {
+        "id": "tattooStudio",
+        "props": {
+          "neonText": "MALA TINTA"
+        }
+      },
+      "camera": {
+        "from": {
+          "zoom": 1
+        },
+        "to": {
+          "zoom": 1.04
+        },
+        "shakes": [
+          {
+            "at": 2.05,
+            "strength": 8,
+            "dur": 0.3
+          }
+        ]
+      },
+      "media": [
+        {
+          "kind": "image",
+          "src": "episodes/EP001/flash-otzi.svg",
+          "layout": "slot",
+          "recreation": true,
+          "sourceId": "R2",
+          "kenBurns": {
+            "fromZoom": 1,
+            "toZoom": 1.06
+          }
+        }
+      ],
+      "character": {
+        "base": {
+          "anchor": "bottomLeft",
+          "pose": "idle",
+          "expression": "smug",
+          "turn": 0.3,
+          "startHidden": true
+        },
+        "track": [
+          {
+            "at": 0,
+            "dur": 0.6,
+            "action": "peek",
+            "side": "left",
+            "amount": 0.9,
+            "expression": "smug"
+          },
+          {
+            "at": 0.6,
+            "dur": 0.5,
+            "action": "moveTo",
+            "anchor": "bottomLeft"
+          },
+          {
+            "at": 2.05,
+            "dur": 0.45,
+            "action": "moveTo",
+            "x": 470,
+            "y": 3150,
+            "scale": 2.2
+          },
+          {
+            "at": 2.05,
+            "action": "expression",
+            "name": "contempt"
+          },
+          {
+            "at": 2.05,
+            "dur": 0.3,
+            "action": "turn",
+            "value": 0.05
+          },
+          {
+            "at": 3.8,
+            "action": "expression",
+            "name": "deadpan"
+          },
+          {
+            "at": 4.45,
+            "dur": 0.5,
+            "action": "moveTo",
+            "anchor": "bottomLeft"
+          },
+          {
+            "at": 4.45,
+            "dur": 0.3,
+            "action": "pose",
+            "name": "escuchame"
+          },
+          {
+            "at": 4.45,
+            "action": "expression",
+            "name": "smug"
+          },
+          {
+            "at": 4.45,
+            "dur": 1.8,
+            "action": "lookAt",
+            "x": 300,
+            "y": 1180
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "flash",
+        "duration": 0.25
+      }
+    },
+    {
+      "id": "E-loop",
+      "duration": 2.35,
+      "notes": "Loop: mismo laboratorio y encuadre que el inicio; se agacha buscando el dragón.",
+      "set": {
+        "id": "labClandestino",
+        "lighting": {
+          "preset": "tungsten",
+          "flicker": 0.06
+        }
+      },
+      "camera": {
+        "from": {
+          "zoom": 1.03,
+          "x": -4,
+          "y": -6
+        },
+        "to": {
+          "zoom": 1,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "media": [
+        {
+          "kind": "image",
+          "src": "episodes/EP001/piel-lineas.svg",
+          "layout": "slot",
+          "recreation": true,
+          "sourceId": "S1",
+          "kenBurns": {
+            "fromZoom": 1.04,
+            "toZoom": 1
+          }
+        }
+      ],
+      "character": {
+        "base": {
+          "anchor": "bottomLeft",
+          "pose": "magnify",
+          "expression": "thinking",
+          "turn": 0.35,
+          "prop": "magnifier",
+          "startHidden": false
+        },
+        "track": [
+          {
+            "at": 0,
+            "dur": 2,
+            "action": "lookAt",
+            "x": 560,
+            "y": 560
+          },
+          {
+            "at": 1.5,
+            "dur": 0.45,
+            "action": "duck"
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "cut"
+      }
+    }
+  ]
+}

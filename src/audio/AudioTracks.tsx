@@ -43,11 +43,23 @@ export const AudioTracks: React.FC<{episode: Episode; totalFrames: number}> = ({
           }}
         />
       )}
-      {(a.sfx ?? []).filter((s) => s.src).map((s, i) => (
-        <Sequence key={i} from={Math.round(s.at * fps)} layout="none">
-          <Audio src={staticFile(s.src!)} volume={s.volume ?? 0.7} />
-        </Sequence>
-      ))}
+      {(a.sfx ?? []).filter((s) => s.src).map((s, i) => {
+        const len = s.dur ? Math.round(s.dur * fps) : undefined;
+        const fade = Math.round((s.fade ?? 0) * fps);
+        return (
+          <Sequence key={i} from={Math.round(s.at * fps)} durationInFrames={len} layout="none">
+            <Audio
+              src={staticFile(s.src!)}
+              loop={s.loop}
+              volume={(f) => {
+                const v = s.volume ?? 0.7;
+                if (!fade || !len) return v;
+                return v * interpolate(f, [0, fade, len - fade, len], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+              }}
+            />
+          </Sequence>
+        );
+      })}
     </>
   );
 };

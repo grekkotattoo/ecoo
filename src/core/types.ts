@@ -3,7 +3,7 @@
 // Tiempos de la pista del personaje y de media: relativos a su escena.
 
 export type LightingPreset =
-  | 'tungsten' | 'neon' | 'clinical' | 'candle' | 'moon' | 'darkroom' | 'daylight' | 'surreal';
+  | 'tungsten' | 'neon' | 'clinical' | 'candle' | 'moon' | 'darkroom' | 'daylight' | 'surreal' | 'alpine';
 
 export type Lighting = {
   preset?: LightingPreset;
@@ -87,7 +87,7 @@ export type AudioConfig = {
   narration?: {src?: string; volume?: number; offset?: number; text?: string; generate?: boolean; provider?: string; voiceId?: string} | null;
   music?: {src?: string; prompt?: string; volume?: number; duckTo?: number; fadeIn?: number; fadeOut?: number} | null;
   ambience?: {src?: string; prompt?: string; duration?: number; volume?: number; duckTo?: number} | null;
-  sfx?: {src?: string; lib?: string; prompt?: string; duration?: number; at: number; volume?: number}[];
+  sfx?: {src?: string; lib?: string; prompt?: string; duration?: number; at: number; volume?: number; dur?: number; fade?: number; loop?: boolean}[];
 };
 
 export type Episode = {
