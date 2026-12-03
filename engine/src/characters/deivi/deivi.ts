@@ -540,7 +540,7 @@ const STRAIGHT_FRONT: Lock[] = [
   [372, 146, 62, 58, 26, -7], [382, 154, 56, 40, 20, -5], [362, 152, 50, 78, 20, 6],
   [264, 166, 30, 104, 14, 9], [286, 170, 24, 92, 12, -6], [322, 168, 28, 76, 13, -9],
 ];
-const straightHairBack = () => lockSet('gk-hb', STRAIGHT_BACK, C.hairDark, null, '#120a05');
+const straightHairBack = () => lockSet('gk-hb', STRAIGHT_BACK, C.hairDark, null, C.beardDark);
 const straightHairFront = () => lockSet('gk-hf', STRAIGHT_FRONT, C.hair, C.hairLight, C.hairDark);
 
 const cap = () => {
@@ -597,12 +597,13 @@ export const GREKO_PALETTE: typeof DEIVI_PALETTE = {
   ...DEIVI_PALETTE,
   blue: '#2a2a30', blueDark: '#151518', blueLight: '#4b4b56', // sudadera y gorra negras
   black: '#1c1c21', blackDark: '#0c0c0f', blackLight: '#33333b', // pantalón negro
-  hair: '#2c1a10', hairDark: '#160c06', hairLight: '#5a3a24',
-  beard: '#22140b', beardDark: '#120a05',
+  hair: '#6b3b1d', hairDark: '#3b1e0c', hairLight: '#a3683a', // castaño
+  beard: '#4a2914', beardDark: '#2a160a',
+  iris: '#6b7a2c', // verde oliva
 };
 export const GREKO_OPTS: CharacterOpts = {
-  id: 'greko', name: 'GREKO', palette: GREKO_PALETTE, hair: 'straight', beard: 'short', noseRings: 2, cap: true, coat: true, version: 2,
-  swatches: [['Negro', 'blue'], ['Negro Profundo', 'blueDark'], ['Piel', 'skin'], ['Pelo', 'hair'], ['Barba', 'beard'], ['Oro', 'gold'], ['Gris', 'blueLight'], ['Bata', 'white']],
+  id: 'greko', name: 'GREKO', palette: GREKO_PALETTE, hair: 'straight', beard: 'short', noseRings: 2, cap: true, coat: true, version: 3,
+  swatches: [['Negro', 'blue'], ['Negro Profundo', 'blueDark'], ['Piel', 'skin'], ['Pelo', 'hair'], ['Barba', 'beard'], ['Oro', 'gold'], ['Ojos', 'iris'], ['Bata', 'white']],
 };
 
 export const buildDeiviRig = (): Rig => buildCharacterRig(DEIVI_OPTS);
