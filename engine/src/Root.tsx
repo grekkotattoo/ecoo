@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {CharacterSheet} from './CharacterSheet';
 import {Episode} from './Episode';
+import {DeiviCompare, DeiviDemo, DeiviSheet} from './characters/deivi/DeiviCompositions';
 import type {EpisodeSpec, SheetSpec} from './types';
 
 // Props por defecto mínimas: el contenido real SIEMPRE llega por --props desde el orquestador.
@@ -42,5 +43,9 @@ export const Root: React.FC = () => (
       defaultProps={{sheet: {style: emptyStyle, rig: {id: 'none', version: 0, name: '', width: 1, height: 1, anchor: [0, 0], parts: []}, width: 1080, height: 1920, expressions: [], poses: [], title: ''} as SheetSpec}}
       calculateMetadata={({props}) => ({width: props.sheet.width, height: props.sheet.height})}
     />
+    {/* DEIVI: personaje oficial (rig SVG a mano) — hoja, prueba de fidelidad y demo animada */}
+    <Composition id="DeiviSheet" component={DeiviSheet} width={1920} height={1280} fps={30} durationInFrames={1} />
+    <Composition id="DeiviCompare" component={DeiviCompare} width={1920} height={1080} fps={30} durationInFrames={1} />
+    <Composition id="DeiviDemo" component={DeiviDemo} width={1080} height={1920} fps={30} durationInFrames={300} />
   </>
 );
