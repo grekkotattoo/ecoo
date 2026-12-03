@@ -4,7 +4,7 @@
 
 ## Acceso actual: conector de ElevenLabs
 La clave REST del entorno está caducada, así que se usa la cuenta conectada al conector de Claude:
-1. Claude genera la narración con `creative_generate_speech` (voz `ok7NMyujag6j21v3Ms34`, modelo `eleven_multilingual_v2`), descarga el MP3 y guarda el array `words`.
+1. Claude genera la narración con `creative_generate_speech` (voz `ok7NMyujag6j21v3Ms34`, modelo `eleven_v4`), descarga el MP3 y guarda el array `words`.
 2. `npm run voice:import -- <dir> <audio.mp3> <palabras.json>` → limpieza de voz, subtítulos palabra a palabra y lipsync.
 3. Efectos / ambiente / música: Claude los genera con el conector, los descarga a `public/audio/elevenlabs/{sfx,ambience,music}/` y pone su ruta en `src`.
 

@@ -4,7 +4,7 @@
   "voice": {
     "name": "Dr. Greko Tatu",
     "voiceId": "ok7NMyujag6j21v3Ms34",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "languageCode": "es",
     "outputFormat": "mp3_44100_128",
     "settings": {
@@ -25,8 +25,8 @@
       "note": "Elegida por el usuario: medio-aguda, nerviosa, rápida, teatral."
     },
     "cleanChain": "scripts/lib/voicefx.mjs (siempre aplicada a la narración)",
-    "wordsPerSecond": 3.8,
-    "wordsPerSecondNote": "Medido con eleven_multilingual_v2 (tomas de 7,9–8,2 s para 31 palabras). Guion de 20–30 s ≈ 65–100 palabras."
+    "wordsPerSecond": 3.1,
+    "wordsPerSecondNote": "Medido con eleven_v4 (tomas de 9,9–10,1 s para 31 palabras, con pausas dramáticas). Guion de 20–30 s ≈ 55–85 palabras."
   },
   "sfx": {
     "modelId": "eleven_text_to_sound_v2",
