@@ -108,13 +108,34 @@ const Brow: React.FC<{cx: number; sx: number; b: {raise: number; tilt: number}; 
   const rot = side === 'L' ? b.tilt : -b.tilt;
   return (
     <g transform={`translate(${cx},${-27 - b.raise}) rotate(${rot}) scale(${sx},1)`}>
-      <path d="M-15,3 C-9,-4 6,-6 16,-1 L15,3 C6,0 -6,1 -15,6 Z" fill={P.hair} stroke={P.ink} strokeWidth={2} strokeLinejoin="round" />
+      <path d="M-16,3 C-9,-5 7,-7 17,-1 L16,4 C6,0 -6,1 -16,7 Z" fill={P.beard} stroke={P.ink} strokeWidth={2.2} strokeLinejoin="round" />
       {scar && <path d="M-3,-7 L3,8" stroke={P.skinLight} strokeWidth={3.2} strokeLinecap="round" />}
     </g>
   );
 };
 
 // ---------------------------------------------------------------- cabeza
+const Hoop: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 6}) => (
+  <g fill="none" strokeLinecap="round">
+    <circle cx={x} cy={y} r={r} stroke={P.ink} strokeWidth={6} />
+    <circle cx={x} cy={y} r={r} stroke={P.gold} strokeWidth={3} />
+  </g>
+);
+const NoseRing: React.FC<{x: number; y: number; flip?: number}> = ({x, y, flip = 1}) => (
+  <g fill="none" strokeLinecap="round" transform={`translate(${x},${y}) scale(${flip},1)`}>
+    <path d="M-2,-4 A5.5,5.5 0 1 0 5,2" stroke={P.ink} strokeWidth={5.5} />
+    <path d="M-2,-4 A5.5,5.5 0 1 0 5,2" stroke={P.gold} strokeWidth={2.6} />
+  </g>
+);
+/** Mechón liso afilado (pelo castaño despeinado bajo la gorra). */
+const Strand: React.FC<{x: number; y: number; len: number; ang: number; w: number; c?: string}> = ({x, y, len, ang, w, c = P.hair}) => {
+  const a = (ang * Math.PI) / 180;
+  const tx = x + Math.cos(a) * len, ty = y + Math.sin(a) * len;
+  const nx = -Math.sin(a) * w / 2, ny = Math.cos(a) * w / 2;
+  const mx = (x + tx) / 2 + Math.cos(a + 0.5) * 3, my = (y + ty) / 2 + Math.sin(a + 0.5) * 3;
+  return <path d={`M${x + nx},${y + ny} Q${mx + nx * 0.6},${my + ny * 0.6} ${tx},${ty} Q${mx - nx * 0.6},${my - ny * 0.6} ${x - nx},${y - ny} Z`} fill={c} stroke={P.ink} strokeWidth={2.6} strokeLinejoin="round" />;
+};
+
 export const Head: React.FC<{
   turn: number; e: ExpressionSpec; mouth: MouthSpec; blink: number; look: {x: number; y: number}; id: string;
 }> = ({turn, e, mouth, blink, look, id}) => {
@@ -134,70 +155,76 @@ export const Head: React.FC<{
     <g transform={`translate(${x},6) scale(${side * Math.max(0.55, Math.abs(c) * 0.5 + 0.5)},1)`}>
       <path d="M0,-18 C-16,-24 -20,12 -2,22 C2,10 4,-6 0,-18 Z" fill={P.skin} {...INK} strokeWidth={3.5} />
       <path d="M-4,-8 C-10,-6 -10,8 -4,12" fill="none" stroke={P.skinShade} strokeWidth={2.5} />
-      {side < 0 && <circle cx={-6} cy={17} r={5} fill={P.tatBlack} stroke={P.ink} strokeWidth={1.5} />}
+      <Hoop x={-5} y={25} r={6} />
     </g>
   );
   const faceD = `M-58,-22 C-60,-70 -34,-90 0,-90 C34,-90 60,-70 58,-22 C57,18 50,46 ${30 + chinX * 0.3},66 C${18 + chinX * 0.4},78 ${-16 + chinX * 0.4},78 ${-28 + chinX * 0.3},66 C-50,46 -57,18 -58,-22 Z`;
+  const b = 44 * s; // desplazamiento de la visera hacia donde mira
   return (
     <g>
-      {/* pelo trasero */}
-      <path transform={`translate(${backShift},0)`} d="M-64,-10 C-80,-60 -58,-112 -6,-118 C46,-122 82,-86 70,-30 C66,-12 62,0 58,6 L-58,6 Z" fill={P.hair} {...INK} />
+      {/* pelo trasero: mechones lisos que asoman por la nuca y los lados */}
+      <g transform={`translate(${backShift},0)`}>
+        <Strand x={-56} y={-50} len={62} ang={100} w={22} c={P.hairDark} />
+        <Strand x={-60} y={-40} len={54} ang={118} w={18} c={P.hairDark} />
+        <Strand x={56} y={-50} len={62} ang={80} w={22} c={P.hairDark} />
+        <Strand x={60} y={-40} len={54} ang={62} w={18} c={P.hairDark} />
+      </g>
       {!nearLeftEar && ear(earR, 1)}
       {!nearRightEar && ear(earL, -1)}
       {/* cara */}
       <defs><clipPath id={`${id}-face`}><path d={faceD} /></clipPath></defs>
       <path d={faceD} fill={P.skin} />
       <g clipPath={`url(#${id}-face)`}>
-      {/* sombra lateral (lado opuesto al giro) */}
-      <path d={`M${turn >= 0 ? -56 : 56},-20 C${turn >= 0 ? -52 : 52},20 ${turn >= 0 ? -44 : 44},46 ${turn >= 0 ? -26 : 26},64`} fill="none" stroke={P.skinShade} strokeWidth={9 + Math.abs(turn) * 8} opacity={0.55} strokeLinecap="round" />
-      {nearLeftEar && ear(earL, -1)}
-      {nearRightEar && ear(earR, 1)}
-      {/* barba de tres días */}
-      <g transform={`translate(${chinX * 0.5},0)`}>
-        <path d="M-57,2 C-56,32 -46,60 -28,71 C-16,81 16,81 28,71 C46,60 56,32 57,2 C52,26 40,40 22,44 C10,33 -10,33 -22,44 C-40,40 -52,26 -57,2 Z" fill={P.beard} opacity={0.82} />
-        <path d="M-12,66 C-6,76 8,76 14,66" fill="none" stroke={P.beardGrey} strokeWidth={6} strokeLinecap="round" opacity={0.9} />
-        <path d="M-26,58 L-22,64 M20,60 L24,66 M-4,72 L-2,78 M6,72 L8,77" stroke={P.beardGrey} strokeWidth={2} opacity={0.8} />
-      </g>
+        <path d={`M${turn >= 0 ? -56 : 56},-20 C${turn >= 0 ? -52 : 52},20 ${turn >= 0 ? -44 : 44},46 ${turn >= 0 ? -26 : 26},64`} fill="none" stroke={P.skinShade} strokeWidth={9 + Math.abs(turn) * 8} opacity={0.55} strokeLinecap="round" />
+        {/* sombra de la visera sobre la frente */}
+        <path d={`M-70,-90 L70,-90 L70,-44 Q${b * 0.5},-34 -70,-44 Z`} fill={P.skinShade} opacity={0.75} />
+        {nearLeftEar && ear(earL, -1)}
+        {nearRightEar && ear(earR, 1)}
+        {/* barba corta: línea de mandíbula + perilla */}
+        <g transform={`translate(${chinX * 0.5},0)`}>
+          <path d="M-58,4 C-57,32 -46,60 -28,72 C-16,82 16,82 28,72 C46,60 57,32 58,4 C55,20 50,34 40,44 C30,50 24,52 18,54 C10,48 -10,48 -18,54 C-24,52 -30,50 -40,44 C-50,34 -55,20 -58,4 Z" fill={P.beard} opacity={0.95} />
+          <path d="M-14,64 C-6,74 8,74 14,64" fill="none" stroke={P.beardGrey} strokeWidth={4} strokeLinecap="round" opacity={0.8} />
+        </g>
       </g>
       <path d={faceD} fill="none" {...INK} strokeWidth={4.5} />
-      {/* nariz aguileña */}
+      {/* nariz con un aro en cada aleta */}
       <g>
         <path d={`M${X(-6, 50)},-14 C${X(-8, 58)},2 ${nose - 13},12 ${nose - 11},22`} fill="none" stroke={P.skinShade} strokeWidth={3} strokeLinecap="round" />
         <path d={`M${noseBase - 14},20 C${nose - 14},30 ${nose - 4},33 ${nose + 2},29 C${nose + 9},33 ${noseBase + 16},28 ${noseBase + 12},20`} fill={P.skin} {...INK} strokeWidth={3.8} />
-        <path d={`M${nose + 2 + 4 * s},-10 C${nose + 8 + 6 * s},4 ${nose + 10 + 4 * s},14 ${nose + 6},24`} fill="none" {...INK} strokeWidth={3.2} opacity={0.9} />
+        <NoseRing x={noseBase - 12} y={28} flip={1} />
+        <NoseRing x={noseBase + 13} y={28} flip={-1} />
       </g>
-      {/* ojos */}
+      {/* ojos verde oliva */}
       <g transform="translate(0,-8)">
         <Eye cx={eL} sx={sxL} lid={lid} squint={e.squint ?? 0} pupil={e.pupil ?? 1} look={look} id={`${id}-l`} />
         <Eye cx={eR} sx={sxR} lid={lid} squint={e.squint ?? 0} pupil={e.pupil ?? 1} look={look} id={`${id}-r`} />
       </g>
-      {/* cejas (cicatriz en la derecha del personaje = izquierda de pantalla) */}
-      <Brow cx={eL} sx={sxL} b={e.browL} side="L" scar />
+      <Brow cx={eL} sx={sxL} b={e.browL} side="L" />
       <Brow cx={eR} sx={sxR} b={e.browR} side="R" />
-      {/* gafas de latón + lupa de joyero */}
-      <g fill={P.lens} stroke={P.brass} strokeWidth={3.2}>
-        <ellipse cx={eL} cy={-8} rx={17 * sxL} ry={16} />
-        <ellipse cx={eR} cy={-8} rx={17 * sxR} ry={16} />
-        <path d={`M${eL + 17 * sxL},-12 Q${(eL + eR) / 2},-18 ${eR - 17 * sxR},-12`} fill="none" />
-        {!nearRightEar && <path d={`M${eL - 17 * sxL},-10 L${earL + 6},-4`} fill="none" />}
-        {!nearLeftEar && <path d={`M${eR + 17 * sxR},-10 L${earR - 6},-4`} fill="none" />}
-      </g>
-      {/* lupa de joyero abatida sobre el cristal izquierdo del personaje */}
-      <g transform={`translate(${eR + 13 * sxR},-21) rotate(${-50 + turn * 10})`}>
-        <rect x={-6} y={-18} width={12} height={18} rx={2.5} fill={P.ink} stroke={P.brass} strokeWidth={2.5} />
-        <ellipse cx={0} cy={-18} rx={6} ry={2.5} fill={P.brass} stroke={P.ink} strokeWidth={1.5} />
-      </g>
-      {/* boca + bigote */}
+      {/* boca + bigote fino */}
       <g transform={`translate(${mouthX},46)`}>
         <Mouth m={mouth} id={id} />
-        <path d="M-22,-6 C-12,-15 12,-15 22,-6 C14,-9 6,-6 0,-8 C-6,-6 -14,-9 -22,-6 Z" fill={P.beard} stroke={P.ink} strokeWidth={1.5} opacity={0.95} />
+        <path d="M-21,-5 C-12,-12 12,-12 21,-5 C14,-7 6,-5 0,-7 C-6,-5 -14,-7 -21,-5 Z" fill={P.beard} stroke={P.ink} strokeWidth={1.8} />
       </g>
-      {/* pelo frontal revuelto, peinado hacia atrás, mechón canoso */}
-      <g transform={`translate(${-6 * s},0)`}>
-        <path d="M-62,-18 C-72,-62 -56,-104 -16,-114 C14,-122 54,-110 66,-78 C73,-58 66,-36 60,-20 C56,-48 46,-62 28,-67 C8,-73 -14,-71 -30,-63 C-46,-55 -55,-41 -62,-18 Z" fill={P.hair} {...INK} />
-        <path d="M-24,-110 C-40,-118 -52,-112 -60,-100 C-48,-104 -38,-104 -28,-100 Z M10,-118 C-2,-130 -20,-130 -30,-124 C-16,-122 -4,-118 2,-112 Z M46,-104 C40,-122 22,-128 8,-126 C22,-120 32,-112 36,-100 Z M64,-80 C66,-96 58,-108 46,-112 C54,-102 58,-92 58,-80 Z" fill={P.hair} stroke={P.ink} strokeWidth={3} strokeLinejoin="round" />
-        <path d="M-44,-62 C-46,-84 -34,-104 -10,-112" fill="none" stroke={P.hairGrey} strokeWidth={11} strokeLinecap="round" />
-        <path d="M-6,-70 C2,-88 20,-100 40,-100 M14,-68 C22,-80 36,-88 52,-86" fill="none" stroke="#4a403a" strokeWidth={3} strokeLinecap="round" />
+      {/* mechones sueltos en la frente y patillas (pelo liso despeinado) */}
+      <g transform={`translate(${b * 0.4},0)`}>
+        <Strand x={-22} y={-48} len={22} ang={104} w={10} />
+        <Strand x={-8} y={-48} len={16} ang={84} w={8} />
+        <Strand x={20} y={-48} len={20} ang={70} w={9} />
+      </g>
+      {!nearRightEar && <Strand x={X(-54, 4)} y={-50} len={34} ang={96} w={14} />}
+      {!nearLeftEar && <Strand x={X(54, 4)} y={-50} len={34} ang={84} w={14} />}
+      {/* gorra negra con "G" */}
+      <g>
+        <path transform={`translate(${-4 * s},0)`} d="M-66,-50 C-72,-100 -40,-130 0,-130 C40,-130 72,-100 66,-50 Q0,-60 -66,-50 Z" fill={P.cap} {...INK} />
+        <path transform={`translate(${-4 * s},0)`} d="M20,-124 C46,-118 64,-96 62,-56 L44,-56 C46,-90 36,-110 20,-124 Z" fill={P.capShade} opacity={0.8} />
+        <path transform={`translate(${-4 * s},0)`} d="M-44,-104 C-36,-118 -24,-124 -12,-126 C-24,-116 -32,-106 -36,-94 Z" fill={P.capLight} opacity={0.6} />
+        <path d={`M${X(0, 60) - 2},-128 Q${X(-20, 50)},-96 ${X(-36, 40)},-56 M${X(0, 60) - 2},-128 Q${X(20, 50)},-96 ${X(36, 40)},-56`} fill="none" stroke={P.ink} strokeWidth={2} opacity={0.5} />
+        <circle cx={-4 * s} cy={-129} r={5} fill={P.cap} stroke={P.ink} strokeWidth={2.5} />
+        <text x={X(0, 62)} y={-70} textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize={30} fill="#fff" stroke={P.ink} strokeWidth={1.2} transform={`translate(${X(0, 62)},0) scale(${Math.max(0.3, c)},1) translate(${-X(0, 62)},0)`}>G</text>
+        {/* visera */}
+        <path d={`M${-72 + b},-56 Q${b},-68 ${72 + b},-56 L${78 + b * 1.2},-44 Q${b},-30 ${-78 + b * 1.2},-44 Z`} fill={P.cap} {...INK} />
+        <path d={`M${-74 + b * 1.2},-46 Q${b},-34 ${76 + b * 1.2},-46`} fill="none" stroke={P.capShade} strokeWidth={5} />
       </g>
       {e.sweat && <path d="M58,-40 C62,-30 66,-24 60,-20 C54,-24 56,-32 58,-40 Z" fill="#bfe3ef" stroke={P.ink} strokeWidth={2} />}
     </g>
@@ -210,26 +237,30 @@ const ProfileHead: React.FC<{side: number; e: ExpressionSpec; mouth: MouthSpec; 
   const m = mixMouth(mouth, MOUTHS.X, 0.35);
   return (
     <g transform={`scale(${side},1)`}>
-      <path d="M-70,-6 C-84,-62 -52,-116 0,-118 C40,-120 64,-96 58,-70 L-40,-20 Z" fill={P.hair} {...INK} />
+      {/* nuca: mechones lisos */}
+      <Strand x={-52} y={-50} len={60} ang={108} w={24} c={P.hairDark} />
+      <Strand x={-40} y={-50} len={52} ang={96} w={20} c={P.hair} />
       <path d="M-50,-30 C-56,-74 -26,-92 10,-90 C36,-88 50,-74 52,-50 L54,-34 C56,-28 58,-24 62,-20 C70,-12 82,6 78,16 C76,22 68,22 62,20 L60,28 C62,34 60,40 56,42 L58,50 C56,58 50,62 44,62 L40,72 C30,80 6,80 -10,74 C-30,64 -46,42 -50,-30 Z" fill={P.skin} {...INK} strokeWidth={4.5} />
-      <path d="M-30,30 C-28,52 -14,72 8,76 C28,78 40,72 42,62 C44,54 52,52 54,46 C40,50 30,44 26,36 C14,40 -10,38 -30,30 Z" fill={P.beard} opacity={0.82} />
+      <path d="M-36,20 C-32,48 -14,72 8,76 C28,78 40,72 42,62 C44,54 52,52 54,46 C40,50 30,44 26,36 C14,40 -10,36 -36,20 Z" fill={P.beard} opacity={0.95} />
       <g transform="translate(-14,8)">
         <path d="M0,-18 C-16,-24 -20,12 -2,22 C2,10 4,-6 0,-18 Z" fill={P.skin} {...INK} strokeWidth={3.5} transform="scale(-1,1)" />
-        <circle cx={5} cy={17} r={5} fill={P.tatBlack} />
+        <Hoop x={4} y={26} r={6} />
       </g>
+      <Strand x={-24} y={-50} len={30} ang={96} w={12} />
       <g transform="translate(34,-8) scale(0.55,1)">
         <ellipse cx={0} cy={0} rx={11} ry={8.5 * Math.max(0.15, lid)} fill={P.eyeWhite} stroke={P.ink} strokeWidth={3} />
-        <circle cx={5} cy={0} r={4.5} fill={P.ink} />
+        <circle cx={5} cy={0} r={5} fill={P.iris} />
+        <circle cx={6} cy={0} r={2.5} fill={P.ink} />
       </g>
-      <path d={`M24,${-24 - e.browR.raise} C32,${-32 - e.browR.raise} 44,${-32 - e.browR.raise} 52,${-28 - e.browR.raise}`} fill="none" stroke={P.hair} strokeWidth={6} strokeLinecap="round" />
-      <ellipse cx={38} cy={-8} rx={7} ry={16} fill={P.lens} stroke={P.brass} strokeWidth={3} />
-      <path d="M31,-10 L-12,-6" stroke={P.brass} strokeWidth={3} />
-      <g transform="translate(40,-26) rotate(-30)">
-        <rect x={-5} y={-24} width={10} height={22} rx={3} fill={P.brass} stroke={P.ink} strokeWidth={2.5} />
-      </g>
+      <path d={`M24,${-24 - e.browR.raise} C32,${-32 - e.browR.raise} 44,${-32 - e.browR.raise} 52,${-28 - e.browR.raise}`} fill="none" stroke={P.beard} strokeWidth={6} strokeLinecap="round" />
+      <NoseRing x={64} y={23} />
       <g transform="translate(58,44) scale(0.6,1)"><Mouth m={m} id={`${id}-p`} /></g>
       <path d="M44,36 C52,30 62,32 66,38 C60,36 52,38 44,40 Z" fill={P.beard} />
-      <path d="M-44,-58 C-50,-80 -36,-102 -10,-110" fill="none" stroke={P.hairGrey} strokeWidth={10} strokeLinecap="round" opacity={side > 0 ? 0 : 1} />
+      {/* gorra de perfil con visera hacia delante */}
+      <path d="M-66,-46 C-72,-98 -34,-130 6,-128 C42,-126 62,-98 58,-56 Q0,-52 -66,-46 Z" fill={P.cap} {...INK} />
+      <path d="M-40,-110 C-28,-122 -10,-126 6,-126 C-8,-118 -22,-108 -30,-96 Z" fill={P.capLight} opacity={0.6} />
+      <circle cx={4} cy={-128} r={5} fill={P.cap} stroke={P.ink} strokeWidth={2.5} />
+      <path d="M40,-64 C66,-66 96,-60 106,-48 C88,-44 62,-46 40,-50 Z" fill={P.cap} {...INK} />
     </g>
   );
 };

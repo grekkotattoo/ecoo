@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {SETS} from '../sets/catalog';
-import {SlotFrame} from '../sets/primitives';
+import {SlotFrame, SlotDetails} from '../sets/primitives';
 import {resolveLighting} from '../sets/lighting';
 import {FONTS, ensureFonts} from '../core/fonts';
 
@@ -17,7 +17,7 @@ export const SetsGallery: React.FC = () => (
         <div key={def.id} style={{width: 540, height: 1010}}>
           <svg viewBox="0 0 1080 1920" width={500} height={889}>
             <def.Background {...props} />
-            <g transform={`rotate(${def.slotTilt ?? 0} 540 960)`}><SlotFrame box={def.slot} style={def.slotStyle} /></g>
+            <g transform={`rotate(${def.slotTilt ?? 0} 540 960)`}><SlotFrame box={def.slot} style={def.slotStyle} /><SlotDetails box={def.slot} style={def.slotStyle} /></g>
             <def.Foreground {...props} />
           </svg>
           <div style={{color: '#efe6d2', fontFamily: FONTS.display, fontSize: 40}}>{def.name}</div>

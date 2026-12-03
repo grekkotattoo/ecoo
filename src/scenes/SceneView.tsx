@@ -4,7 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing} from 'remotion';
 import {Episode, Scene} from '../core/types';
 import {SETS} from '../sets/catalog';
-import {SlotFrame} from '../sets/primitives';
+import {SlotFrame, SlotDetails} from '../sets/primitives';
 import {resolveLighting, flickerAt} from '../sets/lighting';
 import {DocumentaryMedia} from '../media/DocumentaryMedia';
 import {CharacterLayer} from '../character/CharacterLayer';
@@ -60,7 +60,7 @@ export const SceneView: React.FC<{scene: Scene; episode: Episode; sceneStart: nu
         {/* 2. hueco documental */}
         {slotMedia.length > 0 && (
           <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, transform: `rotate(${def.slotTilt ?? 0}deg)`}}>
-            <SlotFrame box={def.slot} style={def.slotStyle} />
+            <SlotFrame box={def.slot} style={def.slotStyle} /><SlotDetails box={def.slot} style={def.slotStyle} />
           </svg>
         )}
         {slotMedia.map((m, i) => <DocumentaryMedia key={i} item={m} slot={def.slot} tilt={def.slotTilt} sceneFrames={dur} />)}

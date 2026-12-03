@@ -33,14 +33,14 @@ export const CharacterSheet: React.FC = () => (
   <AbsoluteFill style={{background: '#f4ecda', padding: 60, fontFamily: FONTS.mono}}>
     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
       <div style={{fontFamily: FONTS.display, fontSize: 110, color: '#1b1a1f', lineHeight: 1}}>DR. GREKO TATU</div>
-      <div style={{fontFamily: FONTS.typewriter, fontSize: 34, color: PALETTE.oxblood}}>MALA TINTA · MODELO MAESTRO v1 · 5,6 cabezas</div>
+      <div style={{fontFamily: FONTS.typewriter, fontSize: 34, color: PALETTE.oxblood}}>MALA TINTA · MODELO MAESTRO v2 · 5,6 cabezas</div>
     </div>
     <Section title="GIRO (FRENTE · 3/4 · PERFIL · 3/4 INV.)">
       {[{t: 0, l: 'Frente'}, {t: 0.45, l: '3/4'}, {t: 1, l: 'Perfil'}, {t: -0.45, l: '3/4 inverso'}].map((v, i) => (
         <div key={i}><Body id={`turn${i}`} turn={v.t} w={360} /><Label>{v.l}</Label></div>
       ))}
       <div style={{width: 280, fontSize: 22, color: '#2b2420', lineHeight: 1.35}}>
-        {Object.entries({Tinta: PALETTE.ink, Piel: PALETTE.skin, Bata: PALETTE.coat, Camiseta: PALETTE.tee, Pelo: PALETTE.hair, Canas: PALETTE.hairGrey, Latón: PALETTE.brass, Sangre: PALETTE.oxblood, Verdeazul: PALETTE.teal, Nicotina: PALETTE.nicotine}).map(([k, c]) => (
+        {Object.entries({Tinta: PALETTE.ink, Piel: PALETTE.skin, Bata: PALETTE.coat, Sudadera: PALETTE.tee, Gorra: PALETTE.cap, Pelo: PALETTE.hair, Barba: PALETTE.beard, Ojos: PALETTE.iris, Oro: PALETTE.gold, Sangre: PALETTE.oxblood}).map(([k, c]) => (
           <div key={k} style={{display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6}}>
             <div style={{width: 44, height: 30, background: c, border: '3px solid #141116'}} />
             <span>{k} {c}</span>

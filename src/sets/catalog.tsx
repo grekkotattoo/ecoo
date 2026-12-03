@@ -3,7 +3,7 @@
 import React from 'react';
 import {LightingPreset} from '../core/types';
 import {ResolvedLighting} from './lighting';
-import {Wall, Floor, Brick, Shelf, HangingBulb, Desk, Lamp, INK, ln, ExtraProp} from './primitives';
+import {Wall, Floor, Brick, Shelf, HangingBulb, Desk, Lamp, INK, ln, ExtraProp, Atmosphere, Vignette, FlashDesign} from './primitives';
 
 export type SetProps = {frame: number; light: ResolvedLighting; glow: number; props: Record<string, any>};
 export type SlotBox = {x: number; y: number; w: number; h: number};
@@ -59,10 +59,22 @@ const tattooStudio: SetDef = {
     return (
       <g>
         <Wall top="#2a1b2e" bottom="#160d1a" id="ts" />
-        {Array.from({length: 18}).map((_, i) => (
-          <rect key={i} x={30 + (i % 6) * 175} y={1020 + Math.floor(i / 6) * 150} width={140} height={120} fill={['#e8dcc0', '#d9c9a3', '#efe6d2'][i % 3]} {...ln} strokeWidth={3} opacity={0.85} />
-        ))}
+        {Array.from({length: 18}).map((_, i) => {
+          const x = 30 + (i % 6) * 175, y = 1020 + Math.floor(i / 6) * 150, rot = ((i * 37) % 7) - 3;
+          return (
+            <g key={i} transform={`rotate(${rot} ${x + 70} ${y + 60})`}>
+              <rect x={x + 6} y={y + 8} width={140} height={120} fill="#000" opacity={0.35} />
+              <rect x={x} y={y} width={140} height={120} fill={['#e8dcc0', '#d9c9a3', '#efe6d2'][i % 3]} {...ln} strokeWidth={3} />
+              <FlashDesign kind={i} cx={x + 70} cy={y + 60} s={1.05} />
+              <circle cx={x + 70} cy={y + 8} r={5} fill="#c0392b" stroke={INK} strokeWidth={2} />
+            </g>
+          );
+        })}
+        {/* neón: tubo con halo */}
+        <text x={540} y={175} textAnchor="middle" fontFamily="Anton" fontSize={120} fill="none" stroke={on ? light.key : '#4a2633'} strokeWidth={18} opacity={on ? 0.25 * glow : 0}>{neon}</text>
         <text x={540} y={175} textAnchor="middle" fontFamily="Anton" fontSize={120} fill={on ? light.key : '#4a2633'} style={{filter: on ? `drop-shadow(0 0 18px ${light.key})` : undefined}}>{neon}</text>
+        <text x={540} y={175} textAnchor="middle" fontFamily="Anton" fontSize={120} fill="none" stroke={on ? '#ffd6e2' : '#2a141c'} strokeWidth={3}>{neon}</text>
+        <path d="M150,60 L150,30 M930,60 L930,30" stroke={INK} strokeWidth={4} />
         <Floor color="#120c12" y={1500} tiles />
         {(props.extra ?? []).map((e: any, i: number) => <ExtraProp key={i} {...e} />)}
       </g>
@@ -346,6 +358,17 @@ const surreal: SetDef = {
   ),
 };
 
+// v2: todos los sets reciben atmósfera (suciedad, haz de luz, polvo, profundidad) y viñeta de integración.
+const enhance = (s: SetDef): SetDef => {
+  const Bg = s.Background, Fg = s.Foreground;
+  const floorY = s.id === 'excavation' || s.id === 'surreal' ? 1400 : 1500;
+  return {
+    ...s,
+    Background: (p) => (<g><Bg {...p} /><Atmosphere id={s.id} frame={p.frame} glow={p.glow} light={p.light} floorY={floorY} /></g>),
+    Foreground: (p) => (<g><Fg {...p} /><Vignette id={s.id} strength={s.id === 'excavation' ? 0.35 : 0.55} /></g>),
+  };
+};
+
 export const SETS: Record<string, SetDef> = Object.fromEntries(
-  [labClandestino, tattooStudio, archive, anatomyRoom, scienceLab, excavation, historical, researchRoom, surreal].map((s) => [s.id, s]),
+  [labClandestino, tattooStudio, archive, anatomyRoom, scienceLab, excavation, historical, researchRoom, surreal].map((s) => [s.id, enhance(s)]),
 );

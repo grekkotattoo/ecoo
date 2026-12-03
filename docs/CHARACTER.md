@@ -5,16 +5,15 @@ Hoja maestra: `docs/character/model-sheet.png` (fuente de verdad en código: `sr
 ## Quién es
 Investigador de historia, ciencia, anatomía y cultura del tatuaje. Tatuador-científico, cuarentón largo, desaliñado. Sabe demasiado y le parece que el resto de la humanidad sabe demasiado poco. Explica con rigor quirúrgico y remata con una observación social demoledora. No se ríe de sus chistes. No busca caer bien. Arrogante con gracia, nunca infantil.
 
-## Diseño (resumen)
+## Diseño (resumen) — v2 (look "Greko")
 - 5,6 cabezas de alto: adulto caricaturizado, no chibi.
-- Pelo oscuro revuelto peinado hacia atrás, **mechón canoso** a su derecha.
-- Gafas redondas de latón + **lupa de joyero** abatida sobre el cristal izquierdo.
-- Ceja derecha **partida por una cicatriz**. Nariz aguileña. Bolsas bajo los ojos, párpado pesado.
-- Barba de tres días con canas en el mentón. Dilatación negra en el lóbulo izquierdo.
-- Cuello: tatuaje **"CORTAR POR AQUÍ"** (línea discontinua + tijeras).
-- Bata hueso con manchas de tinta azul, remangada; camiseta negra con gota de tinta-calavera; vaqueros, botas.
-- Antebrazos: corazón anatómico + golondrina (derecho), daga con rosa + hélice de ADN (izquierdo).
-- Paleta: tinta #141116 · bata #ebe3cf · sangre #8e1f24 · verdeazul #2f7f7a · latón #b58b4c · nicotina #d9b45b.
+- **Gorra negra siempre puesta** (con "G"); pelo **castaño liso despeinado** asomando por debajo y por la nuca.
+- **Ojos verde oliva**, párpado pesado. Nariz con **un aro dorado en cada fosa**; aros dorados en las orejas.
+- Barba corta castaña + perilla, bigote fino.
+- **Bata blanca de doctor abierta**, mangas largas con puño negro asomando; debajo todo negro: sudadera con capucha y cordones blancos, cargo negro, zapatillas blancas.
+- Dos cadenas de oro con cruz, reloj dorado; **máquina de tatuar en el bolsillo del pecho**.
+- Sin gafas, sin lupa, sin mechón canoso, sin cicatriz en la ceja, sin tatuaje en el cuello.
+- Paleta: tinta #151215 · piel #f1b07c · bata #f6f7f9 · negro #2a2a30/#1c1c21 · pelo #6b3b1d · barba #4a2914 · iris #6b7a2c · oro #f7b632.
 
 ## Voz (para casting o TTS)
 Barítono medio-grave, dicción precisa, ritmo pausado con silencios de superioridad; acento de España neutro. Seco, sin entusiasmo de presentador. Sube de energía solo en el estallido "maniac". Debe ser una voz **original**: no imitar a actores ni personajes existentes.

@@ -6,30 +6,42 @@
 
 export const PALETTE = {
   ink: '#141116', // línea y tinta
-  skin: '#d6a07a',
-  skinShade: '#b47c5a',
-  skinLight: '#ecc29e',
-  hair: '#2b2421',
-  hairGrey: '#a7a097', // mechón canoso (rasgo fijo, lado derecho del personaje = izquierda en pantalla)
-  beard: '#3a322d',
-  beardGrey: '#8f877d',
-  coat: '#ebe3cf', // bata de laboratorio color hueso
-  coatShade: '#c4b796',
-  coatStain: '#1f3557', // manchas de tinta azul
-  tee: '#1b1a1f', // camiseta negra
-  teePrint: '#8e1f24',
-  jeans: '#29303f',
-  boots: '#3d2a1f',
-  brass: '#b58b4c', // gafas y lupa de joyero
+  skin: '#f1b07c',
+  skinShade: '#d4834f',
+  skinLight: '#ffcfa3',
+  hair: '#6b3b1d', // castaño, liso y despeinado (asoma bajo la gorra)
+  hairDark: '#3b1e0c',
+  hairLight: '#a3683a',
+  hairGrey: '#a3683a', // (compatibilidad: ya no hay mechón canoso)
+  beard: '#4a2914', // barba corta castaña
+  beardGrey: '#2a160a', // (compatibilidad: sombra de barba)
+  cap: '#24242a', // gorra negra con "G"
+  capShade: '#101013',
+  capLight: '#4b4b56',
+  coat: '#f6f7f9', // bata blanca de doctor, abierta
+  coatShade: '#c8cfdb',
+  coatStain: '#c8cfdb',
+  tee: '#2a2a30', // sudadera negra con capucha
+  teeShade: '#151518',
+  teePrint: '#ffffff', // cordones blancos
+  jeans: '#1c1c21', // cargo negro
+  jeansShade: '#0c0c0f',
+  boots: '#1c1c21', // zapatillas: paneles negros
+  sneaker: '#ffffff',
+  sneakerShade: '#c9ced8',
+  gold: '#f7b632', // cadenas, cruz, aros, reloj
+  goldDark: '#c27d10',
+  goldLight: '#ffe08a',
+  brass: '#f7b632',
   lens: 'rgba(190,225,230,0.22)',
   tatRed: '#a8272d',
   tatTeal: '#2c7c77',
-  tatBlack: '#1d1a22',
-  eyeWhite: '#f2ece0',
-  iris: '#4b6b4f',
-  mouth: '#2a0f12',
-  tongue: '#b4464c',
-  teeth: '#efe7d6',
+  tatBlack: '#2a2740',
+  eyeWhite: '#fbf6ef',
+  iris: '#6b7a2c', // verde oliva
+  mouth: '#43100f',
+  tongue: '#d9534f',
+  teeth: '#f6f1e8',
   // identidad de serie
   oxblood: '#8e1f24',
   bone: '#ebe3cf',
@@ -52,14 +64,15 @@ export const PROPORTIONS = {
 
 /** Reglas de continuidad (se comprueban a ojo en la hoja y en el QC de frames). */
 export const CONTINUITY = [
-  'Mechón canoso SIEMPRE en el lado derecho del personaje (izquierda de pantalla en vista frontal).',
-  'Cicatriz que corta la ceja derecha del personaje: hueco diagonal visible en frontal y 3/4.',
-  'Gafas redondas de latón + lupa de joyero abatida sobre el cristal izquierdo del personaje.',
-  'Tatuaje "CORTAR POR AQUÍ" (línea discontinua + tijeras) en el cuello. Nunca desaparece.',
-  'Bata hueso con manchas de tinta azul, mangas remangadas hasta el codo: antebrazos tatuados visibles.',
-  'Antebrazo derecho: corazón anatómico rojo + golondrina. Antebrazo izquierdo: daga con rosa + hélice de ADN.',
-  'Dilatación negra en el lóbulo izquierdo.',
-  'Barba corta de tres días con canas en mentón. Bolsas bajo los ojos. Párpado pesado por defecto.',
+  'Gorra negra con "G" blanca SIEMPRE puesta, visera al frente. Nunca se la quita.',
+  'Pelo castaño, liso y despeinado: solo asoma bajo la gorra (patillas, nuca y 2–3 mechones en la frente).',
+  'Ojos verde oliva. Párpado algo pesado por defecto.',
+  'Barba corta castaña (línea de mandíbula + perilla) y bigote fino. Nunca barba larga.',
+  'Un aro dorado en CADA aleta de la nariz y un aro dorado en cada oreja.',
+  'Bata blanca de doctor SIEMPRE abierta en medio, mangas largas: asoma el puño negro de la sudadera.',
+  'Debajo, todo negro: sudadera con capucha (cordones blancos) y pantalón cargo. Zapatillas blancas con paneles negros.',
+  'Dos cadenas de oro con cruz sobre la sudadera. Reloj dorado en la muñeca izquierda del personaje.',
+  'Máquina de tatuar dorada asomando del bolsillo del pecho de la bata.',
   'Nunca sonríe con los ojos salvo en "maniac". No se ríe de sus propios chistes.',
   'Línea de contorno #141116 de 4–5 u; nunca negro puro sobre negro: separar con luz de recorte.',
 ];
