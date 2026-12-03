@@ -1,0 +1,13 @@
+{
+  "humorIntensity": 8,
+  "tone": ["humor británico seco", "sarcasmo inteligente", "humor negro adulto", "absurdo", "observación incómoda del comportamiento humano"],
+  "avoid": ["chistes infantiles", "bromas fáciles sobre muertos", "frases típicas de IA", "insultos como único recurso", "remates predecibles", "repetir fórmula entre episodios", "moralejas"],
+  "bannedPhrases": [
+    "¿sabías que", "sabías que", "no vas a creer", "te sorprenderá", "prepárate", "sumérgete", "adéntrate",
+    "fascinante mundo", "en el mundo de", "a lo largo de la historia", "desde tiempos inmemoriales",
+    "en conclusión", "en resumen", "cabe destacar", "es importante destacar", "un viaje", "descubre",
+    "increíble pero cierto", "dato curioso", "no te lo pierdas", "dale like", "suscríbete"
+  ],
+  "requiredDocs": ["brief.md", "research.md", "sources.json", "hooks.md", "script.md", "storyboard.md", "audio-plan.md"],
+  "loudness": {"targetLUFS": -14, "toleranceLU": 2.5, "maxTruePeak": -1.0}
+}

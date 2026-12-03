@@ -21,3 +21,7 @@ data/state/*.lock
 data/episodes/*/.lock
 library/audio/music/*.wav
 library/audio/sfx/*.wav
+
+# MALA TINTA
+malatinta/node_modules/
+malatinta/out/

@@ -1,0 +1,199 @@
+{
+  "id": "EP000",
+  "title": "Prueba técnica: agacharse, desaparecer, volver",
+  "status": "test",
+  "qc": {
+    "minSeconds": 5,
+    "maxSeconds": 5,
+    "allowPlaceholders": true,
+    "requireNarration": false
+  },
+  "lipsync": {
+    "mode": "subtitles"
+  },
+  "audio": {
+    "narration": null,
+    "music": {
+      "src": "audio/music/placeholder-drone.wav",
+      "volume": 0.3,
+      "duckTo": 0.16,
+      "fadeIn": 0.3,
+      "fadeOut": 0.6
+    },
+    "sfx": [
+      {
+        "src": "audio/sfx/whoosh.wav",
+        "at": 0.0,
+        "volume": 0.6
+      },
+      {
+        "src": "audio/sfx/thud.wav",
+        "at": 2.28,
+        "volume": 0.8
+      },
+      {
+        "src": "audio/sfx/pop.wav",
+        "at": 3.42,
+        "volume": 0.7
+      }
+    ]
+  },
+  "subtitles": {
+    "cues": [
+      {
+        "text": "Esto es documental.",
+        "start": 0.3,
+        "end": 1.9,
+        "emphasis": [
+          "documental"
+        ]
+      },
+      {
+        "text": "Yo me escondo.",
+        "start": 2.0,
+        "end": 3.3
+      },
+      {
+        "text": "Y vuelvo. Como las deudas.",
+        "start": 3.45,
+        "end": 4.85,
+        "emphasis": [
+          "deudas"
+        ]
+      }
+    ]
+  },
+  "overlays": [
+    {
+      "type": "label",
+      "at": 0.4,
+      "dur": 4.4,
+      "text": "ARCHIVO · LÁMINA 001",
+      "x": 300,
+      "y": 200,
+      "angle": -3
+    }
+  ],
+  "fx": {
+    "grain": 0.16,
+    "vignette": 0.5
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "duration": 5.0,
+      "set": {
+        "id": "archive",
+        "lighting": {
+          "preset": "tungsten",
+          "flicker": 0.08
+        }
+      },
+      "camera": {
+        "from": {
+          "zoom": 1.0,
+          "x": 0,
+          "y": 0
+        },
+        "to": {
+          "zoom": 1.05,
+          "x": -12,
+          "y": -10
+        },
+        "shakes": [
+          {
+            "at": 3.45,
+            "strength": 12,
+            "dur": 0.3
+          }
+        ]
+      },
+      "media": [
+        {
+          "kind": "placeholder",
+          "layout": "slot",
+          "placeholderMotif": "engraving",
+          "placeholderLabel": "Grabado histórico verificado (pendiente)",
+          "kenBurns": {
+            "fromZoom": 1.0,
+            "toZoom": 1.14,
+            "fromX": 0,
+            "toX": -20,
+            "fromY": 0,
+            "toY": -14
+          }
+        }
+      ],
+      "character": {
+        "base": {
+          "anchor": "bottomLeft",
+          "pose": "idle",
+          "expression": "deadpan",
+          "turn": 0.35
+        },
+        "track": [
+          {
+            "at": 0.0,
+            "dur": 0.6,
+            "action": "enter",
+            "from": "bottom",
+            "expression": "smug"
+          },
+          {
+            "at": 0.7,
+            "dur": 1.2,
+            "action": "point",
+            "x": 820,
+            "y": 760
+          },
+          {
+            "at": 1.95,
+            "dur": 0.12,
+            "action": "expression",
+            "name": "alarm"
+          },
+          {
+            "at": 2.05,
+            "dur": 0.4,
+            "action": "duck"
+          },
+          {
+            "at": 3.4,
+            "dur": 0.45,
+            "action": "popUp",
+            "from": "bottom",
+            "expression": "maniac"
+          },
+          {
+            "at": 3.85,
+            "dur": 0.3,
+            "action": "jolt",
+            "strength": 0.6
+          },
+          {
+            "at": 4.1,
+            "dur": 0.2,
+            "action": "expression",
+            "name": "deadpan"
+          },
+          {
+            "at": 4.1,
+            "dur": 0.3,
+            "action": "turn",
+            "value": 0.1
+          },
+          {
+            "at": 4.1,
+            "dur": 0.9,
+            "action": "lookAt",
+            "x": 420,
+            "y": 1150
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "cut"
+      }
+    }
+  ]
+}

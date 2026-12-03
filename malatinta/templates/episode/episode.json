@@ -1,0 +1,22 @@
+{
+  "id": "{{ID}}",
+  "title": "{{TITLE}}",
+  "status": "draft",
+  "lipsync": {"mode": "subtitles"},
+  "audio": {
+    "narration": null,
+    "music": {"src": "audio/music/placeholder-drone.wav", "volume": 0.28, "duckTo": 0.12},
+    "sfx": []
+  },
+  "subtitles": {"cues": []},
+  "overlays": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "duration": 24,
+      "set": {"id": "archive"},
+      "media": [{"kind": "placeholder", "placeholderLabel": "Pendiente de investigación"}],
+      "character": {"base": {"anchor": "bottomLeft"}, "track": [{"at": 0, "action": "enter", "from": "bottom"}]}
+    }
+  ]
+}

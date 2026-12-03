@@ -1,0 +1,22 @@
+{
+  "episode": "{{ID}}",
+  "sources": [
+    {
+      "id": "S1",
+      "type": "paper | libro | museo | archivo | imagen | vídeo",
+      "title": "",
+      "author": "",
+      "publisher": "",
+      "year": null,
+      "url": "",
+      "accessed": "",
+      "license": "dominio público | CC BY 4.0 | CC BY-SA 4.0 | uso con permiso | cita (solo texto)",
+      "licenseUrl": "",
+      "attributionRequired": false,
+      "credit": "",
+      "verified": false,
+      "localFile": "",
+      "usedFor": ""
+    }
+  ]
+}
