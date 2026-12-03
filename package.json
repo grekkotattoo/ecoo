@@ -13,7 +13,9 @@
     "render": "node scripts/render.mjs",
     "qc": "node scripts/qc-render.mjs",
     "produce": "node scripts/produce.mjs",
-    "still": "node scripts/stills.mjs"
+    "still": "node scripts/stills.mjs",
+    "audio": "node scripts/audio.mjs",
+    "voice": "node scripts/voice-design.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "5.1.0",

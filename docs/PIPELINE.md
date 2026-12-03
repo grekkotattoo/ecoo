@@ -9,7 +9,7 @@
 | 5 | Storyboard | Claude | `storyboard.md` (escena, set, fondo, acción con intención, cámara, SFX) | — |
 | 6 | Escenas y recursos | Claude (+ usuario si hay que pagar) | imágenes en `public/episodes/EPxxx/`, registro en `sources.json` | rutas/licencias en validador |
 | 7 | Animación | Claude | `episode.json` (escenas, pista del personaje, overlays) | `npm run validate` |
-| 8 | Voz, música, SFX | **Usuario** (voz) / Claude (mezcla) | `narration.wav`, `lipsync.json` (Rhubarb), `audio-plan.md` | narración cabe con aire |
+| 8 | Voz, efectos, ambiente, música | Claude con **ElevenLabs** (`npm run audio`) | voz + subtítulos y boca alineados + efectos + ambiente + música, `audio-ledger.json` | presupuesto de créditos, narración cabe con aire |
 | 9 | Render | Claude | `npm run render` → `out/EPxxx/EPxxx.mp4` | — |
 | 10 | Comprobar | Claude | `npm run qc -- <dir> --final` → `qc-report.md`, `contact-sheet.jpg` | todo el QC |
 | 11 | Corregir | Claude | edita `episode.json`/recursos y repite 9–10 | hasta QC aprobado |
@@ -17,11 +17,11 @@
 
 Atajo: `npm run produce -- <dir> --final` ejecuta 7→10 y para en el primer fallo.
 
-## Cómo encajar la narración real
-1. Graba la voz (o genérala con un servicio autorizado) → `public/episodes/EPxxx/narration.wav`.
-2. Transcribe tiempos: ajusta `subtitles.cues[].start/end` a la grabación (o pide a Claude que lo haga con una transcripción con marcas de tiempo).
-3. Opcional, lipsync fonético: `rhubarb -f json -o public/episodes/EPxxx/lipsync.json public/episodes/EPxxx/narration.wav` y `"lipsync": {"mode": "rhubarb", "src": "episodes/EPxxx/lipsync.json"}`.
-4. Ajusta `scenes[].duration` para que el total quede ≥ narración + 0,3 s y entre 20 y 30 s.
+## Audio con ElevenLabs (automático)
+1. Escribe el guion directamente como `subtitles.cues[].text` (una frase por subtítulo; sin tiempos).
+2. Define `audio.ambience.prompt`, `audio.music.prompt` y los efectos (`{"lib": "pop", "at": 3.4}` o `{"prompt": "...", "at": ...}`).
+3. `npm run audio -- <dir>` genera la voz y ajusta sola los tiempos de subtítulos y boca a la voz real. Si avisa de que la voz no cabe, alarga escenas (nunca aceleres).
+4. Coloca acciones del personaje y efectos usando los tiempos ya alineados de `episode.json`.
 
 ## Diseño de retención (lo que debe contener cada guion)
 - **0–2 s**: gancho visual + verbal (nunca "¿Sabías que…?"); el personaje interrumpe o el documental arranca en mitad de la acción.

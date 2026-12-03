@@ -1,4 +1,5 @@
 // Sincronización labial. Tres modos, de más a menos preciso:
+//  · alignment → alineación por carácter que devuelve ElevenLabs con la voz (scripts/audio.mjs). Preciso, por defecto.
 //  · rhubarb   → JSON de Rhubarb Lip Sync (herramienta MIT, local) sobre la narración real. Preciso.
 //  · amplitude → apertura de boca según el volumen de la narración. Aproximado (no fonético).
 //  · subtitles → visemas deducidos del texto del subtítulo. Aproximado; útil sin audio.
@@ -41,12 +42,12 @@ export function useViseme(episode: Episode, globalFrame: number): string | null 
   const mode = episode.lipsync?.mode ?? 'subtitles';
   const t = globalFrame / fps;
   // El modo es constante durante todo el render → el orden de hooks es estable.
-  const rh = mode === 'rhubarb' ? useRhubarb(episode.lipsync?.src) : null;
+  const rh = mode === 'rhubarb' || mode === 'alignment' ? useRhubarb(episode.lipsync?.src) : null;
   const narr = episode.audio?.narration?.src;
   const audio = mode === 'amplitude' && narr ? useAudioData(staticFile(narr)) : null;
 
   if (mode === 'off') return null;
-  if (mode === 'rhubarb') {
+  if (mode === 'rhubarb' || mode === 'alignment') {
     const c = rh?.find((q) => t >= q.start && t < q.end);
     return c ? (c.value === 'X' ? 'X' : c.value) : null;
   }

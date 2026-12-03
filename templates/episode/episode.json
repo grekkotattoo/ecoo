@@ -2,13 +2,16 @@
   "id": "{{ID}}",
   "title": "{{TITLE}}",
   "status": "draft",
-  "lipsync": {"mode": "subtitles"},
+  "lipsync": {"mode": "alignment"},
   "audio": {
-    "narration": null,
-    "music": {"src": "audio/music/placeholder-drone.wav", "volume": 0.28, "duckTo": 0.12},
-    "sfx": []
+    "narration": {"generate": true, "volume": 1, "offset": 0.25},
+    "ambience": {"prompt": "Ambiente de archivo antiguo: zumbido de fluorescente, papel, reloj lejano. Sin música.", "duration": 20, "volume": 0.2},
+    "music": {"prompt": "Instrumental minimalista y oscuro para microdocumental satírico: contrabajo pizzicato, celesta, percusión seca, tono de humor negro británico. Sin voces.", "volume": 0.22, "duckTo": 0.1},
+    "sfx": [
+      {"lib": "whoosh", "at": 0.0, "volume": 0.6}
+    ]
   },
-  "subtitles": {"cues": []},
+  "subtitles": {"cues": [{"text": "Frase uno del guion."}, {"text": "Frase dos del guion."}]},
   "overlays": [],
   "scenes": [
     {

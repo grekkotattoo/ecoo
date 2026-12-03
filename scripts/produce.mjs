@@ -10,6 +10,9 @@ const step = (name, args) => {
   const r = spawnSync('node', args, {stdio: 'inherit'});
   if (r.status !== 0) { console.log(`\n✖ Falló: ${name}. Revisa el informe, corrige y vuelve a ejecutar.`); process.exit(1); }
 };
+import fs from 'node:fs';
+const ep = JSON.parse(fs.readFileSync(`${dir}/episode.json`, 'utf8'));
+if (ep.status !== 'test') step('0/3 Audio ElevenLabs (voz, efectos, ambiente, música; caché = sin coste extra)', ['scripts/audio.mjs', dir]);
 step('1/3 Validación previa', ['scripts/validate-episode.mjs', dir, ...(final ? ['--final'] : [])]);
 step('2/3 Render + masterización', ['scripts/render.mjs', dir]);
 step('3/3 QC del MP4', ['scripts/qc-render.mjs', dir, ...(final ? ['--final'] : [])]);

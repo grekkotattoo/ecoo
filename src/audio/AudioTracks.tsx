@@ -11,14 +11,14 @@ export const AudioTracks: React.FC<{episode: Episode; totalFrames: number}> = ({
   const music = a.music;
   return (
     <>
-      {a.narration && (
+      {a.narration?.src && (
         <Sequence from={Math.round((a.narration.offset ?? 0) * fps)} layout="none">
-          <Audio src={staticFile(a.narration.src)} volume={a.narration.volume ?? 1} />
+          <Audio src={staticFile(a.narration.src!)} volume={a.narration.volume ?? 1} />
         </Sequence>
       )}
-      {music && (
+      {music?.src && (
         <Audio
-          src={staticFile(music.src)}
+          src={staticFile(music.src!)}
           loop
           volume={(f) => {
             const base = music.volume ?? 0.28;
@@ -29,9 +29,23 @@ export const AudioTracks: React.FC<{episode: Episode; totalFrames: number}> = ({
           }}
         />
       )}
-      {(a.sfx ?? []).map((s, i) => (
+      {a.ambience?.src && (
+        <Audio
+          src={staticFile(a.ambience.src)}
+          loop
+          volume={(f) => {
+            const amb = a.ambience!;
+            const base = amb.volume ?? 0.22;
+            const v = speaking(f) ? amb.duckTo ?? base * 0.6 : base;
+            const fin = interpolate(f, [0, 0.5 * fps], [0, 1], {extrapolateRight: 'clamp'});
+            const fout = interpolate(f, [totalFrames - 0.8 * fps, totalFrames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+            return v * fin * fout;
+          }}
+        />
+      )}
+      {(a.sfx ?? []).filter((s) => s.src).map((s, i) => (
         <Sequence key={i} from={Math.round(s.at * fps)} layout="none">
-          <Audio src={staticFile(s.src)} volume={s.volume ?? 0.7} />
+          <Audio src={staticFile(s.src!)} volume={s.volume ?? 0.7} />
         </Sequence>
       ))}
     </>

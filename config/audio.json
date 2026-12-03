@@ -1,0 +1,31 @@
+{
+  "provider": "elevenlabs",
+  "policy": "Voces, efectos y ambiente SIEMPRE con ElevenLabs. Los sintéticos de ffmpeg solo sirven para pruebas técnicas (status: test).",
+  "voice": {
+    "name": "Dr. Greko Tatu",
+    "voiceId": null,
+    "modelId": "eleven_multilingual_v2",
+    "languageCode": "es",
+    "outputFormat": "mp3_44100_128",
+    "settings": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true, "speed": 1.0},
+    "design": {
+      "description": "Hombre español de unos 45 años, acento de España peninsular neutro. Barítono medio-grave, dicción precisa y seca, ritmo pausado con silencios de superioridad intelectual. Sarcástico, irónico, ligeramente perturbador; nunca entusiasta ni de locutor comercial. Voz de científico excéntrico que disfruta incomodando. Grabación limpia de estudio, sin reverberación.",
+      "sampleText": "Durante cinco mil años, la humanidad ha pagado por que le hagan daño con una aguja. Y aún lo llamamos decorarse. Yo lo llamo un experimento muy largo sobre la tolerancia al arrepentimiento."
+    }
+  },
+  "sfx": {"modelId": "eleven_text_to_sound_v2", "promptInfluence": 0.5},
+  "music": {"modelId": "music_v1", "forceInstrumental": true},
+  "library": {
+    "whoosh": {"prompt": "Fast cartoon whoosh, air swish passing quickly, clean, no music", "duration": 0.7},
+    "pop": {"prompt": "Comedic cartoon pop, character popping up suddenly from behind furniture", "duration": 0.5},
+    "thud": {"prompt": "Soft body thud of someone ducking down behind a wooden desk", "duration": 0.6},
+    "needle": {"prompt": "Close-up tattoo machine buzzing, coil machine running, short burst", "duration": 1.5},
+    "stamp": {"prompt": "Rubber stamp slammed hard on paper on a wooden desk", "duration": 0.5},
+    "paper": {"prompt": "Old archive paper sheet being picked up and rustled", "duration": 1.0},
+    "drawer": {"prompt": "Heavy metal filing cabinet drawer sliding open", "duration": 1.2},
+    "glass": {"prompt": "Glass laboratory jar clinking on a metal shelf", "duration": 0.8},
+    "camera-flash": {"prompt": "Vintage camera flash pop with shutter click", "duration": 0.6},
+    "record-scratch": {"prompt": "Vinyl record scratch, comedic stop", "duration": 0.8}
+  },
+  "budget": {"maxCreditsPerRun": 8000, "minRemainingCredits": 3000}
+}

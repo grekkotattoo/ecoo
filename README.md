@@ -18,6 +18,8 @@ Salida: `out/EP000/EP000.mp4`, `qc-report.md`, `contact-sheet.jpg`, `render-mani
 |---|---|
 | `npm run new-episode -- EP001 slug "prompt"` | Crea `episodes/EP001-slug/` con las 8 plantillas de producción |
 | `npm run validate -- <dir> [--final]` | QC previo: estructura, rutas, recursos, duración por frames, ritmo de voz, solapes personaje/subtítulos, fuentes y licencias, estilo |
+| `npm run voice -- design` / `pick <id>` | Diseña y fija la voz original del Dr. Greko Tatu (ElevenLabs) |
+| `npm run audio -- <dir> [--estimate]` | Genera voz, efectos, ambiente y música con ElevenLabs; alinea subtítulos y boca |
 | `npm run render -- <dir>` | Render Remotion + masterización (−14 LUFS, yuv420p bt709) |
 | `npm run qc -- <dir> [--final]` | QC del MP4 real: resolución, aspecto, fps, nº frames, códecs, audio, sonoridad, negros, congelados, reproducibilidad, hoja de contactos |
 | `npm run produce -- <dir> [--final]` | Los tres anteriores en cadena; para en el primer fallo |
@@ -68,15 +70,13 @@ ecoo/ (raíz)
 ## Recursos externos pendientes
 | Recurso | Para qué | Opción gratuita | Opción de pago (requiere tu OK) |
 |---|---|---|---|
-| Voz del Dr. Greko Tatu | narración de cada episodio | grabarla tú (WAV 48 kHz) | ElevenLabs u otro TTS (cuenta nueva, gasta créditos) |
-| Rhubarb Lip Sync | lipsync fonético | instalar binario MIT local | — |
-| Música con licencia | lecho musical | biblioteca CC0 / YouTube Audio Library (comprobar licencia) | Epidemic, Artlist… |
+| Voz, efectos, ambiente y música | todo el audio | — | **ElevenLabs (proveedor fijo)**: falta la clave de la cuenta nueva y diseñar la voz |
 | Imágenes históricas | fondo documental | museos open access, Wikimedia Commons (licencia por fichero) | bancos de archivo |
 | Planchas ilustradas de fondo | acabado superior de sets | dibujarlas / encargarlas | generación por IA (cuenta nueva + tu OK) |
 
 ## Limitaciones técnicas conocidas
 - **Estilo**: personaje y escenarios son vectoriales procedimentales (SVG). Consistentes y animables al 100 %, pero menos ricos que una ilustración hecha a mano. El sistema admite `backgroundImage` para planchas pintadas; sustituir piezas del rig por arte dibujado es el siguiente salto de calidad.
-- **Lipsync**: sin Rhubarb, la boca es aproximada (amplitud o texto). No es sincronización fonética.
+- **Lipsync**: con la alineación de ElevenLabs es precisa a nivel de carácter, pero el paso letra→visema es aproximado (el español escrito no es fonético al 100 %).
 - **Perfil puro** del personaje: dibujo propio más simple que frente/3‑4; usar con moderación.
 - **Sonoridad**: con SFX muy picudos y sin voz, el limitador a −1 dBTP impide llegar a −14 LUFS (la prueba queda en −17,5). Con narración real se alcanza.
 - **Subtítulos**: el ajuste de anchura es estimado (Anton ≈ 0,5 em/carácter) y conservador; el validador lo usa igual.

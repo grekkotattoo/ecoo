@@ -77,18 +77,27 @@ export function checkEpisode(epDir, {final = false} = {}) {
   const a = ep.audio ?? {};
   asset(a.narration?.src, 'Narración');
   asset(a.music?.src, 'Música');
-  (a.sfx ?? []).forEach((s, i) => { asset(s.src, `SFX #${i}`); if (s.at > secs) warnings.push(`SFX #${i} (${s.src}) empieza en ${s.at}s, después del final`); });
-  if (!a.narration && qc.requireNarration) errors.push('Falta la pista de narración (audio.narration). Graba o genera la voz: ver docs/AUDIO.md');
-  if (!a.narration && !qc.requireNarration) warnings.push('Sin narración (permitido solo en pruebas)');
-  if (!a.music) warnings.push('Sin música');
+  asset(a.ambience?.src, 'Ambiente');
+  // Política de la serie: voces, efectos, ambiente y música SIEMPRE de ElevenLabs
+  const audioSrcs = [['Narración', a.narration?.src], ['Música', a.music?.src], ['Ambiente', a.ambience?.src], ...(a.sfx ?? []).map((s, i) => [`SFX #${i}`, s.src])];
+  for (const [what, src] of audioSrcs) {
+    if (!src) continue;
+    if (!src.startsWith('audio/elevenlabs/')) (final ? errors : ep.status === 'test' ? info : warnings).push(`${what}: "${src}" no es de ElevenLabs (política: todo el audio con ElevenLabs → npm run audio)`);
+  }
+  (a.sfx ?? []).forEach((s, i) => { if (!s.src) errors.push(`SFX #${i} sin generar (lib/prompt): ejecuta npm run audio`); if (s.at > secs) warnings.push(`SFX #${i} (${s.src}) empieza en ${s.at}s, después del final`); });
+  if (!a.narration?.src && qc.requireNarration) errors.push('Falta la narración: ejecuta npm run audio (voz ElevenLabs del Dr. Greko Tatu)');
+  if (!a.narration?.src && !qc.requireNarration) warnings.push('Sin narración (permitido solo en pruebas)');
+  if (a.music?.prompt && !a.music.src) errors.push('Música sin generar: ejecuta npm run audio');
+  if (a.ambience?.prompt && !a.ambience.src) errors.push('Ambiente sin generar: ejecuta npm run audio');
+  if (!a.music && !a.ambience) warnings.push('Sin música ni ambiente');
   if (a.narration?.src && fs.existsSync(path.join(PUBLIC, a.narration.src))) {
     const nd = probeDuration(path.join(PUBLIC, a.narration.src));
     info.push(`Narración: ${nd?.toFixed(2)} s`);
     if (nd && nd + (a.narration.offset ?? 0) > secs - 0.3) errors.push(`La narración (${nd.toFixed(2)} s) no cabe con 0,3 s de aire en ${secs.toFixed(2)} s. Alarga escenas; NO aceleres la voz.`);
   }
-  if (ep.lipsync?.mode === 'rhubarb') asset(ep.lipsync.src, 'Lipsync Rhubarb');
-  if (ep.lipsync?.mode === 'amplitude' && !a.narration) errors.push('lipsync "amplitude" requiere narración');
-  info.push(`Lipsync: ${ep.lipsync?.mode ?? 'subtitles'}${ep.lipsync?.mode === 'rhubarb' ? ' (fonético)' : ' (aproximado)'}`);
+  if (ep.lipsync?.mode === 'rhubarb' || ep.lipsync?.mode === 'alignment') asset(ep.lipsync.src, 'Lipsync');
+  if (ep.lipsync?.mode === 'amplitude' && !a.narration?.src) errors.push('lipsync "amplitude" requiere narración');
+  info.push(`Lipsync: ${ep.lipsync?.mode ?? 'subtitles'}${['rhubarb', 'alignment'].includes(ep.lipsync?.mode) ? ' (preciso)' : ' (aproximado)'}`);
 
   // ---------- fuentes y licencias
   const sourcesFile = path.join(epDir, 'sources.json');

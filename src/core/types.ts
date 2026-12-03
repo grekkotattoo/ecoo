@@ -82,10 +82,12 @@ export type Scene = {
 
 export type SubtitleCue = {text: string; start: number; end: number; emphasis?: string[]; words?: {w: string; start: number; end: number}[]};
 
+// Proveedor único: ElevenLabs (scripts/audio.mjs rellena `src` a partir de `prompt`/`lib`/texto).
 export type AudioConfig = {
-  narration?: {src: string; volume?: number; offset?: number} | null;
-  music?: {src: string; volume?: number; duckTo?: number; fadeIn?: number; fadeOut?: number} | null;
-  sfx?: {src: string; at: number; volume?: number}[];
+  narration?: {src?: string; volume?: number; offset?: number; text?: string; generate?: boolean; provider?: string; voiceId?: string} | null;
+  music?: {src?: string; prompt?: string; volume?: number; duckTo?: number; fadeIn?: number; fadeOut?: number} | null;
+  ambience?: {src?: string; prompt?: string; duration?: number; volume?: number; duckTo?: number} | null;
+  sfx?: {src?: string; lib?: string; prompt?: string; duration?: number; at: number; volume?: number}[];
 };
 
 export type Episode = {
@@ -94,7 +96,7 @@ export type Episode = {
   status?: 'test' | 'draft' | 'final';
   qc?: {minSeconds?: number; maxSeconds?: number; allowPlaceholders?: boolean; requireNarration?: boolean};
   audio?: AudioConfig;
-  lipsync?: {mode: 'rhubarb' | 'amplitude' | 'subtitles' | 'off'; src?: string};
+  lipsync?: {mode: 'alignment' | 'rhubarb' | 'amplitude' | 'subtitles' | 'off'; src?: string};
   subtitles?: {cues: SubtitleCue[]; centerY?: number};
   overlays?: Overlay[];
   fx?: {grain?: number; vignette?: number; chromatic?: number};
