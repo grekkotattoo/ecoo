@@ -13,4 +13,4 @@
   - `amplitude` — boca según volumen de la narración. Aproximado.
   - `subtitles` — deducido del texto. Aproximado; solo para pruebas.
   El QC informa del modo usado: no se presenta como sincronización perfecta lo que no lo es.
-- **Voz sintética**: hay un conector de ElevenLabs disponible en esta sesión, pero **no se usa sin tu autorización** (consume créditos).
+- **Voz sintética**: solo con la cuenta nueva del proyecto y con autorización expresa (consume créditos).

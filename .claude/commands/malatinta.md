@@ -2,11 +2,11 @@
 description: Produce un episodio de MALA TINTA (microdocumental del Dr. Greko Tatu) a partir de un prompt
 argument-hint: <tema o prompt del episodio>
 ---
-Trabaja en `malatinta/`. Lee `malatinta/CLAUDE.md` y sigue `malatinta/docs/PIPELINE.md`.
+Lee `CLAUDE.md` y sigue `docs/PIPELINE.md`.
 
 Prompt del episodio: $ARGUMENTS
 
-1. Crea el episodio con `npm run new-episode` (siguiente número libre en `malatinta/episodes/`).
+1. Crea el episodio con `npm run new-episode` (siguiente número libre en `episodes/`).
 2. Investiga y verifica en la web; rellena `research.md` y `sources.json` (licencias comprobadas).
 3. Escribe 5 ganchos, guion final (remate, pregunta, loop), storyboard y plan de audio.
 4. Construye `episode.json` y descarga solo recursos con licencia verificada a `public/episodes/EPxxx/`.

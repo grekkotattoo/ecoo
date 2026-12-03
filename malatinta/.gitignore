@@ -1,8 +1,0 @@
-node_modules
-out/
-.env
-# Audio de placeholder regenerable (npm run setup)
-public/audio/sfx/*.wav
-public/audio/music/*.wav
-public/textures/grain.png
-public/fonts/*.woff2
