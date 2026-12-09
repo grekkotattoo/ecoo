@@ -61,6 +61,8 @@ Referencias (citadas de memoria: verificar DOI/páginas antes de publicarlas en 
   de Grekko en src/overlay/CTA.tsx.
 
 4) VERIFICACIÓN TÉCNICA (sobre entrega/video_final.mp4)
-- 1080x1920, 30/1 fps, 900 fotogramas, 30,000 s, H.264 yuv420p, AAC 48 kHz estéreo 320 kbps.
-- Decodificación completa sin errores (ffmpeg). Sonoridad integrada −16,1 LUFS, pico real −1,5 dBTP.
-- Sincronía: inicio de cada frase medido en la pista de voz vs. subtítulos: desfase < 50 ms.
+- 1080x1920, 30/1 fps, 900 fotogramas, 30,0 s, H.264 yuv420p, AAC 48 kHz estéreo 320 kbps.
+- Decodificación completa sin errores (ffmpeg). Sonoridad integrada −16,0 LUFS, pico real −1,5 dBTP.
+- Sincronía: inicio de cada frase medido en la pista de voz vs. subtítulos: desfase ≤ 35 ms.
+  Audio del vídeo vs. pista de voz: 5 ms. Animación vs. palabras clave: desfase medio < 1 fotograma.
+- Voz: entre palabras cae ~31 dB respecto a la voz (sin cola de sala audible).
