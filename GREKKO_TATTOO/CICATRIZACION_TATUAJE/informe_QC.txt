@@ -1,0 +1,14 @@
+INFORME DE CONTROL DE CALIDAD — video_final.mp4 (comprobado con ffprobe/ffmpeg el 09/12/2026)
+[OK] Duración: 33,000 s de vídeo (990 fotogramas). Audio 33,003 s: es el relleno normal del códec AAC.
+     La duración pedida era 30 s; el cliente autorizó la que hiciera falta (ver guion.txt).
+[OK] Resolución 1080x1920 (9:16) · 30 fps constantes · H.264 High · yuv420p, rango TV, BT.709 · faststart
+[OK] Audio AAC-LC estéreo 48 kHz 256 kbps · sonoridad integrada −14,8 LUFS · pico −1,0 dBFS (objetivo de redes: −14 LUFS)
+[OK] Decodificación completa sin errores (ffmpeg -f null)
+[OK] Narración completa, sin cortes: 7 tomas íntegras entre 0,25 s y 31,70 s; el silencio más largo entre frases es de 0,52 s
+[OK] Subtítulos: generados con las marcas de tiempo palabra a palabra de ElevenLabs (escaladas al tempo ×1,06);
+     38 bloques sin solaparse (subtitulos.srt)
+[OK] Revisión visual de 10 fotogramas del MP4 final (assets/storyboard_1.jpg y assets/storyboard_2.jpg) y de 11 fotogramas
+     de prueba antes del render. Se corrigieron: espacio entre palabras de los subtítulos, rectángulo fantasma tras el logo,
+     tinte rojo que se salía sobre la piel, rótulo cortado y escamas poco visibles.
+[--] Escucha humana: no se puede reproducir audio en este entorno. La mezcla se ha comprobado con medidas
+     (sonoridad, picos, silencios) y no de oído. Conviene una escucha final con auriculares.
