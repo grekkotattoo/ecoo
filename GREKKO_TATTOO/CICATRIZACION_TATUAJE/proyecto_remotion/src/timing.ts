@@ -44,3 +44,13 @@ export const rand = (seed: number) => {
     return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
   };
 };
+
+/** instante (s) en que se pronuncia una palabra de la toma k (busca por prefijo, sin signos) */
+export const wt = (k: number, word: string, nth = 0): number => {
+  const n = (w: string) => w.toLowerCase().replace(/[¿?¡!.,:]/g, '');
+  const ws = timeline.clips[k].words.filter((w) => n(w.w).startsWith(n(word)));
+  if (!ws.length) throw new Error('palabra no encontrada: ' + word);
+  return ws[Math.min(nth, ws.length - 1)].s;
+};
+/** golpe: 1 en t0 y decae */
+export const impulse = (t: number, t0: number, k = 8) => (t >= t0 ? Math.exp(-(t - t0) * k) : 0);

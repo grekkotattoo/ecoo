@@ -18,15 +18,13 @@ const Tag: React.FC<{x: number; y: number; label: string; to?: [number, number];
 };
 
 export const Annotations: React.FC<{t: number}> = ({t}) => {
-  const a = Math.max(window4(t, 2.9, 3.4, S[1] + 0.5, S[1] + 1.0), window4(t, S[4] + 0.9, S[4] + 1.4, S[5] - 0.6, S[5] - 0.1));
+  const a = window4(t, 2.75, 3.1, S[1] - 0.1, S[1] + 0.2);
   const d = window4(t, S[5] + 0.6, S[5] + 1.1, S[6] - 0.4, S[6]);
   return (
     <g>
       <Tag x={70} y={385} label="EPIDERMIS" o={a} />
       <Tag x={70} y={690} label="DERMIS" o={a} />
       <Tag x={70} y={950} label="HIPODERMIS" o={a} />
-      <Tag x={760} y={640} label="PIGMENTO" to={[724, 530]} o={a} color="#ffd27a" />
-      <Tag x={560} y={800} label="TEJIDO PROFUNDO" o={d} color="#a6f3dc" />
     </g>
   );
 };

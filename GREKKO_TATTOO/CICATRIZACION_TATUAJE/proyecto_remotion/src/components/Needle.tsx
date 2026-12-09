@@ -27,6 +27,10 @@ export const Needle: React.FC<{t: number}> = ({t}) => {
       <NeedleShape x={needleX(t - 2 / 90)} tip={needleTip(t - 2 / 90)} o={0.18} />
       <NeedleShape x={needleX(t - 1 / 90)} tip={needleTip(t - 1 / 90)} o={0.3} />
       <NeedleShape x={x} tip={needleTip(t)} o={1} />
+      {needleTip(t) > 455 && t < NEEDLE_T1 && Array.from({length: 7}, (_, k) => {
+        const a = (k / 7) * Math.PI * 2 + t * 9, r = 10 + (needleTip(t) - 455) * 0.45;
+        return <circle key={k} cx={x + Math.cos(a) * r} cy={needleTip(t) + Math.sin(a) * r * 0.6} r={3.2} fill="#1b1f36" opacity={0.85} />;
+      })}
     </g>
   );
 };

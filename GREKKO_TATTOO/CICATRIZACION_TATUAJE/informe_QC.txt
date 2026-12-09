@@ -1,14 +1,30 @@
-INFORME DE CONTROL DE CALIDAD — video_final.mp4 (comprobado con ffprobe/ffmpeg el 09/12/2026)
-[OK] Duración: 33,000 s de vídeo (990 fotogramas). Audio 33,003 s: es el relleno normal del códec AAC.
-     La duración pedida era 30 s; el cliente autorizó la que hiciera falta (ver guion.txt).
-[OK] Resolución 1080x1920 (9:16) · 30 fps constantes · H.264 High · yuv420p, rango TV, BT.709 · faststart
-[OK] Audio AAC-LC estéreo 48 kHz 256 kbps · sonoridad integrada −14,8 LUFS · pico −1,0 dBFS (objetivo de redes: −14 LUFS)
-[OK] Decodificación completa sin errores (ffmpeg -f null)
-[OK] Narración completa, sin cortes: 7 tomas íntegras entre 0,25 s y 31,70 s; el silencio más largo entre frases es de 0,52 s
-[OK] Subtítulos: generados con las marcas de tiempo palabra a palabra de ElevenLabs (escaladas al tempo ×1,06);
-     38 bloques sin solaparse (subtitulos.srt)
-[OK] Revisión visual de 10 fotogramas del MP4 final (assets/storyboard_1.jpg y assets/storyboard_2.jpg) y de 11 fotogramas
-     de prueba antes del render. Se corrigieron: espacio entre palabras de los subtítulos, rectángulo fantasma tras el logo,
-     tinte rojo que se salía sobre la piel, rótulo cortado y escamas poco visibles.
-[--] Escucha humana: no se puede reproducir audio en este entorno. La mezcla se ha comprobado con medidas
-     (sonoridad, picos, silencios) y no de oído. Conviene una escucha final con auriculares.
+INFORME DE CONTROL DE CALIDAD — video_final.mp4 · versión 2 (09/12/2026)
+
+CAMBIOS DE LA V2 (petición: más dinamismo, título nada más empezar, mejor explicación visual, voz que se oía bajo)
+[AUDIO] Causa del problema: ElevenLabs entregó las tomas de las escenas 2 y 4 con 21–25 dB menos que el resto
+        (−42,8 y −38,7 LUFS frente a unos −18,5). En la v1 no se igualaron por separado, y además la normalización
+        final era dinámica. Arreglos:
+        · Cada toma se iguala a −18 LUFS antes de montarla.
+        · Cadena de voz: paso alto a 80 Hz, compresor 3:1 y limitador.
+        · Música con «ducking» más profundo: unos 18 dB por debajo de la voz.
+        · Máster con ganancia fija + limitador, sin normalización dinámica.
+        Resultado: voz media por escena entre −18,5 y −17,4 dB (antes había escenas a −45 dB); dispersión
+        p10–p90 de 5,2 dB; rango de sonoridad (LRA) de 1,9 LU.
+[VISUAL] · Gancho «¿QUÉ LE PASA A TU PIEL?» visible desde el fotograma 0, con vibración al ritmo de la máquina.
+         · Salto temporal en cada fase: contador gigante (DÍA 1→3, 3→7, 7→14, 14→30, MES 2→6) con líneas de velocidad,
+           que se encoge hasta la tarjeta de fase. Lleva subida de tensión, impacto y tics sonoros.
+         · Cámara viva: golpe de zoom, sacudida y desenfoque en cada corte; deriva suave; vibración con la aguja.
+         · Explicación sincronizada con la voz: 13 rótulos animados que aparecen justo al decir la palabra
+           (tinta en la dermis, microlesiones, enrojecimiento, hinchazón, defensas, costra, picor, escamas,
+           piel nueva, superficie curada, ¿y por debajo?, el colágeno se reorganiza), flechas de hinchazón,
+           zigzags de picor y salpicaduras de tinta.
+         · Medidores «SUPERFICIE» y «CAPAS PROFUNDAS»: muestran que la superficie se cura antes que el fondo.
+           Son cualitativos, sin cifras ni porcentajes.
+
+COMPROBACIONES TÉCNICAS
+[OK] 33,000 s · 990 fotogramas · 1080x1920 · 30 fps · H.264 High yuv420p (rango TV, BT.709) · faststart
+[OK] AAC estéreo 48 kHz 256 kbps · −14,0 LUFS integrados · pico −0,9 dBFS
+[OK] Decodificación completa sin errores · narración completa (0,25–31,70 s) · 38 subtítulos sin solaparse
+[OK] Revisión visual de fotogramas del MP4 final (assets/storyboard_1.jpg y assets/storyboard_2.jpg).
+     Se corrigieron solapes de textos con la lupa y los subtítulos.
+[--] No se puede escuchar audio en este entorno: verificado con medidas, no de oído.

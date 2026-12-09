@@ -33,27 +33,37 @@ export const Scrims: React.FC = () => (
       <linearGradient id="botS" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#050a16" stopOpacity="0.95" /><stop offset="1" stopColor="#050a16" stopOpacity="0" /></linearGradient>
     </defs>
     <rect width={1080} height={720} fill="url(#topS)" />
-    <rect y={1240} width={1080} height={680} fill="url(#botS)" />
+    <rect y={1150} width={1080} height={770} fill="url(#botS)" />
   </svg>
 );
 
-// ---------------- Gancho ----------------
+// ---------------- Gancho (visible desde el fotograma 0) ----------------
 export const HookTitle: React.FC<{t: number}> = ({t}) => {
-  const o = window4(t, 0.0, 0.25, 2.35, 2.75);
-  if (o <= 0) return null;
-  const l1 = back(clamp(t / 0.45)), l2 = back(clamp((t - 0.18) / 0.45));
+  const out = ramp(t, 2.3, 2.7, Easing.in(Easing.cubic));
+  if (out >= 1) return null;
+  const settle = Easing.out(Easing.back(2))(clamp(t / 0.35));
+  const jit = t < 2.2 ? 3 * Math.sin(t * 2 * Math.PI * 9) : 0;          // vibra con la máquina
+  const hl = Easing.out(Easing.cubic)(clamp((t - 0.25) / 0.45));
   return (
-    <div style={{position: 'absolute', top: 300, left: 0, width: 1080, textAlign: 'center', fontFamily: FONT, opacity: o}}>
-      <div style={{fontSize: 34, fontWeight: 700, letterSpacing: 8, color: C.phase[0], marginBottom: 14, opacity: ramp(t, 0.25, 0.6)}}>DESPUÉS DE TATUARTE</div>
-      <div style={{fontSize: 112, fontWeight: 900, lineHeight: 1.0, color: '#fff', transform: `translateY(${(1 - l1) * 60}px) scale(${0.8 + 0.2 * l1})`, textShadow: '0 6px 30px rgba(0,0,0,0.6)'}}>¿QUÉ LE PASA</div>
-      <div style={{fontSize: 112, fontWeight: 900, lineHeight: 1.05, color: C.key, transform: `translateY(${(1 - l2) * 60}px) scale(${0.8 + 0.2 * l2})`, textShadow: '0 6px 30px rgba(0,0,0,0.6)'}}>A TU PIEL?</div>
+    <div style={{position: 'absolute', top: 250, left: 0, width: 1080, textAlign: 'center', fontFamily: FONT,
+      opacity: 1 - out, transform: `translateY(${-out * 160}px) scale(${(1.14 - 0.14 * settle) * (1 - 0.15 * out)})`}}>
+      <div style={{display: 'inline-block', fontSize: 38, fontWeight: 900, letterSpacing: 6, color: '#081127', background: '#ff6b6b',
+        padding: '10px 28px', borderRadius: 40, marginBottom: 22, transform: `translateX(${jit}px) rotate(-2deg)`}}>DESPUÉS DE TATUARTE</div>
+      <div style={{fontSize: 132, fontWeight: 900, lineHeight: 0.98, color: '#fff', letterSpacing: -3, transform: `translateX(${-jit}px)`,
+        WebkitTextStroke: '14px #050a16', paintOrder: 'stroke fill', textShadow: '0 10px 40px rgba(0,0,0,0.7)'}}>¿QUÉ LE PASA</div>
+      <div style={{position: 'relative', display: 'inline-block', marginTop: 6}}>
+        <div style={{position: 'absolute', left: -10, right: -10, top: 36, height: 110, background: C.key, opacity: 0.22,
+          transform: `scaleX(${hl})`, transformOrigin: 'left', borderRadius: 12}} />
+        <div style={{position: 'relative', fontSize: 158, fontWeight: 900, lineHeight: 1.02, color: C.key, letterSpacing: -4,
+          WebkitTextStroke: '14px #050a16', paintOrder: 'stroke fill', textShadow: '0 10px 40px rgba(0,0,0,0.7)', transform: `translateX(${jit}px)`}}>A TU PIEL?</div>
+      </div>
     </div>
   );
 };
 
 // ---------------- Tarjeta de fase ----------------
 const PHASES = [
-  {chip: 'DÍA 1', title: 'LA PIEL EMPIEZA A REPARARSE', at: 2.55},
+  {chip: 'DÍA 1', title: 'LA PIEL EMPIEZA A REPARARSE', at: 2.6},
   {chip: 'DÍAS 2–3', title: 'INFLAMACIÓN'},
   {chip: 'DÍAS 4–7', title: 'REPARACIÓN'},
   {chip: 'DÍAS 8–14', title: 'RENOVACIÓN'},
@@ -70,21 +80,20 @@ export const StageCard: React.FC<{t: number}> = ({t}) => {
   if (k === 0 && t < PHASES[0].at!) return null;
   const idx = Math.min(k, 5);
   const p = PHASES[idx];
-  const t0 = idx === 0 ? PHASES[0].at! : S[idx];
+  const t0 = idx === 0 ? PHASES[0].at! : S[idx] + 0.72;
+  if (t < t0) return null;
   const a = clamp((t - t0) / 0.5);
   const chipIn = back(clamp((t - t0) / 0.4));
   const titleIn = Easing.out(Easing.cubic)(clamp((t - t0 - 0.12) / 0.5));
   const color = C.phase[idx];
   // en la fase 6, el chip pasa de DÍA 30 → MESES 2–6
-  const morph = idx === 5 ? ramp(t, S[5] + 0.35, S[5] + 1.1) : 1;
+  const morph = 1;
   const fontSize = p.title.length > 30 ? 60 : p.title.length > 16 ? 72 : 92;
   return (
     <div style={{position: 'absolute', top: 290, left: 80, width: 920, fontFamily: FONT, opacity: out}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 18, transform: `scale(${0.6 + 0.4 * chipIn})`, transformOrigin: 'left center', opacity: a}}>
-        {idx === 5 && (
-          <div style={{fontSize: 40, fontWeight: 800, color: 'rgba(255,255,255,0.75)', padding: '10px 22px', borderRadius: 40, border: '3px solid rgba(255,255,255,0.35)', opacity: 1 - 0.5 * morph, textDecoration: morph > 0.5 ? 'line-through' : 'none'}}>DÍA 30</div>
-        )}
-        {idx === 5 && <div style={{fontSize: 44, fontWeight: 900, color, opacity: morph}}>→</div>}
+        {idx === 5 && <div style={{fontSize: 40, fontWeight: 800, color: 'rgba(255,255,255,0.75)', padding: '10px 22px', borderRadius: 40, border: '3px solid rgba(255,255,255,0.35)'}}>DÍA 30</div>}
+        {idx === 5 && <div style={{fontSize: 44, fontWeight: 900, color}}>→</div>}
         <div style={{fontSize: 44, fontWeight: 900, letterSpacing: 2, color: '#081127', background: color, padding: '10px 26px', borderRadius: 40, opacity: morph, transform: `translateX(${(1 - morph) * -30}px)`, boxShadow: `0 0 40px ${color}66`}}>{p.chip}</div>
       </div>
       <div style={{marginTop: 22, fontSize, fontWeight: 900, lineHeight: 1.02, color: '#fff', letterSpacing: -1, clipPath: `inset(0 ${(1 - titleIn) * 100}% 0 0)`, transform: `translateY(${(1 - titleIn) * 20}px)`, textShadow: '0 4px 24px rgba(0,0,0,0.55)'}}>
@@ -97,7 +106,7 @@ export const StageCard: React.FC<{t: number}> = ({t}) => {
 // ---------------- Línea temporal ----------------
 const NODES = ['DÍA 1', 'DÍA 3', 'DÍA 7', 'DÍA 14', 'DÍA 30', 'MESES 2–6'];
 export const TimelineBar: React.FC<{t: number}> = ({t}) => {
-  const o = ramp(t, 0.6, 1.2) * (1 - ramp(t, S[6] - 0.1, S[6] + 0.4));
+  const o = ramp(t, 2.45, 2.85) * (1 - ramp(t, S[6] - 0.1, S[6] + 0.4));
   if (o <= 0) return null;
   const x0 = 110, x1 = 960, n = NODES.length;
   const nx = (i: number) => x0 + ((x1 - x0) * i) / (n - 1);
@@ -159,7 +168,7 @@ export const Subtitles: React.FC<{t: number}> = ({t}) => {
   if (!ch) return null;
   const pop = back(clamp((t - ch.s + 0.05) / 0.22));
   return (
-    <div style={{position: 'absolute', top: 1330, left: 70, width: 940, textAlign: 'center', fontFamily: FONT}}>
+    <div style={{position: 'absolute', top: 1255, left: 60, width: 900, textAlign: 'center', fontFamily: FONT}}>
       <div style={{display: 'inline-block', transform: `scale(${0.85 + 0.15 * pop})`, opacity: clamp(pop * 1.5)}}>
         {ch.words.map((w, i) => {
           const spoken = t >= w.s - 0.02;
@@ -167,7 +176,7 @@ export const Subtitles: React.FC<{t: number}> = ({t}) => {
           const key = KEY.has(norm(w.w));
           return (
             <span key={i} style={{
-              display: 'inline-block', margin: '0 15px', fontSize: 78, fontWeight: 900, letterSpacing: -0.5,
+              display: 'inline-block', margin: '0 13px', fontSize: 76, fontWeight: 900, letterSpacing: -0.5,
               color: key ? C.key : '#fff', opacity: spoken ? 1 : 0.45,
               transform: `scale(${active ? 1.07 : 1})`,
               WebkitTextStroke: '10px rgba(5,10,22,0.9)', paintOrder: 'stroke fill',

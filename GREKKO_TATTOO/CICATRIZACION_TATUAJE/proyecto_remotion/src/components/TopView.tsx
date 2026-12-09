@@ -33,9 +33,10 @@ const Hand: React.FC<{t: number}> = ({t}) => {
 
 export const TopView: React.FC<{st: SkinState}> = ({st}) => {
   const t = st.t;
-  const o = window4(t, S[1] + 0.25, S[1] + 0.75, S[5] - 0.4, S[5] + 0.1);
+  let o = window4(t, S[1] + 0.8, S[1] + 1.2, S[5] - 0.4, S[5] + 0.1);
+  for (const k of [2, 3, 4]) o *= 1 - window4(t, S[k] - 0.1, S[k] + 0.02, S[k] + 0.62, S[k] + 0.82); // deja sitio al contador
   if (o <= 0) return null;
-  const pop = back(clamp((t - S[1] - 0.25) / 0.5));
+  const pop = back(clamp((t - S[1] - 0.8) / 0.5));
   const red = st.inflam;
   const matte = window4(t, S[2], S[2] + 1, S[4], S[4] + 1);
   const scratch = window4(t, S[2] + 2.0, S[2] + 2.3, S[3] - 0.25, S[3] + 0.1);

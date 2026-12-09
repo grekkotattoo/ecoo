@@ -22,6 +22,12 @@ def atempo(x, f):
                        capture_output=True, check=True).stdout
     return np.frombuffer(p, np.float32).copy()
 
+def lufs(path):
+    out = subprocess.run(['ffmpeg', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float([l for l in out.splitlines() if l.strip().startswith('I:')][-1].split()[1])
+
+VOICE_LUFS = -18.0   # cada toma de ElevenLabs se iguala a esta sonoridad (venían con hasta 24 dB de diferencia)
+
 def keep_for(word):
     return 0.24 if word[-1] in '.?!:' else (0.15 if word[-1] == ',' else 0.10)
 
@@ -29,7 +35,11 @@ def keep_for(word):
 words = json.load(open(os.path.join(SRC, 'words.json')))
 clips, maps = [], []
 for k in range(7):
-    x = load(os.path.join(SRC, f'escena{k+1}.mp3'))
+    pth = os.path.join(SRC, f'escena{k+1}.mp3')
+    x = load(pth)
+    g = VOICE_LUFS - lufs(pth)
+    print(f'toma {k+1}: ganancia {g:+.1f} dB')
+    x = x * 10 ** (g / 20)
     W = words[k]
     cuts = []
     for a, b in zip(W, W[1:]):
@@ -71,8 +81,15 @@ for k in range(7):
     timeline['clips'].append({'start': round(t, 3), 'end': round(t + len(y) / SR, 3), 'words': ws})
     t += len(y) / SR + GAP
 print('fin de la voz:', round(t - GAP, 2))
-# normaliza la voz a pico -3 dBFS
-voice *= 0.708 / np.max(np.abs(voice))
+# cadena de voz: paso alto, compresión 3:1 y limitador -> nivel constante
+def ffchain(x, af):
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', af, '-f', 'f32le', '-'],
+                       input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    y = np.frombuffer(p, np.float32).copy()
+    return np.pad(y, (0, max(0, N - len(y))))[:N]
+voice = ffchain(voice, 'highpass=f=80,acompressor=threshold=-26dB:ratio=3:attack=4:release=90:makeup=5dB:knee=4,'
+                       'alimiter=limit=0.89:attack=3:release=40:level=false')
+voice *= 0.80 / np.max(np.abs(voice))
 
 # 3) música electrónica ambiental (sintetizada, libre de derechos)
 tt = np.arange(N) / SR
@@ -114,10 +131,10 @@ musL = (padL * 0.55 + arpL * 0.16 + drum * 0.35) * music_fade
 musR = (padR * 0.55 + arpR * 0.16 + drum * 0.35) * music_fade
 # ducking (sidechain) bajo la voz
 envv = np.convolve(np.abs(voice), np.ones(int(0.05 * SR)) / int(0.05 * SR), 'same')
-duck = 1 - 0.55 * np.clip(envv / 0.05, 0, 1)
+duck = 1 - 0.68 * np.clip(envv / 0.04, 0, 1)
 duck = np.convolve(duck, np.ones(int(0.12 * SR)) / int(0.12 * SR), 'same')
 musL *= duck; musR *= duck
-mpk = max(np.max(np.abs(musL)), np.max(np.abs(musR))); musL *= 0.20 / mpk; musR *= 0.20 / mpk
+mpk = max(np.max(np.abs(musL)), np.max(np.abs(musR))); musL *= 0.17 / mpk; musR *= 0.17 / mpk
 
 # 4) efectos de sonido sintetizados
 sfxL = np.zeros(N); sfxR = np.zeros(N)
@@ -153,14 +170,27 @@ def bell():
             + np.sin(2 * np.pi * note(64) * s) * np.exp(-s * 2) * 0.3)
 C = timeline['clips']
 put(buzz(1.25), 0.0, 0.5, 0.55)                    # aguja (escena 1)
-put(thump(), 0.15, 0.5, 0.55)                      # golpe del título
+put(thump(), 0.02, 0.5, 0.7)                       # golpe del título (fotograma 0)
+def riser(d=0.55):
+    s = np.arange(int(d * SR)) / SR; n = rng.standard_normal(len(s))
+    a = 0.01 + 0.35 * (s / d) ** 2; y = np.zeros_like(n); acc = 0
+    for i in range(len(n)): acc += a[i] * (n[i] - acc); y[i] = acc
+    return y * (s / d) ** 1.5 * 1.8
+def tick():
+    s = np.arange(int(0.04 * SR)) / SR
+    return np.sin(2 * np.pi * 2400 * s) * np.exp(-s * 160) * 0.8
+put(whoosh(0.35, False), 0.0, 0.5, 0.45)            # entrada del gancho
 for k in range(1, 7):
-    put(whoosh(0.45, k % 2 == 1), max(0, C[k]['start'] - 0.40), 0.35 if k % 2 else 0.65, 0.35)
-put(sparkle(0.9, 79), C[2]['start'] + 0.6, 0.6, 0.35)      # reparación
-put(sparkle(0.9, 84), C[3]['start'] + 1.2, 0.4, 0.30)      # renovación
-put(sparkle(1.2, 88), C[5]['start'] + 0.4, 0.5, 0.30)      # recuperación profunda
+    sk = C[k]['start'] - 0.12                        # corte visual
+    put(riser(0.55), max(0, sk - 0.55), 0.35 if k % 2 else 0.65, 0.30)
+    put(thump(), sk, 0.5, 0.40)
+    if k < 6:
+        for j in range(3): put(tick(), sk + 0.06 + j * 0.1, 0.4 + 0.1 * j, 0.22)
+put(sparkle(0.9, 79), C[2]['start'] + 0.6, 0.6, 0.22)      # reparación
+put(sparkle(0.9, 84), C[3]['start'] + 1.2, 0.4, 0.2)      # renovación
+put(sparkle(1.2, 88), C[5]['start'] + 0.4, 0.5, 0.2)      # recuperación profunda
 put(bell(), C[6]['start'] - 0.25, 0.5, 0.45)               # cierre de marca
-spk = max(np.max(np.abs(sfxL)), np.max(np.abs(sfxR))); sfxL *= 0.30 / spk; sfxR *= 0.30 / spk
+spk = max(np.max(np.abs(sfxL)), np.max(np.abs(sfxR))); sfxL *= 0.32 / spk; sfxR *= 0.32 / spk
 
 # 5) mezcla estéreo
 L = voice + musL + sfxL; R = voice + musR + sfxR
@@ -176,8 +206,10 @@ wav(os.path.join(OUT, 'stems', 'musica.wav'), np.stack([musL, musR], 1))
 wav(os.path.join(OUT, 'stems', 'sfx.wav'), np.stack([sfxL, sfxR], 1))
 pre = os.path.join(HERE, 'mezcla_pre.wav'); wav(pre, st)
 # normalización de sonoridad para redes (-14 LUFS, pico -1 dBTP)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', str(SR),
-                '-c:a', 'pcm_s16le', os.path.join(OUT, 'mezcla_final.wav')], check=True)
+gain = -14.0 - lufs(pre)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.89:attack=2:release=50:level=false',
+                '-ar', str(SR), '-c:a', 'pcm_s16le', os.path.join(OUT, 'mezcla_final.wav')], check=True)
+print(f'master: ganancia fija {gain:+.2f} dB')
 os.makedirs(PUB, exist_ok=True)
 subprocess.run(['cp', os.path.join(OUT, 'mezcla_final.wav'), os.path.join(PUB, 'mezcla_final.wav')], check=True)
 json.dump(timeline, open(os.path.join(ROOT, 'proyecto_remotion', 'src', 'timeline.json'), 'w'), ensure_ascii=False, indent=1)
