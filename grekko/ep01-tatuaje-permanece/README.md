@@ -4,7 +4,7 @@ Vídeo vertical 1080×1920 · 30 fps · 30 s · Remotion 4 (React + SVG). Entreg
 
 ```bash
 npm install
-python3 tools/build_audio.py   # voz (audio_src/) + música + SFX → public/audio/mix.wav, subtítulos
+python3 tools/build_audio.py   # voz (audio_src/ml2_iso/) + música + SFX → public/audio/mix.wav, subtítulos, timewarp
 npm run studio                 # editar/previsualizar
 npm run render                 # → out/video_final.mp4
 ```
@@ -13,4 +13,4 @@ npm run render                 # → out/video_final.mp4
 - `src/camera.ts` — cámara virtual (fotogramas clave) sobre la ilustración única
 - `src/world/` — ilustración anatómica (`SkinWorld.tsx`) y datos/estados de células y pigmento (`data.ts`)
 - `src/overlay/` — titulares, subtítulos, rótulos, pasos del ciclo y cierre (`CTA.tsx`)
-- `tools/words.json` — tiempos por palabra de ElevenLabs · `tools/build_audio.py` — mezcla y SRT
+- `tools/words.json` — cortes por frase y tiempos por palabra (ElevenLabs Scribe) · `tools/anim_ref_words.json` — tiempos de diseño de la animación · `tools/build_audio.py` — mezcla, SRT y `src/timewarp.json`

@@ -196,8 +196,8 @@ const speedAt = (f: number) => {
 const renewCache: number[] = [0];
 export const renewT = (f: number): number => {
   const fi = Math.floor(f);
-  for (let i = renewCache.length; i <= fi; i++) renewCache[i] = renewCache[i - 1] + speedAt(i - 1) / 30;
-  return renewCache[fi];
+  for (let i = renewCache.length; i <= fi + 1; i++) renewCache[i] = renewCache[i - 1] + speedAt(i - 1) / 30;
+  return renewCache[fi] + (renewCache[fi + 1] - renewCache[fi]) * (f - fi); // admite fotogramas fraccionarios
 };
 
 export { yDEJ };

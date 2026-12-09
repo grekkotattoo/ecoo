@@ -1,16 +1,23 @@
 """Construye la banda sonora completa del EP01 (voz ElevenLabs + música + SFX) y los tiempos de subtítulos.
 
 Uso:  python3 tools/build_audio.py
-Entrada: audio_src/v1..v6.mp3 (ElevenLabs, voz clonada «Davs»), tools/words.json (tiempos por palabra).
+Entrada: audio_src/ml2_iso/A-C.mp3 (ElevenLabs Multilingual v2, voz clonada «Davs», velocidad 1.05, pasada por
+         el Voice Isolator de ElevenLabs), tools/words.json (cortes por frase + tiempos por palabra, ElevenLabs Scribe),
+         tools/anim_ref_words.json (tiempos sobre los que se diseñó la animación).
 Salida:  public/audio/mix.wav (48 kHz estéreo, -16 LUFS, pico real <= -1.5 dBTP), public/audio/voz.wav,
-         src/captions.json, src/caption_blocks.json, entrega/subtitulos.srt
+         src/captions.json, src/caption_blocks.json, src/timewarp.json, entrega/subtitulos.srt
 
-Criterio de sonido «limpio»:
-- Voz: estiramiento de tiempo con Rubber Band (formantes preservados), paso alto, compresión suave, de-esser leve.
+Criterio de sonido «limpio y seco»:
+- Voz: SIN estirar (la velocidad se fija al generar). Aislador de ElevenLabs + paso alto, recorte de graves-medios
+  (zona donde vive la sala), presencia leve, compresión suave, de-esser y expansor descendente que apaga las colas
+  de sala entre palabras.
 - Música: síntesis ADITIVA (senos con pocos armónicos) → sin aliasing; sin hi-hats de ruido.
 - SFX: ruido filtrado en una sola pasada (sin bloques → sin chasquidos), envolventes suaves, todo por una
   reverb sintética corta para redondear transitorios.
+- Música y SFX casi secos (reverb corta y baja) para no añadir «eco» alrededor de la voz.
 - Máster: ganancia estática medida (EBU R128) + limitador transparente de seguridad. Nada de normalización dinámica.
+- La animación se diseñó sobre otra locución: src/timewarp.json deforma su reloj palabra a palabra (suavizado)
+  para que cada gesto visual siga cayendo en su palabra. Los SFX se recolocan con la misma deformación.
 Todo es determinista (semilla fija). Música y SFX son síntesis propia: sin licencias de terceros.
 """
 import json
@@ -25,8 +32,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 DUR = 30.0
 N = int(SR * DUR)
-TEMPO = 1.07  # aceleración mínima de la voz (Rubber Band, tono y formantes intactos)
-STARTS = [0.12, 5.30, 10.50, 15.90, 21.40, 26.05]  # inicio de cada frase (s)
+FPS = 30
+PHRASE_AT = [0.10, 4.82, 10.34, 16.20, 21.88, 26.42]  # instante (s) de la primera palabra de cada frase
 TARGET_LUFS = -16.0
 rng = np.random.default_rng(7)
 t = np.arange(N) / SR
@@ -79,37 +86,115 @@ def smooth_env(L, attack, release):
 
 
 # ---------------------------------------------------------------- VOZ
-def decode_voice(path, trim_end):
-    with tempfile.NamedTemporaryFile(suffix=".f32") as tmp:
-        af = (
-            f"atrim=end={trim_end + 0.03:.3f},afade=t=out:st={trim_end - 0.03:.3f}:d=0.06,"
-            f"aresample={SR},"
-            f"rubberband=tempo={TEMPO}:transients=mixed:detector=soft:window=standard:formant=preserved:pitchq=quality,"
-            "highpass=f=75:poles=2,"
-            "deesser=i=0.25:m=0.5:f=0.5,"
-            "acompressor=threshold=0.1:ratio=2.2:attack=12:release=180:knee=4:makeup=1"
-        )
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-af", af, "-ac", "1", "-ar", str(SR), "-f", "f32le", tmp.name], check=True)
-        v = np.fromfile(tmp.name, dtype=np.float32).astype(np.float64)
-    fade = int(0.004 * SR)
-    v[:fade] *= np.linspace(0, 1, fade)
-    v[-fade:] *= np.linspace(1, 0, fade)
-    return v
+def ff_process(x, af):
+    """Pasa una señal mono por una cadena de filtros de ffmpeg (sin ficheros intermedios en el proyecto)."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+                        "-af", af, "-f", "f32le", "-ar", str(SR), "-ac", "1", "pipe:1"],
+                       input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)[: len(x)]
+
+
+def active_level_db(x):
+    n = int(0.02 * SR)
+    fr = x[: len(x) // n * n].reshape(-1, n)
+    lv = 10 * np.log10((fr ** 2).mean(1) + 1e-12)
+    return np.percentile(lv, 90)
+
+
+VOICE_CHAIN = (
+    "highpass=f=80:poles=2,"
+    "equalizer=f=240:t=q:w=1.1:g=-3,"       # graves-medios: cuerpo de sala / «caja»
+    "equalizer=f=520:t=q:w=1.4:g=-1.5,"
+    "equalizer=f=3600:t=q:w=0.9:g=1.5,"     # presencia: inteligibilidad sin subir volumen
+    "acompressor=threshold=0.18:ratio=1.8:attack=15:release=160:knee=6:makeup=1,"
+    "deesser=i=0.2:m=0.5:f=0.5"
+)
+
+
+def load_block(name, cache={}):
+    """Decodifica un bloque aislado, iguala su nivel y lo procesa entero (sin bordes de filtro en los cortes)."""
+    if name not in cache:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(ROOT, "audio_src", name), "-ac", "1",
+                            "-ar", str(SR), "-f", "f32le", "pipe:1"], capture_output=True, check=True)
+        x = np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)
+        x *= db(-18 - active_level_db(x))
+        cache[name] = ff_process(x, VOICE_CHAIN)
+    return cache[name]
+
+
+def expander(x, thr_rel=-22.0, ratio=1.7, floor_db=-10.0, att=0.003, rel=0.07, look=0.005):
+    """Expansor descendente: baja hasta 10 dB lo que queda muy por debajo de la voz (colas de sala, respiración)."""
+    hop = int(0.001 * SR)
+    n = len(x) // hop
+    env = np.sqrt(np.convolve(x ** 2, np.ones(4 * hop) / (4 * hop), mode="same")[: n * hop].reshape(n, hop).max(1))
+    lvl = 20 * np.log10(env + 1e-9)
+    thr = np.percentile(lvl[lvl > -70], 90) + thr_rel
+    g = np.clip(np.minimum(0, (lvl - thr) * (ratio - 1)), floor_db, 0)
+    k = int(look / 0.001)
+    g = np.array([g[i:i + k + 1].max() for i in range(n)])  # anticipación: abre antes del ataque
+    ca, cr = np.exp(-0.001 / att), np.exp(-0.001 / rel)
+    out = np.empty(n)
+    cur = 0.0
+    for i in range(n):
+        c = ca if g[i] > cur else cr
+        cur = c * cur + (1 - c) * g[i]
+        out[i] = cur
+    gl = np.interp(np.arange(len(x)), np.arange(n) * hop + hop / 2, db(out))
+    return x * gl
 
 
 words = json.load(open(os.path.join(ROOT, "tools", "words.json")))
 voice = np.zeros(N)
 captions = []
-for si, (seg, st) in enumerate(zip(words, STARTS)):
-    v = decode_voice(os.path.join(ROOT, "audio_src", seg["file"]), seg["trim_end"])
-    i0 = int(st * SR)
+prev_end = 0.0
+for si, (seg, first) in enumerate(zip(words, PHRASE_AT)):
+    blk = load_block(seg["file"])
+    c0, c1 = seg["cut"]
+    v = blk[int(c0 * SR): int(c1 * SR)].copy()
+    fi, fo = int(0.015 * SR), int(0.04 * SR)
+    v[:fi] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi))
+    v[-fo:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))
+    at = first - seg["words"][0][1]  # instante del corte
+    assert at >= prev_end, f"la frase {si + 1} se solapa con la anterior ({at:.3f} < {prev_end:.3f})"
+    i0 = int(round(at * SR))
     assert i0 + len(v) <= N, f"la frase {si + 1} se sale de los 30 s"
-    if si + 1 < len(STARTS):
-        assert st + len(v) / SR < STARTS[si + 1] - 0.05, f"la frase {si + 1} se solapa con la siguiente"
     voice[i0:i0 + len(v)] += v
+    prev_end = at + len(v) / SR
     for w, a, b in seg["words"]:
-        captions.append({"w": w, "s": round(st + a / TEMPO, 3), "e": round(st + b / TEMPO, 3), "seg": si})
+        captions.append({"w": w, "s": round(at + a, 3), "e": round(at + b, 3), "seg": si})
+voice = expander(voice)
 voice *= db(-6) / (np.max(np.abs(voice)) + 1e-9)
+
+# ---------------------------------------------------------------- DEFORMACIÓN TEMPORAL animación ↔ locución
+ref = json.load(open(os.path.join(ROOT, "tools", "anim_ref_words.json")))["words"]
+assert [r["w"] for r in ref] == [c["w"] for c in captions], "el guion de la animación y el de la voz no coinciden"
+real_k, anim_k = [0.0], [0.0]
+for i, (c, r) in enumerate(zip(captions, ref)):
+    real_k.append(c["s"]); anim_k.append(r["s"])
+    if i + 1 == len(captions) or captions[i + 1]["seg"] != c["seg"]:  # fin de frase: también ancla
+        real_k.append(c["e"]); anim_k.append(r["e"])
+real_k.append(DUR); anim_k.append(DUR)
+assert np.all(np.diff(real_k) > 0) and np.all(np.diff(anim_k) > 0)
+NF = int(DUR * FPS)
+rf = np.arange(NF + 1) / FPS
+raw_w = np.interp(rf, real_k, anim_k) * FPS
+SIG = 7  # suavizado (fotogramas): movimiento fluido, desfase máximo de un par de fotogramas
+pad = 4 * SIG
+s0, s1 = raw_w[1] - raw_w[0], raw_w[-1] - raw_w[-2]  # extrapola con la pendiente real de cada borde
+ext = np.concatenate([raw_w[0] - s0 * np.arange(pad, 0, -1), raw_w, raw_w[-1] + s1 * np.arange(1, pad + 1)])
+kern = np.exp(-0.5 * (np.arange(-pad, pad + 1) / SIG) ** 2)
+warp = np.convolve(ext, kern / kern.sum(), mode="same")[pad:-pad]
+warp = np.maximum.accumulate(np.clip(warp, 0, NF))
+warp[0], warp[-1] = 0.0, float(NF)
+sync_err = np.abs(np.interp(np.array(real_k) * FPS, np.arange(NF + 1), warp) - np.array(anim_k) * FPS)
+slope = np.diff(warp)
+json.dump([round(float(x), 3) for x in warp], open(os.path.join(ROOT, "src", "timewarp.json"), "w"))
+
+
+def A2R(sec):
+    """Instante de la animación original (s) → instante real del vídeo (s)."""
+    return float(np.interp(sec * FPS, warp, np.arange(NF + 1))) / FPS
+
 
 # ---------------------------------------------------------------- MÚSICA (ambient suave, La menor, 96 BPM, aditiva)
 BPM = 96
@@ -142,7 +227,7 @@ for ci in range(n_bars):
     seg *= smooth_env(L, 1.0, 1.2) / 4
     a, b = max(0, i0), min(N, i0 + L)
     pad[a:b] += seg[a - i0:b - i0]
-pad = lp(pad, 2200, 2) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.09 * t))
+pad = lp(pad, 1800, 2) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.09 * t))
 
 sub = np.zeros(N)
 for ci in range(n_bars):
@@ -168,7 +253,7 @@ for k in range(int(DUR / (beat / 2))):
 arp *= np.clip((t - 2.0) / 3.0, 0, 1)
 
 music = pad * db(-4) + sub * db(-16) + arp * db(-15)
-music = music + convolve(music, reverb_ir(2.2, 2.0, 3500)) * 0.35
+music = music + convolve(music, reverb_ir(1.4, 3.2, 3000)) * 0.12  # casi seca
 music *= np.clip((DUR - t) / 1.8, 0, 1) * np.clip(t / 0.4, 0, 1)
 
 # ---------------------------------------------------------------- SFX (suaves y sin clics)
@@ -176,7 +261,8 @@ sfx = np.zeros(N)
 
 
 def place(sig, at, gain_db):
-    i0 = int(at * SR)
+    """`at` en tiempo de la animación original; se convierte al tiempo real de la locución."""
+    i0 = int(A2R(at) * SR)
     end = min(N, i0 + len(sig))
     sfx[i0:end] += sig[: end - i0] * db(gain_db)
 
@@ -248,7 +334,7 @@ place(whoosh(1.3, 200, 2000, 0.6), 21.1, -26)   # alejamiento
 place(whoosh(1.5, 250, 3500, 0.7), 25.6, -26)   # transición al diseño
 place(shimmer(2.0), 26.6, -28)
 place(bloom(1.8), 27.85, -25)                    # logo
-sfx = sfx + convolve(sfx, reverb_ir(1.4, 3.2, 4000)) * 0.4
+sfx = sfx + convolve(sfx, reverb_ir(0.9, 4.5, 4000)) * 0.15  # casi secos
 
 # ---------------------------------------------------------------- MEZCLA con ducking suave
 win = int(0.08 * SR)
@@ -256,7 +342,7 @@ venv = np.convolve(np.abs(voice), np.ones(win) / win, mode="same")
 duck = np.clip(venv / 0.03, 0, 1)
 k = int(0.35 * SR)
 duck = np.convolve(duck, np.hanning(k) / np.sum(np.hanning(k)), mode="same")
-music_g = db(-15) * (1 - 0.5 * duck)  # ~ -6 dB extra bajo la voz, con transiciones lentas
+music_g = db(-16) * (1 - 0.6 * duck)  # ~ -8 dB extra bajo la voz, con transiciones lentas
 m = music * music_g
 d = int(0.013 * SR)
 m_wide = np.concatenate([np.zeros(d), m[:-d]])
@@ -298,7 +384,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-
 os.remove(vraw)
 
 # ---------------------------------------------------------------- SUBTÍTULOS
-json.dump({"tempo": TEMPO, "starts": STARTS, "words": captions},
+json.dump({"phrase_at": PHRASE_AT, "words": captions},
           open(os.path.join(ROOT, "src", "captions.json"), "w"), ensure_ascii=False, indent=1)
 
 # bloques de lectura natural (nº de palabras por bloque, por frase)
@@ -327,3 +413,4 @@ with open(os.path.join(ROOT, "entrega", "subtitulos.srt"), "w") as f:
         f.write(f"{i}\n{ts(s)} --> {ts(e)}\n{' '.join(x['w'] for x in b)}\n\n")
 json.dump([[x["w"] for x in b] for b in blocks], open(os.path.join(ROOT, "src", "caption_blocks.json"), "w"), ensure_ascii=False)
 print(f"OK {out} · ganancia máster {gain:+.1f} dB · pico antes del limitador {peak_db:.1f} dBFS · {len(blocks)} bloques")
+print(f"timewarp: desfase máx {sync_err.max():.1f} fot. (medio {sync_err.mean():.1f}) · velocidad anim. {slope.min():.2f}–{slope.max():.2f}x")

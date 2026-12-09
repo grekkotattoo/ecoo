@@ -6,6 +6,7 @@ import { camAt, toScreen, worldTransform } from "./camera";
 import { SkinWorld } from "./world/SkinWorld";
 import { F1, M1, M3, mbPos, nearestInk } from "./world/data";
 import { Bracket, Callout, Captions, Headline, Kicker, Steps, Vignette } from "./overlay/Overlays";
+import timewarp from "./timewarp.json";
 import { CTA } from "./overlay/CTA";
 import { clamp01, easeOut } from "./lib/geo";
 
@@ -120,8 +121,16 @@ const ZoneRing: React.FC<{ frame: number; from: number; to: number; cx: number; 
   );
 };
 
+/** Reloj de la animación: deformado palabra a palabra para seguir la locución real (ver tools/build_audio.py). */
+const WARP = timewarp as number[];
+const animFrame = (real: number) => {
+  const i = Math.max(0, Math.min(WARP.length - 2, Math.floor(real)));
+  return WARP[i] + (WARP[i + 1] - WARP[i]) * (real - i);
+};
+
 export const Video: React.FC = () => {
-  const frame = useCurrentFrame();
+  const realFrame = useCurrentFrame();
+  const frame = animFrame(realFrame);
   const cam = camAt(frame);
   const S = (x: number, y: number) => toScreen(cam, x, y);
   const [, ySurf] = S(0, Y_SURF);
@@ -200,7 +209,7 @@ export const Video: React.FC = () => {
       <CTA frame={frame} />
 
       <Kicker frame={frame} />
-      <Captions frame={frame} y={frame >= SC.cta[0] ? 1600 : 1470} />
+      <Captions frame={realFrame} y={frame >= SC.cta[0] ? 1600 : 1470} />
     </AbsoluteFill>
   );
 };

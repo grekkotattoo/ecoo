@@ -31,18 +31,27 @@ Referencias (citadas de memoria: verificar DOI/páginas antes de publicarlas en 
 - La «liberación» se representa como la desaparición de la célula (sin gore) y el pigmento se queda en la zona.
 
 3) NOTAS DE PRODUCCIÓN
-- Tiempos de escena: el brief pedía cortes en 4/9/16/23/27 s. La locución natural dura más en el gancho
-  (5,2 s), así que los cortes reales son 5,2 / 10,4 / 15,7 / 21,3 / 25,9 s. Duración total exacta: 30,00 s.
-  Si se quiere clavar el gancho en 4 s, hay que acortar la frase (p. ej. «Tu piel se renueva… ¿por qué
-  tu tatuaje no desaparece?»).
-- Voz: ElevenLabs, modelo eleven_v4, voz clonada propia «Davs» (QoIgYvl6mGZmyZ9LqPWo, castellano),
-  6 tomas (una por frase), acelerada ×1,07 con Rubber Band (tono y formantes preservados). Coste ≈ 511 créditos.
-  (Primera versión con la voz de catálogo «Diego León», ≈527 créditos; tomas guardadas en audio_src/diego_leon/.)
+- Tiempos de escena: el brief pedía cortes en 4/9/16/23/27 s. La locución natural manda: los cortes reales
+  son 4,74 / 10,21 / 16,00 / 21,72 / 26,28 s. Duración total exacta: 30,00 s. Para clavar el gancho en 4 s
+  habría que acortar la frase (p. ej. «Tu piel se renueva… ¿por qué tu tatuaje no desaparece?»).
+- Voz (v4 de la mezcla, «sin eco»): ElevenLabs Multilingual v2, voz clonada propia «Davs»
+  (QoIgYvl6mGZmyZ9LqPWo, castellano), estabilidad 0,6 · similitud 0,75 · estilo 0,1 · velocidad 1,05.
+  Generada en 3 bloques largos (frases 1-2, 3-4, 5-6) → ElevenLabs Voice Isolator (quita sala y ruido) →
+  cortada por frase con los tiempos por palabra de ElevenLabs Scribe. SIN estirar en el tiempo (el estirado
+  con Rubber Band de la versión anterior «emborronaba» la voz y sumaba sensación de eco).
+  Coste de esta versión ≈ 513 (voz) + 490 (aislador) + 162 (transcripción) créditos.
+  Versiones anteriores guardadas: audio_src/v1-v6.mp3 (eleven_v4 + Rubber Band), audio_src/diego_leon/.
   Flujo editable en ElevenLabs: «Grekko EP01 · Tatuaje permanece · Voz».
+- Cadena de voz: paso alto 80 Hz, −3 dB en 240 Hz y −1,5 dB en 520 Hz (zona donde suena la sala),
+  +1,5 dB de presencia en 3,6 kHz, compresión 1,8:1 muy suave, de-esser leve y expansor descendente
+  (hasta −10 dB) que apaga las colas de sala entre palabras. Resultado: entre palabras la voz cae ~31 dB.
 - Música (ambient electrónica suave, La menor, 96 BPM, síntesis aditiva sin aliasing) y efectos (barridos de aire,
   gotas, brillo, golpe grave suave), todo síntesis propia en tools/build_audio.py, sin licencias de terceros.
-  Reverb sintética corta para redondear. Ducking suave: la música baja ~6 dB bajo la voz.
-- Cadena de voz: paso alto 75 Hz, de-esser leve, compresión 2,2:1 suave.
+  Música y efectos casi secos (reverb corta al 12-15 %) para no añadir eco alrededor de la voz.
+  Ducking suave: la música baja ~8 dB bajo la voz.
+- Sincronía animación ↔ voz: la animación se diseñó sobre la locución anterior; src/timewarp.json deforma su
+  reloj palabra a palabra (81 anclas, suavizado) para que cada gesto caiga en su palabra (desfase medio
+  < 1 fotograma, máx. 4). Velocidad de la animación entre 0,65× y 1,5× de la original, sin saltos.
 - Máster limpio: ganancia estática a −16 LUFS + limitador transparente (pico real −1,5 dBTP). AAC 320 kbps.
   (v1 usaba normalización dinámica a −14 LUFS y SFX filtrados por bloques: sonaba áspero/distorsionado.)
 - Tipografías: Anton (OFL 1.1, de la biblioteca del estudio) e Inter (OFL 1.1).
