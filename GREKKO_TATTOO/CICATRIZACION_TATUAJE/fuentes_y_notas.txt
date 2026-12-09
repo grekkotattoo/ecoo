@@ -28,7 +28,17 @@ CÓMO SE HA APLICADO LA PRUDENCIA
 RECURSOS Y LICENCIAS
  · Voz: ElevenLabs, voz clonada «Grek2» del cliente (eleven_multilingual_v2). Tomas anteriores con «Diego León»
    guardadas en audio/elevenlabs_original/v2_voz_diego_leon/.
-   Coste aproximado: ~1.550 créditos en total (7 tomas largas + 6 cortas con Diego León + 7 con Grek2).
+   Coste aproximado: ~2.070 créditos en total (v1–v3: ~1.550; v4: 1 toma completa con Grek2 y eleven_v4 = 516).
  · Música y efectos: sintetizados desde cero en audio/build/build_audio.py (numpy + FFmpeg). Son originales y sin derechos de terceros.
  · Tipografía: Inter (SIL Open Font License 1.1).
  · Ilustración y animación: SVG procedural original, programado en proyecto_remotion/src.
+
+NOTAS v4
+- Plazos del guion v4 (días 2–3, 4–7, semana 2, mes 1, meses 2–6): son ORIENTATIVOS, como en v1–v3. En pantalla
+  se indica «Plazos orientativos · cada piel es distinta».
+- «Por dentro sigue reparándose durante meses»: la remodelación de la dermis dura más que la curación superficial.
+  Es el mismo criterio que en las versiones anteriores; no se da una cifra exacta.
+- Los macrófagos que capturan tinta se muestran de forma simplificada.
+- La voz de la referencia no se clonó: el conector de ElevenLabs no lo permite. Se usó Grek2, por elección del usuario.
+- audio/referencia_voz/muestra_para_clonar.mp3: audio del vídeo de referencia del usuario, por si quiere clonarlo él.
+- Fuente Oswald (SIL OFL 1.1), licencia en assets/fuentes/OFL_Oswald.txt.

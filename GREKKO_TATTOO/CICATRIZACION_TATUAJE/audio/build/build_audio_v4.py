@@ -24,7 +24,8 @@ def lufs_arr(x, ch=1):
     out = subprocess.run(['ffmpeg', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', str(ch), '-i', '-', '-af', 'ebur128', '-f', 'null', '-'],
                          input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
     return float([l for l in out.splitlines() if l.strip().startswith('I:')][-1].split()[1])
-def norm(w): return ''.join(c for c in w.lower() if c.isalnum())
+import unicodedata
+def norm(w): return ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if c.isalnum() and not unicodedata.combining(c))
 
 # ── 1) voz y timeline ─────────────────────────────────────────────────────
 if PRUEBA:
@@ -207,17 +208,17 @@ for k in range(1, len(S)):
 # barrido de la aguja (día 1)
 buzz(S[1] + 0.05, wt(1, 'tinta') + 0.3, 10)
 # etiquetas, sellos e iconos
-for k, w in [(1, 'microheridas'), (1, 'dermis'), (2, 'defensas'), (2, 'normal'), (3, 'costra'), (4, 'vieja'), (4, 'nueva'), (5, 'repar')]:
+for k, w in [(1, 'microheridas'), (1, 'dermis'), (2, 'defensas'), (2, 'tranqui'), (3, 'costra'), (4, 'vieja'), (4, 'sale'), (5, 'repar')]:
     add(popsnd(), wt(k, w) - 0.1, 0.22, 0.6)
 for w in ['rojez', 'calor', 'hinch']: add(popsnd(), wt(2, w) - 0.08, 0.3, 0.5); add(click(1800), wt(2, w) - 0.08, 0.2)
-add(thump(80), wt(2, 'normal') - 0.05, 0.6); add(sparkle(), wt(2, 'normal'), 0.12, 0.6)
+add(thump(80), wt(2, 'tranqui') - 0.05, 0.6); add(sparkle(), wt(2, 'tranqui'), 0.12, 0.6)
 # costra crujiente + picor + «¡no rascar!»
 for i in range(10): add(click(900 + 300 * (i % 3), 0.03), wt(3, 'costra') - 0.2 + i * 0.05, 0.12, 0.3 + 0.04 * i)
 n = int(0.9 * SR); add(bp(rng.standard_normal(n), 2000, 6000) * (0.5 + 0.5 * np.sin(np.arange(n) / SR * 2 * np.pi * 26)) * np.hanning(n), wt(3, 'picor') - 0.05, 0.16)
 add(boom(1.4, 120, 40), wt(3, 'rascar') - 0.06, 0.85); add(click(600, 0.08), wt(3, 'rascar') - 0.06, 0.4)
 # escamas que salen volando + chispa de piel nueva
 for i in range(12): add(whoosh(0.18), wt(4, 'pela') - 0.1 + i * 0.09, 0.08, (i * 0.37) % 1)
-add(sparkle(1.2), wt(4, 'nueva') - 0.3, 0.16)
+add(sparkle(1.2), wt(4, 'sale') - 0.3, 0.16)
 # escena 5: brillo «curado» + inmersión «por dentro»
 add(sparkle(), wt(5, 'curado') - 0.15, 0.14)
 add(whoosh(0.6), wt(5, 'pero') - 0.05, 0.5); add(boom(1.6, 70, 30), wt(5, 'pero') + 0.3, 0.45)

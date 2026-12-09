@@ -1,0 +1,49 @@
+GREKKO TATTOO — ¿QUÉ LE PASA A TU PIEL DESPUÉS DE HACERTE UN TATUAJE?
+Guion definitivo producido · 33 s · 1080x1920 · 30 fps · Voz: ElevenLabs «Grek2» (voz clonada del cliente, castellano peninsular), modelo eleven_multilingual_v2
+
+NOTA DE DIRECCIÓN
+El guion original (≈102 palabras) daba 41 s de voz a ritmo natural. Para 30 s había que acelerar la voz un 40 % (sonido artificial).
+Decisión: texto condensado ~15 % sin perder ningún mensaje ni cautela médica + duración final 33 s (aprobado por el cliente: "haz el tamaño que creas necesario").
+La versión larga original está grabada y guardada en audio/elevenlabs_original/v1_guion_largo/ por si se quiere montar una versión de ~40 s.
+
+ESCENA 1 · 0:00–0:04,7 · DÍA 1 — LA PIEL EMPIEZA A REPARARSE
+  VOZ: «Al tatuarte, tu piel recibe miles de pequeñas punciones. ¡Y empieza a repararse!»
+  VISUAL: primerísimo plano de la agrupación de agujas; entra y sale de la piel en el corte transversal; deja depósitos de
+          pigmento en la dermis; la cámara se abre al corte completo. Gancho: «DESPUÉS DE TATUARTE · ¿QUÉ LE PASA A TU PIEL?»
+          (0–2,7 s) → tarjeta «DÍA 1 · LA PIEL EMPIEZA A REPARARSE». Rótulos: EPIDERMIS / DERMIS / HIPODERMIS / PIGMENTO.
+  SONIDO: zumbido de máquina + golpe sordo al aparecer el título.
+
+ESCENA 2 · 0:04,7–0:09,3 · DÍAS 2–3 — INFLAMACIÓN
+  VOZ: «Los primeros días puede estar roja, sensible e hinchada: es una respuesta natural.»
+  VISUAL: enrojecimiento moderado y leve hinchazón de la superficie; capilares dilatados con pulso suave; células defensivas
+          migrando hacia las micro-lesiones. Aparece la lupa «VISTA SUPERIOR» con el tatuaje y un halo rojo.
+
+ESCENA 3 · 0:09,3–0:13,8 · DÍAS 4–7 — REPARACIÓN
+  VOZ: «Después empieza a cerrarse: pequeñas costras, sequedad y picor. ¡No rasques!»
+  VISUAL: los canales de las agujas se cierran; línea luminosa de reconstrucción de la barrera; 3 costras pequeñas y
+          estilizadas; micro-grietas de sequedad; en la lupa, mano que intenta rascar + señal de prohibido.
+
+ESCENA 4 · 0:13,8–0:18,5 · DÍAS 8–14 — RENOVACIÓN
+  VOZ: «Luego puede pelarse mientras renueva sus capas superficiales. ¡Deja que se recupere!»
+  VISUAL: travelling lateral; las costras y escamas finas se desprenden; la epidermis se vuelve uniforme; el pigmento
+          permanece en la dermis.
+
+ESCENA 5 · 0:18,5–0:23,8 · DÍAS 15–30 — CICATRIZACIÓN SUPERFICIAL
+  VOZ: «Entre dos y cuatro semanas, la superficie suele estar mucho mejor. Pero aún no ha terminado.»
+  VISUAL: superficie lisa, barrido de brillo; tatuaje nítido en la lupa; zoom hacia las capas inferiores.
+
+ESCENA 6 · 0:23,8–0:28,5 · MESES 2–6 — RECUPERACIÓN PROFUNDA
+  VOZ: «Las capas profundas pueden seguir recuperándose durante meses, incluso hasta seis.»
+  VISUAL: cámara en la dermis; las fibras de colágeno desordenadas se reorganizan; fibroblastos y brillo de regeneración.
+          Chip «DÍA 30 → MESES 2–6». Texto: «LA RECUPERACIÓN PROFUNDA PUEDE CONTINUAR MESES».
+
+ESCENA 7 · 0:28,5–0:33 · CIERRE GREKKO TATTOO
+  VOZ: «¿Pensando en tatuarte? Mira mi trabajo y pide tu cita.»
+  VISUAL: la ilustración se aleja y se funde; una punta de aguja dibuja un círculo y una gota de tinta;
+          «GREKKO · TATTOO» · «Mira mi trabajo · Pide tu cita.»
+  SONIDO: campana FM suave de marca.
+
+ELEMENTOS PERMANENTES
+  · Línea temporal superior: DÍA 1 → DÍA 3 → DÍA 7 → DÍA 14 → DÍA 30 → MESES 2–6 (avanza con cada escena)
+    con la nota «PLAZOS ORIENTATIVOS · VARÍAN EN CADA PERSONA».
+  · Subtítulos integrados palabra a palabra (sincronía de ElevenLabs), palabras clave en ámbar.

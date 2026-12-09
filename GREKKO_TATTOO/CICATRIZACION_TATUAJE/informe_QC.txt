@@ -1,3 +1,34 @@
+INFORME DE QC — v4 (versión actual · video_final.mp4)
+=====================================================
+Petición: voz como la del vídeo de referencia, vídeo mucho más visual y entretenido, entrada épica con gancho,
+explicación y cierre que lleve a Instagram (@tattoos.malaga). El usuario eligió después la voz Grek2 más expresiva:
+no se pudo clonar la voz de la referencia, porque el conector de ElevenLabs no permite clonar voces.
+
+[VOZ]    Grek2, modelo eleven_v4 (más expresivo que multilingual_v2), una sola toma (516 créditos), tempo ×1,07.
+         Nivel de voz por escena entre −20,6 y −19,3 dB (dispersión de 1,3 dB): ya no hay bajones.
+[VISUAL] Nueva estética «macro-microscopio» burdeos, como la referencia: bandas de colágeno vivas, epidermis celular,
+         vaso con glóbulos rojos, neutrófilos, macrófagos con tinta y fibroblastos tejiendo colágeno nuevo.
+         · Gancho: título en 3 líneas desde el fotograma 0 + golpe grave; la aguja tatúa y en «estado de emergencia»
+           aparecen una alarma roja con destellos giratorios, un sello y temblor de pantalla.
+         · 5 fases con barra de progreso tipo historias, rótulo de fase, etiquetas ancladas que aparecen al decir
+           la palabra, iconos ROJEZ/CALOR/HINCHAZÓN, sellos «NORMAL» y «¡NO RASCAR!» con dedo tachado, escamas
+           volando, piel nueva, medidores POR FUERA / POR DENTRO.
+         · Cierre: logo GREKKO TATTOO con anillo de tinta, tarjeta @tattoos.malaga, botón «SÍGUEME» pulsado.
+[AUDIO]  Banda sonora épica sintetizada (Re menor, 112 BPM) con efectos sincronizados: boom y braam de entrada,
+         zumbido de máquina, sirena, barridos y golpes en cada corte, crujido de costra, chispas y clic final.
+[PRUDENCIA] Plazos rotulados como orientativos («cada piel es distinta»); la tinta se muestra en la dermis; superficie
+         y capas profundas separadas; no hay cifras ni porcentajes inventados.
+
+COMPROBACIONES TÉCNICAS v4
+[OK] 32,94 s · 988 fotogramas · 1080x1920 · 30 fps · H.264 High yuv420p (rango TV, BT.709) · faststart
+[OK] AAC estéreo 48 kHz 256 kbps · −14,1 LUFS integrados · pico real −1,2 dBFS
+[OK] Decodificación completa sin errores · 29 subtítulos sin solaparse (subtitulos.srt)
+[OK] Revisión visual de fotogramas del MP4 final (assets/storyboard_v4.jpg). Se corrigieron títulos que se
+     salían de pantalla, etiquetas solapadas y un «NORMAL» que duraba demasiado poco.
+[--] No se puede escuchar audio en este entorno: verificado con medidas, no de oído.
+
+Versiones anteriores: versiones_anteriores/ (v3 con vídeo, guion y SRT) e historial de git.
+
 INFORME DE CONTROL DE CALIDAD — video_final.mp4 · versión 2 (09/12/2026)
 · v3: voz cambiada a «Grek2» (voz clonada del cliente). Tomas igualadas (diferencia máxima entre escenas: 0,8 dB). Máster −14,0 LUFS, pico −1,3 dBFS.
 

@@ -116,11 +116,11 @@ const PINS: Pin[] = [
   {k: 1, word: 'microheridas', ax: 330, ay: 120, dx: -60, dy: 330, text: 'MICROHERIDAS', color: '#ff7a85', until: 'dermis'},
   {k: 1, word: 'dermis', ax: 560, ay: 300, dx: 0, dy: 300, text: 'DERMIS · AQUÍ SE QUEDA LA TINTA', color: P.amber},
   {k: 2, word: 'días', ax: 150, ay: 690, dx: 60, dy: 170, text: 'GLÓBULOS ROJOS', color: '#ff7a85', until: 'rojez'},
-  {k: 2, word: 'defensas', ax: 470, ay: 360, dx: -120, dy: -170, text: 'DEFENSAS', color: '#b9a5ff', until: 'normal'},
-  {k: 2, word: 'normal', ax: 640, ay: 300, dx: -60, dy: -210, text: 'MACRÓFAGO', color: P.macro},
+  {k: 2, word: 'defensas', ax: 470, ay: 360, dx: -120, dy: -170, text: 'DEFENSAS', color: '#b9a5ff', until: 'tranqui'},
+  {k: 2, word: 'tranqui', ax: 640, ay: 300, dx: -60, dy: -210, text: 'MACRÓFAGO', color: P.macro},
   {k: 3, word: 'costra', ax: 660, ay: -18, dx: -40, dy: -200, text: 'COSTRA FINA', color: '#e39a63', until: 'ni'},
   {k: 4, word: 'vieja', ax: 700, ay: -120, dx: 30, dy: -130, text: 'PIEL VIEJA', color: '#f5c9ac'},
-  {k: 4, word: 'nueva', ax: 450, ay: 70, dx: -60, dy: 300, text: 'PIEL NUEVA', color: P.green},
+  {k: 4, word: 'sale', ax: 450, ay: 70, dx: -60, dy: 300, text: 'PIEL NUEVA', color: P.green},
   {k: 5, word: 'repar', ax: 760, ay: 520, dx: -220, dy: -250, text: 'FIBROBLASTOS · NUEVO COLÁGENO', color: P.fibro},
 ];
 export const Pins: React.FC<{t: number; cam: Cam}> = ({t, cam}) => (
@@ -165,7 +165,7 @@ const Stamp: React.FC<{t: number; t0: number; t1: number; text: string; color: s
 export const Stamps: React.FC<{t: number}> = ({t}) => (
   <>
     <Stamp t={t} t0={wt(0, 'emergencia') - 0.02} t1={END(0) + 0.05} text="ESTADO DE EMERGENCIA" color={P.red} y={1180} size={78} />
-    <Stamp t={t} t0={wt(2, 'normal') - 0.05} t1={END(2)} text="NORMAL" icon="✓" color={P.green} y={1190} rot={-4} />
+    <Stamp t={t} t0={wt(2, 'tranqui') - 0.05} t1={END(2)} text="NORMAL" icon="✓" color={P.green} y={1190} rot={-4} />
     <Stamp t={t} t0={wt(3, 'rascar') - 0.05} t1={END(3)} text="¡NO RASCAR!" color={P.red} y={1210} rot={4} size={96} />
   </>
 );
@@ -201,7 +201,7 @@ const Badge: React.FC<{a: number; x: number; color: string; label: string; child
   </div>
 );
 export const Inflam: React.FC<{t: number}> = ({t}) => {
-  const t1 = wt(2, 'normal') - 0.15;
+  const t1 = wt(2, 'tranqui') - 0.15;
   if (t < wt(2, 'rojez') - 0.1 || t > t1 + 0.2) return null;
   const out = 1 - ramp(t, t1, t1 + 0.18);
   const w = (word: string) => pop(t, wt(2, word) - 0.08, 0.35) * out;

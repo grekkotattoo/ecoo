@@ -52,13 +52,13 @@ export const states = (t: number) => {
   const immune = ramp(t, wt(2, 'llegan') - 0.3, wt(2, 'llegan') + 1.6);
   const immuneVis = 1 - ramp(t, S[4] - 0.2, S[4] + 0.6);
   const macro = ramp(t, wt(2, 'defensas') - 0.2, wt(2, 'rojez') + 0.8);
-  const gulp = ramp(t, wt(2, 'normal') - 0.6, S[3] + 0.6);
+  const gulp = ramp(t, wt(2, 'tranqui') - 0.6, S[3] + 0.6);
   const crust = Math.min(ramp(t, wt(3, 'costra') - 0.25, wt(3, 'costra') + 0.5), 1);
   const itch = Math.min(ramp(t, wt(3, 'picor') - 0.1, wt(3, 'picor') + 0.2), 1 - ramp(t, END(3) - 0.2, END(3) + 0.1));
   const finger = Math.min(ramp(t, wt(3, 'ni') - 0.45, wt(3, 'ni') - 0.05), 1 - ramp(t, END(3) - 0.35, END(3) + 0.05));
   const ban = ramp(t, wt(3, 'rascar') - 0.08, wt(3, 'rascar') + 0.12);
   const flake = ramp(t, wt(4, 'pela') - 0.15, wt(4, 'pela') + 1.5, (v) => v);
-  const fresh = ramp(t, wt(4, 'nueva') - 0.5, wt(4, 'nueva') + 0.5);
+  const fresh = ramp(t, wt(4, 'sale') - 0.5, wt(4, 'sale') + 0.5);
   const sheen = ramp(t, wt(5, 'curado') - 0.2, wt(5, 'curado') + 0.4);
   const repair = ramp(t, wt(5, 'repar') - 0.3, END(5) + 0.5, (v) => v);
   const outro = ramp(t, S[6] - 0.05, S[6] + 0.7);
@@ -80,8 +80,8 @@ export const camera = (t: number): Cam => {
     [wt(1, 'dermis') + 0.15, [540, 300, 1.4]],
     [S[2], [540, 310, 1.42]],
     [S[2] + W, [540, 470, 1.0]],
-    [wt(2, 'normal') - 0.35, [560, 430, 1.05]],
-    [wt(2, 'normal') + 0.05, [640, 330, 1.9]],
+    [wt(2, 'tranqui') - 0.35, [560, 430, 1.05]],
+    [wt(2, 'tranqui') + 0.05, [640, 330, 1.9]],
     [S[3], [650, 320, 1.95]],
     [S[3] + W, [540, 45, 1.7]],
     [S[4], [540, 40, 1.75]],
