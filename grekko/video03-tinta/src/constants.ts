@@ -10,8 +10,8 @@ export const VOICE_FROM = 8; // frame en el que arranca la narración (0,267 s) 
 // ─── Escenas (frames globales) — alineadas con los tiempos reales de la voz ──
 export const SCENES = {
   hook: { from: 0, to: 156 }, //      0,0–5,2 s  «Cuando te tatúas… ¡Entra en acción!»
-  react: { from: 156, to: 273 }, //   5,2–9,1 s  «Tu cuerpo detecta la lesión…»
-  macro: { from: 273, to: 417 }, //   9,1–13,9 s «Entre ellas están los macrófagos…»
+  react: { from: 156, to: 270 }, //   5,2–9,0 s  «Tu cuerpo detecta la lesión…»
+  macro: { from: 270, to: 417 }, //   9,0–13,9 s «Entre ellas están los macrófagos…»
   cycle: { from: 417, to: 598 }, //  13,9–19,9 s «Algunos pigmentos pueden liberarse…»
   wide: { from: 598, to: 720 }, //   19,9–24,0 s «Así, parte de la tinta…»
   cta: { from: 720, to: 900 }, //    24,0–30,0 s «La piel tiene mucha historia… Grekko Tattoo»

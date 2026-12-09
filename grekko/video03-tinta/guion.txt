@@ -1,6 +1,6 @@
 GREKKO TATTOO · VÍDEO 03 — ¿CÓMO TU CUERPO GESTIONA LA TINTA?
 Formato: 30 s exactos · 1080x1920 (9:16) · 30 fps · H.264 + AAC · español de España
-Voz: ElevenLabs «Thimsen – Castilian Spanish» (eleven_v4). Música y efectos: ElevenLabs.
+Voz: ElevenLabs «Grek2» (voz clonada, eleven_v4), con pausas de 0,2–0,5 s entre frases. Música y efectos: ElevenLabs.
 
 Los tiempos de escena se han ajustado a la locución real (la voz manda), por eso el CTA dura ~6 s y no 3.
 

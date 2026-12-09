@@ -1,9 +1,9 @@
 {
   "proveedor": "ElevenLabs",
-  "voice_id": "kGgZJkUJuKLeqefzX61D",
-  "nombre": "Thimsen – Castilian Spanish Spain",
+  "voice_id": "DqyYEZ2A0uULRBBuryJW",
+  "nombre": "Grek2 (voz clonada de la cuenta, «Greco 2»)",
   "modelo": "eleven_v4",
   "etiqueta_inicial": "[curioso, divulgativo, ritmo ágil]",
   "idioma": "es-ES (castellano peninsular)",
-  "nota": "Misma voz, modelo y etiqueta en TODOS los vídeos de Grekko Tattoo. Una sola toma por guion (generations_count=1)."
+  "nota": "Misma voz, modelo y etiqueta en TODOS los vídeos de Grekko Tattoo. Una sola toma por guion (generations_count=1). Grek2 habla rápido: añadir pausas de 0,2–0,5 s entre frases para cuadrar 30 s (ver video03-tinta/fuentes_y_notas.txt)."
 }

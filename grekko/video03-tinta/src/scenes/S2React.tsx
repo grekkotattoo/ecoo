@@ -7,7 +7,7 @@ import { Title } from "../components/Text";
 import { Foreground, Stage, Tissue } from "../components/World";
 import { easeInOut, easeOut, hash, lerp, prog, wob } from "../lib/math";
 
-const DUR = 117;
+const DUR = 114;
 const VY = 560; // eje del capilar (mundo)
 const vesselY = (x: number) => VY + (x - 540) * 0.18;
 const PIG = Array.from({ length: 10 }, (_, i) => {

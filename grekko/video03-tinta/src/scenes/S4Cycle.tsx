@@ -12,9 +12,9 @@ import { Foreground, Stage, Tissue } from "../components/World";
 import { easeInOut, easeOut, hash, lerp, mix, prog, wob } from "../lib/math";
 
 const DUR = 181;
-export const S4_LIT = [0, 39, 133]; // frames locales en que se ilumina cada paso
+export const S4_LIT = [0, 36, 122]; // frames locales en que se ilumina cada paso
 export const S4_RELEASE = 58; // inicio de la liberación (sonido)
-export const S4_RECAPTURE = [110, 121, 132, 143]; // inicio de cada recaptura (bloop en +18)
+export const S4_RECAPTURE = [104, 115, 126, 137]; // inicio de cada recaptura (bloop en +18)
 const A = { x: 360, y: 1000, R: 185 };
 const DISSOLVE = [50, 108];
 // pigmento dentro del macrófago A (posiciones relativas) y destino al liberarse
@@ -38,7 +38,7 @@ export const S4Cycle: React.FC = () => {
   const cam = { x: lerp(400, 600, pan), y: lerp(1000, 1030, pan), s: lerp(1.12, 0.98, pan) + 0.05 * easeInOut(prog(f, 140, DUR)), r: lerp(-1.5, 1.5, prog(f, 0, DUR)) };
   const dis = easeInOut(prog(f, DISSOLVE[0], DISSOLVE[1]));
   const rel = prog(f, S4_RELEASE, S4_RELEASE + 55);
-  const Bx = lerp(1320, 790, easeOut(prog(f, 78, 122))) + wob(t, 9) * 10;
+  const Bx = lerp(1320, 790, easeOut(prog(f, 66, 108))) + wob(t, 9) * 10;
   const B = { x: Bx, y: 1040 + wob(t, 10) * 10, R: 175 };
 
   const cargoA: Cargo[] = [];
@@ -85,7 +85,7 @@ export const S4Cycle: React.FC = () => {
         {free.map((p, i) => (
           <Pigment key={i} x={p.x} y={p.y} s={1.25} seed={p.seed} t={t} glow={p.glow} />
         ))}
-        {f >= 76 && <Macrophage x={B.x} y={B.y} R={B.R} t={t} seed={27} pods={podsB} cargo={cargoB} />}
+        {f >= 64 && <Macrophage x={B.x} y={B.y} R={B.R} t={t} seed={27} pods={podsB} cargo={cargoB} />}
       </Stage>
       <Steps f={f} dur={DUR + 4} steps={TXT.steps} lit={S4_LIT} sub={TXT.cycleSub} />
     </AbsoluteFill>

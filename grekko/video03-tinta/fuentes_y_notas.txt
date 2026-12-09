@@ -26,7 +26,9 @@ REFERENCIAS (verificar DOI/edición antes de citarlas públicamente)
 
 NOTAS DE PRODUCCIÓN
 - Remotion 4.0.547 · React/SVG puro, sin 3D ni filtros pesados. Render completo ≈ 50 s con 4 núcleos.
-- Voz: ElevenLabs eleven_v4, voz «Thimsen – Castilian Spanish Spain» (kGgZJkUJuKLeqefzX61D). Arranca en el frame 8 (0,267 s).
+- Voz: ElevenLabs eleven_v4, voz clonada «Grek2» (DqyYEZ2A0uULRBBuryJW). Arranca en el frame 8 (0,267 s).
+  La toma dura 25,9 s; se añadieron pausas entre frases (0,20/0,45/0,50/0,50/0,40 s) en los silencios naturales
+  para que las escenas coincidan con el guion. tools/words.json ya incluye ese desplazamiento.
 - Subtítulos: generados desde los tiempos por palabra de ElevenLabs (tools/words.json → tools/build_captions.py →
   src/captions.json + subtitulos.srt). Misma fuente para el vídeo y el SRT.
 - Música: ElevenLabs Music v2.5 (verificada instrumental: la transcripción automática no detecta voz).

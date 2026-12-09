@@ -7,7 +7,7 @@ import { Tag, Title } from "../components/Text";
 import { Foreground, Stage, Tissue } from "../components/World";
 import { easeInOut, lerp, prog, wob } from "../lib/math";
 
-const DUR = 144;
+const DUR = 147;
 export const S3_ENGULF_STARTS = [2, 44, 86]; // frames locales (el "bloop" suena en start + 30)
 const R = 215;
 const TARGETS = [
@@ -24,7 +24,7 @@ const FREE = [
 
 export const S3Macro: React.FC = () => {
   const f = useCurrentFrame();
-  const t = (f + 273) / 30;
+  const t = (f + 270) / 30;
   const c = { x: 540 + wob(t * 0.8, 1) * 14, y: 1010 + wob(t * 0.8, 2) * 12 };
   const cam = { x: 540, y: 1000, s: lerp(0.94, 1.16, easeInOut(prog(f, 0, DUR))), r: lerp(-2.5, 2, prog(f, 0, DUR)) };
   const pods: { a: number; ext: number; w: number }[] = [];
