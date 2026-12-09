@@ -35,8 +35,9 @@ Referencias (citadas de memoria: verificar DOI/páginas antes de publicarlas en 
   (5,2 s), así que los cortes reales son 5,2 / 10,4 / 15,7 / 21,3 / 25,9 s. Duración total exacta: 30,00 s.
   Si se quiere clavar el gancho en 4 s, hay que acortar la frase (p. ej. «Tu piel se renueva… ¿por qué
   tu tatuaje no desaparece?»).
-- Voz: ElevenLabs, modelo eleven_v4, voz «Diego León – Calm & Educational» (castellano peninsular),
-  6 tomas (una por frase), acelerada ×1,10 con atempo (tono intacto). Coste ≈ 527 créditos.
+- Voz: ElevenLabs, modelo eleven_v4, voz clonada propia «Davs» (QoIgYvl6mGZmyZ9LqPWo, castellano),
+  6 tomas (una por frase), acelerada ×1,10 con atempo (tono intacto). Coste ≈ 511 créditos.
+  (Primera versión con la voz de catálogo «Diego León», ≈527 créditos; tomas guardadas en audio_src/diego_leon/.)
   Flujo editable en ElevenLabs: «Grekko EP01 · Tatuaje permanece · Voz».
 - Música (ambient electrónica, La menor, 96 BPM) y efectos: síntesis propia en tools/build_audio.py,
   sin licencias de terceros. Ducking automático: la música baja ~7 dB bajo la voz. Mezcla a −14 LUFS.
