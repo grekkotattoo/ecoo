@@ -76,9 +76,15 @@ const DIAMONDS: [number, number, number][] = [
 ];
 
 export const Cierre: React.FC<SceneProps> = ({ s, t }) => {
-  const f = (t - s.from) * 30;
+  // la animación completa (≈ 92 f, toque del botón incluido) se comprime si la escena es corta
+  const k = Math.min(2.4, Math.max(1, 92 / Math.max(1, (s.to - s.from - 0.35) * 30)));
+  const f = (t - s.from) * 30 * k;
   const hasFoto = !!s.foto;
-  const boton: string = s.boton ?? "DESCUBRE MI TRABAJO · PIDE TU CITA";
+  const boton: string = s.boton ?? "SÍGUEME PARA MÁS";
+  const tf = f - 82; // toque en el botón de seguir
+  const press = Math.sin(Math.PI * clamp01(tf / 10));
+  const ripple = clamp01(tf / 18);
+  const done = easeOut(clamp01((tf - 4) / 8));
   const wipe = easeInOut(clamp01(f / 20));
   const prog = (a: number, d: number) => easeOut(clamp01((f - a) / d));
   const reveal = hasFoto ? easeInOut(clamp01((f - 44) / 20)) : 0; // la foto aparece desde el centro
@@ -206,11 +212,15 @@ export const Cierre: React.FC<SceneProps> = ({ s, t }) => {
           display: "flex",
           justifyContent: "center",
           opacity: tag,
-          transform: `scale(${0.9 + 0.1 * tag})`,
+          transform: `scale(${(0.9 + 0.1 * tag) * (1 - 0.07 * press)})`,
         }}
       >
         <div
           style={{
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
             fontFamily: FONT_UI,
             fontWeight: 800,
             fontSize: boton.length > 34 ? 34 : 40,
@@ -218,9 +228,17 @@ export const Cierre: React.FC<SceneProps> = ({ s, t }) => {
             color: "#06101f",
             background: C.gold,
             borderRadius: 40,
-            padding: "14px 34px 16px",
+            padding: "12px 34px 14px 14px",
+            boxShadow: `0 0 0 ${ripple * 34}px rgba(255,198,92,${0.45 * (1 - ripple) * (tf > 0 ? 1 : 0)})`,
           }}
         >
+          <svg width={50} height={50} viewBox="-25 -25 50 50" style={{ flex: "none" }}>
+            <circle r={25} fill="#06101f" />
+            <g opacity={1 - done} transform={`rotate(${done * 90}) scale(${1 - 0.4 * done})`}>
+              <path d="M-11,0 H11 M0,-11 V11" stroke={C.gold} strokeWidth={5.5} strokeLinecap="round" />
+            </g>
+            <path d="M-10,1 L-3,8 L11,-7" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - done} stroke={C.gold} strokeWidth={5.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
           {boton}
         </div>
       </div>

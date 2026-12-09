@@ -1,6 +1,6 @@
 # Motor de vídeos Grekko Tattoo
 
-Vídeos verticales 1080×1920 / 30 fps (Reels y TikTok) generados a partir de un `guion.json`. El motor reutiliza el dibujo de la piel del EP01, ahora controlable, y añade escenas de lista, comparativa, dato, línea de tiempo, icono y foto. También incluye transiciones de mancha de tinta, subtítulos karaoke, cierre rúnico con foto real y portada.
+Vídeos verticales 1080×1920 / 30 fps (Reels y TikTok) generados a partir de un `guion.json`. El motor reutiliza el dibujo de la piel del EP01, ahora controlable, y añade escenas de lista, comparativa, dato, línea de tiempo, icono y foto. También incluye transiciones de mancha de tinta, subtítulos karaoke, cierre rúnico con foto real y botón «+ SÍGUEME», final en bucle (el último fotograma enlaza con el primero) y portada.
 
 - **Cómo se usa:** `.claude/skills/grekko-video/SKILL.md`. El vocabulario está en `REFERENCIA.md`.
 - **Comandos:** `python3 grekko/motor/tools/make.py {nuevo|revisar|preview|voz|montar} EPxx`.

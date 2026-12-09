@@ -29,7 +29,7 @@ export const fade = (t: number, at: number, end: number, fin = 0.35, fout = 0.25
   Math.min(easeOut(clamp01((t - at) / fin)), clamp01((end - t) / fout));
 
 // ------------------------------------------------------------------ titular superior
-export const Headline: React.FC<{ t: number; at: number; end: number; lines: string[]; size?: number; top?: number; instant?: boolean }> = ({
+export const Headline: React.FC<{ t: number; at: number; end: number; lines: string[]; size?: number; top?: number; instant?: boolean; ruleAt?: number }> = ({
   t,
   at,
   end,
@@ -37,6 +37,7 @@ export const Headline: React.FC<{ t: number; at: number; end: number; lines: str
   size,
   top = 205,
   instant,
+  ruleAt,
 }) => {
   if (t < at || t >= end || !lines?.length) return null;
   const fs = size ?? fitSize(lines);
@@ -63,7 +64,7 @@ export const Headline: React.FC<{ t: number; at: number; end: number; lines: str
           </div>
         );
       })}
-      <div style={{ margin: "18px auto 0", height: 8, width: 180 * easeOut(clamp01((t - at - 0.27) / 0.47)), background: C.gold, borderRadius: 4 }} />
+      <div style={{ margin: "18px auto 0", height: 8, width: 180 * easeOut(clamp01((t - (ruleAt ?? at) - 0.27) / 0.47)), background: C.gold, borderRadius: 4 }} />
     </div>
   );
 };

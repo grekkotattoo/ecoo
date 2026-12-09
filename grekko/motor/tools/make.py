@@ -29,7 +29,7 @@ FPS = 30
 V0 = 0.12  # la voz empieza aquí (s)
 SR = A.SR
 
-TIPOS = {"piel", "lista", "compara", "dato", "linea", "icono", "foto", "cierre"}
+TIPOS = {"piel", "lista", "compara", "dato", "linea", "icono", "foto", "cierre", "bucle"}
 ACCIONES = {"ninguna", "renovar", "capturar", "ciclo", "aguja", "laser", "sol", "corrida", "curar"}
 PLANOS = {"superficie", "epidermis", "aguja", "corte", "dermis", "celulas", "macrofago", "profundo", "general"}
 OBJETIVOS = {"macrofago", "macrofago2", "fibroblasto", "tinta", "pigmento", "tinta_nueva", "aguja", "laser", "epidermis", "superficie", "dermis", "vaso", "hipodermis", "grasa", "halo"}
@@ -178,8 +178,19 @@ def validate(spec):
                 if not (isinstance(r.get("punto"), list) and len(r["punto"]) == 2):
                     errs.append(f"{tag}: rotulo necesita 'punto': [x, y] (0–1 sobre la foto)")
                 chk_en(r.get("en"), "rotulo")
-    if sc and sc[-1].get("tipo") != "cierre":
-        warns.append("la última escena no es 'cierre'")
+    tipos = [s.get("tipo") for s in sc]
+    if "bucle" in tipos[:-1]:
+        errs.append("'bucle' solo puede ser la última escena")
+    if sc and tipos[-1] == "bucle":
+        if len(sc) < 3 or tipos[-2] != "cierre":
+            errs.append("antes del 'bucle' va el 'cierre' (llamada a seguir)")
+        elif sc[0].get("tipo") in ("cierre", "bucle"):
+            errs.append("la primera escena no puede ser 'cierre' ni 'bucle'")
+    elif sc:
+        warns.append("el final no es 'cierre' + 'bucle' (vídeo sin bucle)")
+    for i, s in enumerate(sc, 1):
+        if s.get("tipo") == "cierre" and len(tokens(s.get("voz", ""))) > 12:
+            warns.append(f"escena {i} (cierre): más de 12 palabras; la llamada a seguir debe ser corta")
     p = spec.get("portada") or {}
     if p.get("fondo") == "foto" and not (p.get("foto") and resolve_img(EP_DIR, p["foto"])):
         errs.append("portada: fondo 'foto' sin foto válida")
@@ -228,6 +239,8 @@ def compile_props(spec, words, ep, audio_rel):
     dur = last_end + 1.6
     if sc[-1]["tipo"] == "cierre":
         dur = max(dur, starts[-1] + 4.6)
+    elif sc[-1]["tipo"] == "bucle":
+        dur = last_end + 0.22  # corte justo tras la última palabra: el vídeo vuelve a empezar
     dur = round(dur * FPS) / FPS
 
     def anchor(i, en, default):
@@ -514,7 +527,11 @@ def sfx_events(props):
         if i == 0:
             ev.append(("whoosh_suave", 0.0, -31))
         elif s["tipo"] == "cierre":
-            ev += [("whoosh_largo", fr - 0.2, -26), ("brillo_largo", fr + 1.45, -28), ("golpe", fr + 1.7, -25)]
+            k = min(2.4, max(1.0, 92 / max(1.0, (to - fr - 0.35) * 30)))  # misma compresión que Cierre.tsx
+            ev += [("whoosh_largo", fr - 0.2, -26), ("brillo_largo", fr + 44 / (30 * k), -28), ("golpe", fr + 51 / (30 * k), -25),
+                   ("tick", fr + 84 / (30 * k), -27)]
+        elif s["tipo"] == "bucle":
+            ev.append(("whoosh_largo", fr - 0.25, -27))
         elif s.get("cont"):
             ev.append(("whoosh_suave", fr - 0.1, -30))
         else:
@@ -661,7 +678,7 @@ def cmd_revisar(ep):
         sys.exit(1)
     words = estimate_words(spec)
     nw = sum(len(w) for w in words)
-    est = words[-1][-1][2] + V0 + 1.6 if words[-1] else 0
+    est = words[-1][-1][2] + V0 + (0.22 if spec["escenas"][-1]["tipo"] == "bucle" else 1.6) if words[-1] else 0
     blocks = split_blocks(spec)
     chars = sum(len(b) for b in blocks)
     print(f"OK {len(spec['escenas'])} escenas · {nw} palabras · duración estimada ≈ {est:.0f} s" + ("" if 20 <= est <= 45 else "  ← FUERA de 20–45 s"))
@@ -708,7 +725,8 @@ def cmd_montar(ep):
     voice = A.expander(voice)
     voice *= A.db(-6) / (np.max(np.abs(voice)) + 1e-9)
     num = int(re.sub(r"\D", "", props["id"]) or 0)
-    gain = A.build_mix(voice, props["dur"], sfx_events(props), num, str(pub / "audio/mix.wav"))
+    loop = props["escenas"][-1]["tipo"] == "bucle"
+    gain = A.build_mix(voice, props["dur"], sfx_events(props), num, str(pub / "audio/mix.wav"), loop=loop)
     (ep / "entrega").mkdir(exist_ok=True)
     render(ep, props, video=True, cover=True)
     verif = verify(ep / "entrega/video_final.mp4")

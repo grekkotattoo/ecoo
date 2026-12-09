@@ -45,7 +45,11 @@ python3 $M/tools/make.py montar  EP02              # audio + vídeo + portada + 
   - Cada afirmación tiene que estar respaldada en `fuentes` (revistas revisadas por pares, sociedades de dermatología).
   - Los matices van en `notas_rigor`: estudios en ratones, valores orientativos, variabilidad.
   - Nada de consejo médico: «sigue las pautas de tu tatuador» y «consulta a un profesional».
-- **Escena final.** Siempre `cierre`, con la llamada a la acción. El botón y la foto salen de `grekko/motor/marca.json`.
+- **Final en bucle (obligatorio).** Las dos últimas escenas son siempre `cierre` + `bucle`:
+  - `cierre`: **solo** la llamada a seguir, de 4 a 10 palabras («[warmly] Sígueme para más ciencia de la tinta.»). Sin «pide tu cita» ni «descubre mi trabajo». El botón y la foto salen de `grekko/motor/marca.json`.
+  - `bucle`: una frase **sin punto final** que se completa con la 1.ª frase del vídeo. La imagen vuelve sola al primer fotograma, así que al repetirse no se nota el corte.
+  - Patrones: frase partida («[confidently] Así que la próxima vez que alguien te diga que» → «Tu piel se renueva…») o pregunta que vuelve al gancho («[curious] Y si ahora te pregunto…» → «¿Por qué…?»).
+  - La 1.ª frase del vídeo tiene que funcionar sola y también como continuación del `bucle`. Léelas seguidas en voz alta antes de presentar el guion.
 - **Titulares.** Una o dos líneas de ≤ 22 caracteres. `*palabra*` sale en dorado y `_palabra_` en cian.
 - **Fotos de trabajos reales.** Nunca se altera el tatuaje; `fondo_claro` solo oscurece la toalla o el papel. Pide confirmación del permiso del cliente.
 
@@ -56,4 +60,4 @@ python3 $M/tools/make.py montar  EP02              # audio + vídeo + portada + 
 - Errores típicos:
   - «coincidencia <85 %»: el TTS leyó otra cosa, normalmente números o siglas. Escríbelos en letra y regenera.
   - «en='x' no aparece»: el ancla tiene que ser una palabra de la `voz` de esa escena.
-- Para la ciudad, la reserva, la foto de cierre y el texto del botón, edita `grekko/motor/marca.json` (afecta a todos los vídeos).
+- Para la ciudad, la reserva, la foto de cierre y el texto del botón (ahora «SÍGUEME PARA MÁS»), edita `grekko/motor/marca.json` (afecta a todos los vídeos).

@@ -40,7 +40,7 @@ export const PielScene: React.FC<SceneProps> = ({ s, t, prev, all }) => {
       {s.pasos?.length ? (
         <Steps t={t} at={s.from} end={s.to} pasos={s.pasos} />
       ) : (
-        <Headline t={t} at={s.from} end={s.to} lines={s.titular ?? []} instant={s.from === 0} />
+        <Headline t={t} at={s.hlAt ?? s.from} ruleAt={s.from} end={s.to} lines={s.titular ?? []} instant={s.from === 0 && s.hlAt === undefined} />
       )}
       {capas.map((c, i) => {
         const [y0, y1] = span[c.capa] ?? [ySurf, yDej];
@@ -71,7 +71,7 @@ export const ListaScene: React.FC<SceneProps> = ({ s, t }) => {
   return (
     <>
       <Background t={t} />
-      <Headline t={t} at={s.from} end={s.to} lines={s.titular ?? []} />
+      <Headline t={t} at={s.hlAt ?? s.from} ruleAt={s.from} end={s.to} lines={s.titular ?? []} />
       {items.map((it, i) => {
         if (t < it.t) return null;
         const a = easeOut(clamp01((t - it.t) / 0.45));
@@ -157,7 +157,7 @@ export const ComparaScene: React.FC<SceneProps> = ({ s, t }) => {
   return (
     <>
       <Background t={t} />
-      <Headline t={t} at={s.from} end={s.to} lines={s.titular ?? []} />
+      <Headline t={t} at={s.hlAt ?? s.from} ruleAt={s.from} end={s.to} lines={s.titular ?? []} />
       {s.izq ? <Lado l={s.izq} x={50} t={t} end={s.to} tachado={tach} /> : null}
       {s.der ? <Lado l={s.der} x={580} t={t} end={s.to} tachado={0} /> : null}
       <div
@@ -197,7 +197,7 @@ export const DatoScene: React.FC<SceneProps> = ({ s, t }) => {
   return (
     <>
       <Background t={t} />
-      <Headline t={t} at={s.from} end={s.to} lines={s.titular ?? []} />
+      <Headline t={t} at={s.hlAt ?? s.from} ruleAt={s.from} end={s.to} lines={s.titular ?? []} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 600, display: "flex", justifyContent: "center", opacity: o }}>
         <div style={{ position: "relative", width: 220, height: 220 }}>
           {t >= at ? <div style={{ position: "absolute", inset: -40 * pulse, borderRadius: "50%", border: `4px solid ${C.gold}`, opacity: 1 - pulse }} /> : null}
@@ -241,7 +241,7 @@ export const LineaScene: React.FC<SceneProps> = ({ s, t }) => {
   return (
     <>
       <Background t={t} />
-      <Headline t={t} at={s.from} end={s.to} lines={s.titular ?? []} />
+      <Headline t={t} at={s.hlAt ?? s.from} ruleAt={s.from} end={s.to} lines={s.titular ?? []} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: o }}>
         <line x1={150} y1={yA} x2={150} y2={yB} stroke="rgba(255,255,255,0.18)" strokeWidth={8} strokeLinecap="round" />
         <line x1={150} y1={yA} x2={150} y2={reach} stroke={C.gold} strokeWidth={8} strokeLinecap="round" />
@@ -298,7 +298,7 @@ export const IconoScene: React.FC<SceneProps> = ({ s, t }) => {
   return (
     <>
       <Background t={t} tint={ringCol} />
-      <Headline t={t} at={s.from} end={s.to} lines={s.titular ?? []} />
+      <Headline t={t} at={s.hlAt ?? s.from} ruleAt={s.from} end={s.to} lines={s.titular ?? []} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: o }}>
         {[0, 1, 2].map((k) => {
           const p = (((t - at) / 1.6 + k / 3) % 1 + 1) % 1;
@@ -355,7 +355,7 @@ export const FotoScene: React.FC<SceneProps> = ({ s, t }) => {
         }}
       />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(4,8,24,0.78) 0%, rgba(4,8,24,0) 34%, rgba(4,8,24,0) 62%, rgba(4,8,24,0.82) 84%)" }} />
-      <Headline t={t} at={s.from} end={s.to} lines={s.titular ?? []} />
+      <Headline t={t} at={s.hlAt ?? s.from} ruleAt={s.from} end={s.to} lines={s.titular ?? []} />
       {(s.rotulos ?? []).map((r: { texto: string; punto: [number, number]; t: number; color?: string }, i: number) => {
         const [px, py] = map(r.punto[0], r.punto[1]);
         const lx = Math.max(200, Math.min(880, px + (px < 540 ? 240 : -240)));

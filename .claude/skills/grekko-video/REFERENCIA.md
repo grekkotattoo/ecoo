@@ -63,9 +63,15 @@ Duración: la marca la voz. Cada escena empieza en su primera palabra y las tran
 - `foco: [x, y]` (0–1) y `zoom: [1.15, 1.0]`.
 - `rotulos: [{"texto":"SOMBRA SUAVE","punto":[0.5,0.42],"en":"líneas","color":"cian"}]`.
 
-### `cierre` — anillo rúnico, foto, logo y botón (va siempre al final)
-- Sin campos usa la foto y el botón de `marca.json`.
+### `cierre` — anillo rúnico, foto, logo y botón «+ SÍGUEME» (penúltima escena)
+- `voz`: solo la llamada a seguir (4–10 palabras). La animación se acelera sola para caber, y al final el dedo «pulsa» el botón (el «+» pasa a «✓»).
+- Sin más campos usa la foto y el botón de `marca.json`.
 - Opcionales: `foto`, `foco`, `escala` (lado del recorte cuadrado / lado menor), `fondo_claro`, `boton`.
+
+### `bucle` — vuelta al inicio (última escena)
+- Solo `voz`: una frase sin punto final que enlaza con la 1.ª frase del vídeo.
+- Pinta la escena 1 y vuelve a animar su titular; el vídeo se corta 0,2 s después de la última palabra y el último fotograma coincide con el primero.
+- La música no se funde al final: su cola se superpone al arranque.
 
 ## Iconos
 aguja, maquina, bote, gota, sangre, sol, laser, crema, jabon, agua, reloj, calendario, escudo, check, cruz, alerta, celula, capas, lupa, corazon, euro, rayo, film, mano, brillo, fuego, copa, pastilla, ducha, venda, ojo, pregunta, idea, tiempo, piel
@@ -89,6 +95,7 @@ aguja, maquina, bote, gota, sangre, sol, laser, crema, jabon, agua, reloj, calen
 {"tipo":"linea","voz":"Primero plasma, luego descama y al mes está curado.","hitos":[{"cuando":"DÍAS 1–3","texto":"Plasma","icono":"gota","en":"plasma"},{"cuando":"MES 1","texto":"*Curado*","icono":"check","en":"mes"}]}
 {"tipo":"icono","voz":"Sigue siempre las pautas de tu tatuador.","icono":"film","variante":"alerta","texto":"PAUTAS DE *TU TATUADOR*"}
 {"tipo":"foto","foto":"fotos/lobo.jpg","foco":[0.55,0.42],"voz":"Líneas limpias que duran años.","titular":["TÉCNICA QUE","*DURA*"]}
-{"tipo":"cierre","voz":"[excited] Descubre mi trabajo en Grekko Tattoo."}
+{"tipo":"cierre","voz":"[warmly] Sígueme para más ciencia de la tinta."}
+{"tipo":"bucle","voz":"[confidently] Así que la próxima vez que alguien te diga que"}
 ```
-Ejemplo completo real: `grekko/episodios/EP01B-motor-tatuaje-permanece/guion.json`.
+Ejemplo completo real: `grekko/episodios/EP01B-motor-tatuaje-permanece/guion.json` (usa el final antiguo con cita; los nuevos terminan en `cierre` + `bucle`).

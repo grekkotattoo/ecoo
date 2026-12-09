@@ -5,7 +5,7 @@
     {
       "tipo": "piel",
       "plano": ["superficie", "dermis"],
-      "voz": "[curious] Frase gancho con pregunta…",
+      "voz": "[curious] Frase gancho con pregunta (también tiene que sonar bien como continuación del bucle)…",
       "titular": ["PREGUNTA", "*CLAVE*?"]
     },
     {
@@ -20,16 +20,20 @@
     },
     {
       "tipo": "cierre",
-      "voz": "[warmly] Frase de cierre. [excited] Descubre mi trabajo en Grekko Tattoo."
+      "voz": "[warmly] Sígueme para más ciencia de la tinta."
+    },
+    {
+      "tipo": "bucle",
+      "voz": "[confidently] Frase final sin punto que enlaza con la primera, por ejemplo: Así que la próxima vez que alguien te diga que"
     }
   ],
   "portada": { "titulo": ["PREGUNTA GANCHO", "*CLAVE*?"], "fondo": "piel" },
   "fuentes": ["Autor A, et al. Título. Revista. Año;vol(n):pp. doi:..."],
   "notas_rigor": "Matices: qué está demostrado, en qué modelo (humanos/ratones), qué es orientativo.",
   "redes": {
-    "instagram": "Gancho. Explicación en 1–2 frases con palabras clave. {reserva}.",
+    "instagram": "Gancho. Explicación en 1–2 frases con palabras clave. Sígueme para más ciencia de la tinta.",
     "hashtags_ig": ["#tatuajes{ciudad}"],
-    "tiktok": "Versión corta. {reserva}.",
+    "tiktok": "Versión corta. Sígueme para más.",
     "hashtags_tiktok": ["#tatuajes", "#aprendeentiktok", "#tatuajes{ciudad}"],
     "palabras_clave": ["palabra clave larga {ciudad}"],
     "alt": "Descripción de lo que se ve, para accesibilidad.",

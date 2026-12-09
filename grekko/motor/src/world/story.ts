@@ -84,6 +84,7 @@ const renewAt = (scenes: Scene[], t: number) => {
     c = [0];
     renewCache.set(scenes, c);
   }
+  if (t < 0) return speedAt(scenes, 0) * t; // el bucle pinta el arranque con t < 0
   const fi = Math.floor(t * 30);
   for (let i = c.length; i <= fi + 1; i++) c[i] = c[i - 1] + speedAt(scenes, (i - 1) / 30) / 30;
   return c[fi] + (c[fi + 1] - c[fi]) * (t * 30 - fi);

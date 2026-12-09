@@ -23,13 +23,20 @@ const VIEWS: Record<string, React.FC<SceneProps>> = {
 };
 const TR = 0.5; // duración de la mancha de tinta (s)
 
-const View: React.FC<{ s: Scene; t: number; all: Scene[]; i: number }> = ({ s, t, all, i }) => {
+const View: React.FC<{ s: Scene; t: number; all: Scene[]; i: number; dur: number }> = ({ s, t, all, i, dur }) => {
+  if (s.tipo === "bucle") {
+    // vuelve al arranque: pinta la escena 1 con t' = t − dur, de modo que el último fotograma enlaza con el primero
+    const s0 = { ...all[0], hlAt: s.from - dur };
+    const V0 = VIEWS[s0.tipo] ?? PielScene;
+    return <V0 s={s0} t={t - dur} prev={null} all={all} />;
+  }
   const V = VIEWS[s.tipo] ?? PielScene;
   const prev = s.cont && i > 0 ? all[i - 1] : null;
   return <V s={s} t={t} prev={prev} all={all} />;
 };
 
-export const captionY = (s: Scene) => (s.tipo === "cierre" ? 1640 : s.tipo === "piel" ? 1470 : 1500);
+const capY = (s: Scene) => (s.tipo === "cierre" ? 1640 : s.tipo === "piel" ? 1470 : 1500);
+export const captionY = (s: Scene, all: Scene[]) => capY(s.tipo === "bucle" ? all[0] : s);
 
 export const Episode: React.FC<Props> = (p) => {
   const t = useCurrentFrame() / FPS;
@@ -39,19 +46,19 @@ export const Episode: React.FC<Props> = (p) => {
   const s = all[i];
   const prevS = i > 0 ? all[i - 1] : null;
   const own = s.tipo === "cierre"; // el cierre trae su propia transición
-  const trDur = own ? 0.9 : TR;
+  const trDur = own ? 0.6 : TR;
   const inTr = !!prevS && !s.cont && t < s.from + trDur;
   const pTr = clamp01((t - s.from) / trDur);
   const cx = 540 + (random(`tx${i}`) - 0.5) * 420;
   const cy = 960 + (random(`ty${i}`) - 0.5) * 700;
   const clip = inTr && !own ? inkClip(pTr, cx, cy, i * 1.7) : undefined;
-  const kick = s.tipo === "cierre" ? 1 - clamp01((t - s.from) / 0.4) : 1;
+  const kick = s.tipo === "cierre" ? 1 - clamp01((t - s.from) / 0.4) : s.tipo === "bucle" ? clamp01((t - s.from) / 0.5) : 1;
   return (
     <AbsoluteFill style={{ background: C.night0 }}>
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
-      {inTr && prevS ? <View s={prevS} t={t} all={all} i={i - 1} /> : null}
+      {inTr && prevS ? <View s={prevS} t={t} all={all} i={i - 1} dur={p.dur} /> : null}
       <div style={{ position: "absolute", inset: 0, clipPath: clip, WebkitClipPath: clip }}>
-        <View s={s} t={t} all={all} i={i} />
+        <View s={s} t={t} all={all} i={i} dur={p.dur} />
       </div>
       {clip ? (
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
@@ -59,7 +66,7 @@ export const Episode: React.FC<Props> = (p) => {
         </svg>
       ) : null}
       <Kicker serie={p.serie} o={kick} />
-      <Captions t={t} bloques={p.bloques} y={captionY(s)} />
+      <Captions t={t} bloques={p.bloques} y={captionY(s, all)} />
     </AbsoluteFill>
   );
 };

@@ -137,7 +137,19 @@ def soft_tone(f, L, harm=(1.0, 0.22, 0.07), detune_cents=4):
     return out / 2
 
 
-def music(dur, prog_i=0, bpm=96):
+def music(dur, prog_i=0, bpm=96, loop=False):
+    """loop=True: sin fundido final; la cola se superpone al arranque para que el vídeo en bucle no tenga corte."""
+    if loop:
+        X = 1.2
+        N, NX = int(SR * dur), int(SR * X)
+        mu = _music(dur + X, prog_i, bpm, fade_out=False)
+        out = mu[:N].copy()
+        out[:NX] += mu[N:N + NX] * (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, NX)))
+        return out
+    return _music(dur, prog_i, bpm)
+
+
+def _music(dur, prog_i=0, bpm=96, fade_out=True):
     N = int(SR * dur)
     t = np.arange(N) / SR
     chords = PROGRESIONES[prog_i % len(PROGRESIONES)]
@@ -176,7 +188,8 @@ def music(dur, prog_i=0, bpm=96):
     arp *= np.clip((t - 2.0) / 3.0, 0, 1)
     mu = pad * db(-4) + sub * db(-16) + arp * db(-15)
     mu = mu + convolve(mu, reverb_ir(1.4, 3.2, 3000)) * 0.12
-    return mu * np.clip((dur - t) / 1.8, 0, 1) * np.clip(t / 0.4, 0, 1)
+    mu = mu * np.clip(t / 0.4, 0, 1)
+    return mu * np.clip((dur - t) / 1.8, 0, 1) if fade_out else mu
 
 
 # ---------------------------------------------------------------- SFX
@@ -250,12 +263,12 @@ SFX = {
 }
 
 
-def build_mix(voice, dur, events, prog_i, out_wav, out_voice=None):
+def build_mix(voice, dur, events, prog_i, out_wav, out_voice=None, loop=False):
     """voice: pista mono ya colocada (len = dur·SR). events: [(nombre, t, dB) | ("buzz", t, dB, d)]."""
     N = int(SR * dur)
     voice = voice[:N]
     t = np.arange(N) / SR
-    mu = music(dur, prog_i)
+    mu = music(dur, prog_i, loop=loop)
     sfx = np.zeros(N)
     for ev in events:
         name, at, g = ev[0], ev[1], ev[2]
