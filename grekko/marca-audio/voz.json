@@ -1,0 +1,9 @@
+{
+  "proveedor": "ElevenLabs",
+  "voice_id": "kGgZJkUJuKLeqefzX61D",
+  "nombre": "Thimsen – Castilian Spanish Spain",
+  "modelo": "eleven_v4",
+  "etiqueta_inicial": "[curioso, divulgativo, ritmo ágil]",
+  "idioma": "es-ES (castellano peninsular)",
+  "nota": "Misma voz, modelo y etiqueta en TODOS los vídeos de Grekko Tattoo. Una sola toma por guion (generations_count=1)."
+}
