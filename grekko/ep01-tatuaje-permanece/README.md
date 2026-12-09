@@ -13,4 +13,5 @@ npm run render                 # → out/video_final.mp4
 - `src/camera.ts` — cámara virtual (fotogramas clave) sobre la ilustración única
 - `src/world/` — ilustración anatómica (`SkinWorld.tsx`) y datos/estados de células y pigmento (`data.ts`)
 - `src/overlay/` — titulares, subtítulos, rótulos, pasos del ciclo y cierre (`CTA.tsx`)
+- `tools/grade_photo.py` — prepara la foto del trabajo real del cierre (public/img/)
 - `tools/words.json` — cortes por frase y tiempos por palabra (ElevenLabs Scribe) · `tools/anim_ref_words.json` — tiempos de diseño de la animación · `tools/build_audio.py` — mezcla, SRT y `src/timewarp.json`

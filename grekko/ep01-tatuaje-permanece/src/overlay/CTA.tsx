@@ -1,49 +1,70 @@
 /**
- * Cierre: el pigmento "sale" de la ilustración y se ordena en un diseño de tatuaje fineline/dotwork
- * original (mandala), seguido del logotipo GREKKO TATTOO y la llamada a la acción.
+ * Cierre: el pigmento "sale" de la ilustración y forma un anillo rúnico con un Vegvísir en trazo fino
+ * (el lenguaje del tatuaje real de Grekko). El dibujo se disuelve en la foto del trabajo real
+ * (public/img/grekko_lobo_vegvisir.jpg), enmarcada por el anillo. Después, logotipo y llamada a la acción.
  */
 import React from "react";
-import { random } from "remotion";
+import { Img, random, staticFile } from "remotion";
 import { C, FONT_DISPLAY, FONT_UI, SC } from "../theme";
 import { camAt, toScreen } from "../camera";
 import { clusters } from "../world/data";
 import { clamp01, easeInOut, easeOut, lerp } from "../lib/geo";
 
 const CX = 540;
-const CY = 760;
+const CY = 730;
 const F0 = SC.cta[0];
+const R_IN = 292; // borde interior del anillo rúnico = borde de la foto
+const R_OUT = 350;
+const R_DOTS = 372;
 
-const rosePath = (R: number, k: number, rot: number, pw = 0.9) => {
-  let d = "";
-  const n = 720;
-  for (let i = 0; i <= n; i++) {
-    const th = (i / n) * Math.PI * 2;
-    const r = R * Math.pow(Math.abs(Math.cos(k * th)), pw);
-    const x = CX + r * Math.cos(th + rot);
-    const y = CY + r * Math.sin(th + rot);
-    d += (i ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
-  }
-  return d;
-};
 const circ = (r: number) => `M${CX - r},${CY} a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 ${-2 * r},0`;
+const pl = (...p: [number, number][]) => p.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join("");
 
-const STROKES = [
-  { d: circ(250), w: 3, c: C.bone, at: 0 },
-  { d: rosePath(232, 4, 0), w: 3, c: C.bone, at: 4 },
-  { d: rosePath(150, 4, Math.PI / 8), w: 2.6, c: C.bone, at: 10 },
-  { d: circ(74), w: 3, c: C.gold, at: 14 },
-  { d: circ(318), w: 1.6, c: "rgba(245,239,228,0.45)", at: 6 },
+// Futhark antiguo (24 runas) como trazos en una caja 0.6 x 1 (y hacia abajo)
+const RUNES: string[][] = [
+  [pl([0, 0], [0, 1]), pl([0, 0.35], [0.5, 0.05]), pl([0, 0.6], [0.5, 0.3])],
+  [pl([0, 1], [0, 0], [0.5, 0.3], [0.5, 1])],
+  [pl([0, 0], [0, 1]), pl([0, 0.25], [0.4, 0.5], [0, 0.75])],
+  [pl([0, 0], [0, 1]), pl([0, 0.05], [0.45, 0.3]), pl([0, 0.35], [0.45, 0.6])],
+  [pl([0, 1], [0, 0], [0.45, 0.25], [0, 0.5], [0.45, 1])],
+  [pl([0.45, 0.2], [0, 0.5], [0.45, 0.8])],
+  [pl([0, 0], [0.6, 1]), pl([0.6, 0], [0, 1])],
+  [pl([0, 1], [0, 0], [0.4, 0.2], [0, 0.4])],
+  [pl([0, 0], [0, 1]), pl([0.5, 0], [0.5, 1]), pl([0, 0.3], [0.5, 0.6])],
+  [pl([0.25, 0], [0.25, 1]), pl([0, 0.35], [0.5, 0.6])],
+  [pl([0.25, 0], [0.25, 1])],
+  [pl([0.2, 0.05], [0, 0.25], [0.2, 0.45]), pl([0.35, 0.55], [0.55, 0.75], [0.35, 0.95])],
+  [pl([0.5, 0.2], [0.25, 0], [0.25, 1], [0, 0.8])],
+  [pl([0.45, 0.05], [0.45, 0.25], [0, 0], [0, 1], [0.45, 0.75], [0.45, 0.95])],
+  [pl([0.3, 0], [0.3, 1]), pl([0, 0.1], [0.3, 0.45], [0.6, 0.1])],
+  [pl([0.45, 0], [0, 0.35], [0.45, 0.65], [0, 1])],
+  [pl([0.3, 0], [0.3, 1]), pl([0, 0.3], [0.3, 0], [0.6, 0.3])],
+  [pl([0, 0], [0, 1], [0.45, 0.75], [0, 0.5], [0.45, 0.25], [0, 0])],
+  [pl([0, 1], [0, 0], [0.3, 0.3], [0.6, 0], [0.6, 1])],
+  [pl([0, 1], [0, 0], [0.6, 0.4]), pl([0.6, 1], [0.6, 0], [0, 0.4])],
+  [pl([0, 1], [0, 0], [0.45, 0.3])],
+  [pl([0.3, 0.2], [0.6, 0.5], [0.3, 0.8], [0, 0.5], [0.3, 0.2])],
+  [pl([0, 0], [0, 1], [0.6, 0], [0.6, 1], [0, 0])],
+  [pl([0.05, 1], [0.55, 0.45], [0.3, 0.15], [0.05, 0.45], [0.55, 1])],
 ];
-const AXIS = `M${CX},${CY - 470} L${CX},${CY - 340} M${CX},${CY + 340} L${CX},${CY + 400}`;
-const DIAMONDS: [number, number, number][] = [
-  [CX, CY - 470, 13],
-  [CX, CY - 340, 9],
-  [CX, CY + 340, 9],
-  [CX + 340, CY, 9],
-  [CX - 340, CY, 9],
+const RUNE_H = 42;
+const RUNE_R = (R_IN + R_OUT) / 2;
+
+// Vegvísir: 8 brazos con remates distintos (coordenadas locales, brazo hacia arriba, centro en 0,0)
+const V0 = 26;
+const V1 = 206;
+const TIPS: string[] = [
+  pl([-26, -198], [26, -198]) + pl([-26, -198], [-26, -220]) + pl([26, -198], [26, -220]) + pl([-14, -150], [14, -150]),
+  pl([-17, -150], [17, -150]) + pl([-13, -174], [13, -174]) + pl([-9, -198], [9, -198]) + pl([-12, -222], [0, -208], [12, -222]),
+  `M0,-208 a11,11 0 1,0 0.1,0` + pl([-18, -145], [-18, -160], [18, -160], [18, -145]),
+  pl([-22, -210], [0, -172], [22, -210]) + pl([-14, -130], [14, -130]),
+  pl([-22, -190], [22, -190]) + pl([-22, -190], [-22, -212]) + pl([22, -190], [22, -212]) + pl([-15, -136], [-15, -150], [15, -150], [15, -136]),
+  pl([-16, -172], [0, -192], [16, -172]) + pl([-16, -198], [0, -218], [16, -198]),
+  pl([-20, -184], [-20, -200], [20, -200], [20, -184]) + pl([-14, -150], [-14, -165], [14, -165], [14, -150]),
+  pl([-18, -176], [0, -150], [18, -176]) + pl([-18, -212], [0, -186], [18, -212]),
 ];
 
-// partículas de pigmento → puntos del anillo dotwork
+// partículas de pigmento → puntos del anillo exterior
 const RING_N = 60;
 const START = (() => {
   const cam = camAt(F0);
@@ -53,15 +74,27 @@ const START = (() => {
   return Array.from({ length: RING_N }, (_, i) => vis[Math.floor(random(`cta${i}`) * vis.length)] ?? [540, 1200]);
 })();
 
+const AXIS = `M${CX},${CY - 480} L${CX},${CY - 396} M${CX},${CY + 396} L${CX},${CY + 436}`;
+const DIAMONDS: [number, number, number][] = [
+  [CX, CY - 480, 13],
+  [CX, CY - 396, 9],
+  [CX, CY + 396, 9],
+  [CX + 396, CY, 9],
+  [CX - 396, CY, 9],
+];
+
 export const CTA: React.FC<{ frame: number }> = ({ frame }) => {
   if (frame < F0 - 2) return null;
   const f = frame - F0;
   const wipe = easeInOut(clamp01(f / 20));
-  const draw = (at: number) => easeOut(clamp01((f - 22 - at) / 30));
-  const logo = easeOut(clamp01((f - 48) / 16));
-  const tag = easeOut(clamp01((f - 62) / 14));
-  const breathe = 1 + 0.012 * Math.sin(f / 9);
-  const spin = f * 0.08;
+  const prog = (a: number, d: number) => easeOut(clamp01((f - a) / d));
+  const reveal = easeInOut(clamp01((f - 44) / 20)); // la foto aparece desde el centro
+  const lineFade = 1 - easeInOut(clamp01((f - 48) / 14)); // el Vegvísir dibujado cede el sitio a la foto
+  const logo = prog(50, 16);
+  const tag = prog(62, 14);
+  const spin = f * 0.06;
+  const zoom = 1.12 - 0.1 * easeOut(clamp01((f - 44) / 70));
+  const mask = `radial-gradient(circle, #000 ${reveal * 78}%, transparent ${reveal * 78 + 22}%)`;
 
   return (
     <div style={{ position: "absolute", inset: 0 }}>
@@ -74,45 +107,91 @@ export const CTA: React.FC<{ frame: number }> = ({ frame }) => {
           </radialGradient>
         </defs>
         <circle cx={540} cy={1150} r={1500 * wipe} fill="url(#ctaBg)" />
-        <g transform={`rotate(${spin} ${CX} ${CY}) translate(${CX} ${CY}) scale(${breathe}) translate(${-CX} ${-CY})`}>
-          {STROKES.map((s, i) => (
-            <path key={i} d={s.d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw(s.at)} stroke={s.c} strokeWidth={s.w} fill="none" strokeLinecap="round" />
-          ))}
-          <circle cx={CX} cy={CY} r={20 * draw(16)} fill={C.gold} />
-          {/* puntillismo interior */}
-          {Array.from({ length: 24 }, (_, i) => {
-            const a = (i / 24) * Math.PI * 2;
-            return <circle key={i} cx={CX + Math.cos(a) * 196} cy={CY + Math.sin(a) * 196} r={3.2} fill={C.bone} opacity={draw(12 + i * 0.4)} />;
+      </svg>
+
+      {/* trabajo real de Grekko (se monta desde el inicio del cierre para que esté cargado al revelarse) */}
+      <div
+        style={{
+          position: "absolute",
+          left: CX - R_IN,
+          top: CY - R_IN,
+          width: 2 * R_IN,
+          height: 2 * R_IN,
+          borderRadius: "50%",
+          overflow: "hidden",
+          opacity: reveal > 0 ? 1 : 0,
+          WebkitMaskImage: mask,
+          maskImage: mask,
+        }}
+      >
+        <Img
+          src={staticFile("img/grekko_lobo_vegvisir.jpg")}
+          style={{ width: "100%", height: "100%", transform: `scale(${zoom})`, filter: "brightness(1.1) contrast(1.08)" }}
+        />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle, transparent 58%, rgba(8,17,39,0.45) 100%)" }} />
+      </div>
+
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {/* anillo rúnico (gira muy despacio) */}
+        <g transform={`rotate(${spin} ${CX} ${CY})`}>
+          <path d={circ(R_OUT)} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - prog(14, 26)} stroke={C.bone} strokeWidth={3} fill="none" />
+          <path d={circ(R_IN)} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - prog(18, 24)} stroke={C.gold} strokeWidth={3} fill="none" />
+          {RUNES.map((paths, i) => {
+            const a = (i / RUNES.length) * Math.PI * 2 - Math.PI / 2;
+            const x = CX + Math.cos(a) * RUNE_R;
+            const y = CY + Math.sin(a) * RUNE_R;
+            const p = prog(20 + i, 8);
+            return (
+              <g key={i} transform={`translate(${x} ${y}) rotate(${(a * 180) / Math.PI + 90}) scale(${RUNE_H}) translate(-0.3 -0.5)`} opacity={p > 0 ? 1 : 0}>
+                {paths.map((d, k) => (
+                  <path key={k} d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke={C.bone} strokeWidth={3.4 / RUNE_H} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                ))}
+              </g>
+            );
           })}
           {/* anillo de puntos formado por el pigmento que llega */}
           {START.map(([sx, sy], i) => {
             const a = (i / RING_N) * Math.PI * 2 - Math.PI / 2;
-            const tx = CX + Math.cos(a) * 284;
-            const ty = CY + Math.sin(a) * 284;
+            const tx = CX + Math.cos(a) * R_DOTS;
+            const ty = CY + Math.sin(a) * R_DOTS;
             const p = easeInOut(clamp01((f - 4 - (i % 15) * 1.1) / 26));
-            // trayectoria curva (sale hacia arriba, luego se asienta)
             const mx = lerp(sx, tx, 0.5) + (random(`cm${i}`) - 0.5) * 300;
             const my = Math.min(sy, ty) - 180;
             const x = (1 - p) * (1 - p) * sx + 2 * (1 - p) * p * mx + p * p * tx;
             const y = (1 - p) * (1 - p) * sy + 2 * (1 - p) * p * my + p * p * ty;
-            // compensar el giro del grupo durante el vuelo
-            const back = -spin * (1 - p) * (Math.PI / 180);
+            const back = -spin * (1 - p) * (Math.PI / 180); // compensa el giro durante el vuelo
             const rx = CX + (x - CX) * Math.cos(back) - (y - CY) * Math.sin(back);
             const ry = CY + (x - CX) * Math.sin(back) + (y - CY) * Math.cos(back);
-            return <circle key={i} cx={rx} cy={ry} r={lerp(5.5, 5, p)} fill={p > 0.95 ? C.bone : C.ink} stroke={p > 0.5 ? C.bone : "none"} strokeWidth={1.2} />;
+            return <circle key={i} cx={rx} cy={ry} r={lerp(5.5, 4.6, p)} fill={p > 0.95 ? C.bone : C.ink} stroke={p > 0.5 ? C.bone : "none"} strokeWidth={1.2} />;
           })}
         </g>
-        <path d={AXIS} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw(18)} stroke={C.bone} strokeWidth={3} fill="none" strokeLinecap="round" />
-        {DIAMONDS.map(([x, y, r], i) => {
-            const a = draw(20 + i * 2);
-            return <path key={i} d={`M${x},${y - r} L${x + r * 0.7},${y} L${x},${y + r} L${x - r * 0.7},${y} Z`} fill={C.gold} opacity={a} />;
+
+        {/* Vegvísir en trazo fino: se dibuja y luego se funde con la foto */}
+        <g transform={`translate(${CX} ${CY}) scale(${R_IN / 236})`} opacity={lineFade}>
+          <circle r={V0 * prog(16, 10)} fill="none" stroke={C.gold} strokeWidth={4} />
+          <circle r={7 * prog(18, 8)} fill={C.gold} />
+          {TIPS.map((tip, i) => {
+            const p = prog(20 + i * 1.5, 14);
+            const q = prog(30 + i * 1.5, 12);
+            return (
+              <g key={i} transform={`rotate(${i * 45})`}>
+                <path d={pl([0, -V0], [0, -V1])} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke={C.bone} strokeWidth={4} fill="none" strokeLinecap="round" />
+                <path d={tip} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - q} stroke={C.bone} strokeWidth={3.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            );
           })}
+        </g>
+
+        <path d={AXIS} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - prog(36, 30)} stroke={C.bone} strokeWidth={3} fill="none" strokeLinecap="round" />
+        {DIAMONDS.map(([x, y, r], i) => (
+          <path key={i} d={`M${x},${y - r} L${x + r * 0.7},${y} L${x},${y + r} L${x - r * 0.7},${y} Z`} fill={C.gold} opacity={prog(40 + i * 2, 30)} />
+        ))}
       </svg>
 
       <div
         style={{
           position: "absolute",
-          top: 1180,
+          top: 1200,
           left: 0,
           right: 0,
           textAlign: "center",
@@ -126,7 +205,7 @@ export const CTA: React.FC<{ frame: number }> = ({ frame }) => {
       <div
         style={{
           position: "absolute",
-          top: 1440,
+          top: 1452,
           left: 0,
           right: 0,
           display: "flex",

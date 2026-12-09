@@ -57,8 +57,12 @@ Referencias (citadas de memoria: verificar DOI/páginas antes de publicarlas en 
 - Tipografías: Anton (OFL 1.1, de la biblioteca del estudio) e Inter (OFL 1.1).
 - No existía en el repositorio un episodio de cicatrización: se reutilizaron la versión de Remotion (4.0.547),
   las utilidades de animación (legacy/tattoo-rocket) y la fuente Anton de library/fonts.
-- El diseño del cierre (mandala fineline/dotwork) es un placeholder original: sustituible por un diseño real
-  de Grekko en src/overlay/CTA.tsx.
+- Cierre: foto de un trabajo real de Grekko (lobo realista en negro y gris con Vegvísir y anillo rúnico),
+  aportada por el artista. Es la única fotografía del vídeo, y es intencionada: el brief excluye fotos en la
+  explicación anatómica, y la llamada «Descubre mi trabajo» gana mucho con una prueba real. Tratamiento
+  (tools/grade_photo.py): recorte circular y oscurecimiento solo del fondo (toalla) hacia el azul noche.
+  Piel y tinta intactas. El anillo rúnico y el Vegvísir animados son un dibujo propio inspirado en la pieza
+  (símbolos tradicionales de dominio público), no un calco.
 
 4) VERIFICACIÓN TÉCNICA (sobre entrega/video_final.mp4)
 - 1080x1920, 30/1 fps, 900 fotogramas, 30,0 s, H.264 yuv420p, AAC 48 kHz estéreo 320 kbps.
