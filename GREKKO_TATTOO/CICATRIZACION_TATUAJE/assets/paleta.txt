@@ -1,0 +1,11 @@
+PALETA — Cicatrización (de proyecto_remotion/src/theme.ts)
+Fondo azul noche        #050a16 → #0a1630
+Epidermis               #f6d3b3 → #e4a982 (estrato córneo #fde8d3)
+Dermis                  #d48d6d → #bd6b54 → #a65844
+Hipodermis              #f3d79f
+Pigmento                #15182a / #272b4d
+Inflamación             #ff4f4f (opacidad moderada)
+Regeneración            #a6f3dc / #fff3db
+Acento texto / marca    #ffc45c
+Fases (chips)           #8fd3ff · #ff6b6b · #ffb547 · #8ee8c1 · #bfe3ff · #b9a2ff
+Tipografía              Inter (OFL) — Black/ExtraBold/Bold/SemiBold/Medium

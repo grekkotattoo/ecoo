@@ -1,0 +1,33 @@
+FUENTES Y NOTAS DE RIGOR — GREKKO TATTOO · Cicatrización del tatuaje
+
+FUENTES CONSULTADAS (búsqueda web del 09/12/2026; se leyeron resúmenes y fragmentos de estas páginas, no los artículos completos)
+ 1. Cleveland Clinic — Tattoo aftercare: https://health.clevelandclinic.org/tattoo-aftercare
+    · La capa superior suele curar en semanas; las capas profundas pueden necesitar varios meses más.
+    · Tras unas tres semanas las costras y la descamación suelen remitir; los plazos varían.
+ 2. Healthline — How long does a tattoo take to heal: https://www.healthline.com/health/how-long-does-a-tattoo-take-to-heal
+    · La piel externa suele curar en 2–3 semanas; la recuperación completa puede tardar hasta 6 meses o más.
+ 3. American Academy of Dermatology — Tattoo skin reactions: https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions
+    · Picor, descamación y pequeñas costras pueden formar parte de la curación normal.
+ 4. WebMD — Taking care of your tattoo: https://www.webmd.com/skin-problems-and-treatments/taking-care-of-your-tattoo
+    · No arrancar, rascar ni pelar el tatuaje.
+ 5. Cleveland Clinic — What to expect when you get a tattoo: https://health.clevelandclinic.org/what-to-expect-when-you-get-a-tattoo
+
+CÓMO SE HA APLICADO LA PRUDENCIA
+ · Todos los plazos van con «puede», «suele» o «incluso hasta»; ninguno se presenta como fijo ni universal.
+ · Nota en pantalla durante todo el vídeo: «PLAZOS ORIENTATIVOS · VARÍAN EN CADA PERSONA».
+ · Se diferencia la cicatrización superficial (2–4 semanas) de la recuperación profunda (meses).
+ · Los seis meses se presentan como un máximo posible («incluso hasta seis»), no como una obligación.
+ · El pigmento se representa siempre en la dermis, nunca en la epidermis.
+ · La «reorganización del colágeno» es una representación simplificada de la remodelación del tejido en la cicatrización.
+   Es un concepto general de la reparación de heridas, no una medición específica de tatuajes.
+ · No se dan cifras, porcentajes ni tratamientos. No se habla de infecciones ni se prometen resultados.
+ · Única recomendación: «no rasques», respaldada por las fuentes 3 y 4.
+ · «Miles de pequeñas punciones»: las máquinas de tatuar pinchan muchas veces por segundo, así que la expresión es prudente.
+   No se ha verificado una cifra exacta y por eso no se da ninguna.
+
+RECURSOS Y LICENCIAS
+ · Voz: ElevenLabs (voz de biblioteca «Diego León – Calm & Educational», eleven_multilingual_v2), generada con la cuenta del usuario.
+   Coste aproximado: ~1.000 créditos en total (7 tomas largas + 6 tomas cortas).
+ · Música y efectos: sintetizados desde cero en audio/build/build_audio.py (numpy + FFmpeg). Son originales y sin derechos de terceros.
+ · Tipografía: Inter (SIL Open Font License 1.1).
+ · Ilustración y animación: SVG procedural original, programado en proyecto_remotion/src.

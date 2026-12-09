@@ -1,0 +1,17 @@
+{
+  "name": "grekko-cicatrizacion-tatuaje",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GREKKO TATTOO — ¿Qué le pasa a tu piel después de hacerte un tatuaje? (Remotion 4, 1080x1920, 30 fps, 30 s)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Cicatrizacion out/video.mp4 --codec h264 --crf 18 --audio-codec aac --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": { "@types/react": "18.3.12", "typescript": "5.6.3" }
+}
