@@ -125,10 +125,25 @@ export const Captions: React.FC<{ t: number; bloques: Word[][]; y: number }> = (
           const on = t >= w.s - 0.03;
           const cur = on && t < w.e + 0.08;
           return (
-            <span key={i} style={{ color: cur ? C.gold : on ? C.white : "rgba(255,255,255,0.55)" }}>
-              {w.w}
+            <React.Fragment key={i}>
+              {w.k ? (
+                <span
+                  style={{
+                    color: on ? "#06101f" : "rgba(255,255,255,0.55)",
+                    background: on ? C.gold : "transparent",
+                    borderRadius: 10,
+                    padding: "0 10px",
+                    boxDecorationBreak: "clone",
+                    WebkitBoxDecorationBreak: "clone",
+                  }}
+                >
+                  {w.w}
+                </span>
+              ) : (
+                <span style={{ color: cur ? C.gold : on ? C.white : "rgba(255,255,255,0.55)" }}>{w.w}</span>
+              )}
               {i < b.length - 1 ? " " : ""}
-            </span>
+            </React.Fragment>
           );
         })}
       </div>
@@ -230,7 +245,8 @@ export const Steps: React.FC<{ t: number; at: number; end: number; pasos: { text
   pasos.forEach((p, i) => {
     if (t >= p.t) active = i;
   });
-  const fs = pasos.length > 3 ? 44 : 60;
+  const chars = pasos.reduce((n, p) => n + p.texto.length, 0);
+  const fs = pasos.length > 3 || chars > 20 ? 46 : 60;
   return (
     <div style={{ position: "absolute", top, left: 20, right: 20, display: "flex", justifyContent: "center", alignItems: "center", gap: 12, opacity: o, flexWrap: "wrap" }}>
       {pasos.map((p, i) => {

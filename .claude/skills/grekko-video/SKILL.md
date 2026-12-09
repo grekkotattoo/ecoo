@@ -50,6 +50,7 @@ python3 $M/tools/make.py montar  EP02              # audio + vídeo + portada + 
   - `bucle`: una frase **sin punto final** que se completa con la 1.ª frase del vídeo. La imagen vuelve sola al primer fotograma, así que al repetirse no se nota el corte.
   - Patrones: frase partida («[confidently] Así que la próxima vez que alguien te diga que» → «Tu piel se renueva…») o pregunta que vuelve al gancho («[curious] Y si ahora te pregunto…» → «¿Por qué…?»).
   - La 1.ª frase del vídeo tiene que funcionar sola y también como continuación del `bucle`. Léelas seguidas en voz alta antes de presentar el guion.
+- **Mundo visual.** Ciencia de la piel (tinta, células, curación, láser) → escenas `piel`. Diseño del tatuaje (espacio negativo, contraste, composición) → escenas `tatuaje`. Si la narración del usuario trae otro cierre (p. ej. «pide tu cita»), sustitúyelo por `cierre` + `bucle` y avísale.
 - **Titulares.** Una o dos líneas de ≤ 22 caracteres. `*palabra*` sale en dorado y `_palabra_` en cian.
 - **Fotos de trabajos reales.** Nunca se altera el tatuaje; `fondo_claro` solo oscurece la toalla o el papel. Pide confirmación del permiso del cliente.
 

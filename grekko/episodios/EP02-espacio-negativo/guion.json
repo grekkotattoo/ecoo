@@ -1,0 +1,74 @@
+{
+  "id": "EP02",
+  "titulo": "A veces, lo más importante de un tatuaje es lo que no tatúas",
+  "claves": ["tinta", "negativos", "contraste", "respirar"],
+  "escenas": [
+    {
+      "tipo": "tatuaje",
+      "accion": "saturado",
+      "voz": "[curious] ¿Sabes qué puede hacer que un tatuaje se vea mucho mejor… [intrigued] sin añadir ni una sola gota de tinta?",
+      "titular": ["¿Y SI QUITAMOS", "*TINTA*?"],
+      "titular_en": "mejor",
+      "camara": [
+        { "plano": "petalos" },
+        { "plano": "hojas", "en": "mejor", "mov": 1.5, "golpe": true },
+        { "plano": "general", "en": "gota" }
+      ]
+    },
+    {
+      "tipo": "tatuaje",
+      "accion": "revelar",
+      "duracion": 3.4,
+      "voz": "[excited] ¡Dejar espacios sin tatuar!",
+      "titular": ["DEJAR PIEL", "*SIN TINTA*"],
+      "camara": [{ "plano": "medio", "en": "tatuar" }]
+    },
+    {
+      "tipo": "tatuaje",
+      "voz": "[explaining] Se llaman espacios negativos.",
+      "titular": ["ESPACIO", "*NEGATIVO*"],
+      "camara": [{ "plano": "flor", "en": "negativos" }]
+    },
+    {
+      "tipo": "tatuaje",
+      "voz": "[explaining] Y sirven para separar formas, crear contraste y hacer que cada detalle destaque.",
+      "pasos": [
+        { "texto": "SEPARAR", "efecto": "separar", "en": "separar" },
+        { "texto": "CONTRASTAR", "efecto": "contrastar", "en": "contraste" },
+        { "texto": "DESTACAR", "efecto": "profundidad", "en": "detalle" }
+      ]
+    },
+    {
+      "tipo": "tatuaje",
+      "accion": "comparar",
+      "en": "nada",
+      "voz": "[confidently] Porque si todo compite por llamar la atención, nada destaca.",
+      "titular": ["NO TODO TIENE QUE", "LLEVAR *TINTA*"],
+      "titular_en": "nada"
+    },
+    {
+      "tipo": "tatuaje",
+      "accion": "girar",
+      "voz": "[warmly] Un buen tatuaje no consiste en rellenar piel… [confidently] consiste en saber dónde dejarla respirar.",
+      "titular": ["DEJAR PIEL TAMBIÉN", "ES *DISEÑAR*"]
+    },
+    { "tipo": "cierre", "voz": "[warmly] Sígueme para más secretos de la tinta." },
+    { "tipo": "bucle", "voz": "[confidently] Así que la próxima vez que alguien te pregunte" }
+  ],
+  "portada": { "titulo": ["EL PODER DE LO", "QUE *NO* TATÚAS"], "fondo": "tatuaje" },
+  "fuentes": [
+    "Rubin E. Synsoplevede Figurer. Copenhague: Gyldendal; 1915 (organización figura-fondo).",
+    "Wagemans J, Elder JH, Kubovy M, et al. A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure-ground organization. Psychol Bull. 2012;138(6):1172-1217. doi:10.1037/a0029333",
+    "Arnheim R. Art and Visual Perception: A Psychology of the Creative Eye. University of California Press; 1954 (ed. revisada 1974)."
+  ],
+  "notas_rigor": "El espacio negativo es una decisión de diseño, no una regla: no hay una cantidad universal y depende del diseño, el tamaño, la zona del cuerpo y el estilo. Los estilos muy rellenos (blackout, fondos del japonés tradicional) pueden ser excelentes. No se afirma que el espacio negativo garantice un mejor envejecimiento del tatuaje. Base perceptiva: organización figura-fondo y contraste de luminancia (Gestalt). Cambio sobre el guion original: «si lo llenas absolutamente todo, nada destaca» pasa a «si todo compite por llamar la atención, nada destaca», porque un tatuaje lleno puede funcionar si tiene jerarquía. El diseño del vídeo es una ilustración original creada para el episodio, no un trabajo real.",
+  "redes": {
+    "instagram": "A veces lo más importante de un tatuaje es lo que no tatúas. El espacio negativo (la piel que dejas sin tinta dentro del diseño) separa formas, da contraste y ordena lo que se ve primero. No es una regla: es una decisión de diseño. Sígueme para más secretos de la tinta. {reserva}.",
+    "hashtags_ig": ["#espacionegativo", "#blackworktattoo", "#diseñodetatuajes", "#tatuajes{ciudad}"],
+    "tiktok": "¿Y si quitamos tinta? La piel que dejas libre también diseña. Sígueme para más.",
+    "hashtags_tiktok": ["#tatuajes", "#espacionegativo", "#aprendeentiktok", "#tatuajes{ciudad}"],
+    "palabras_clave": ["espacio negativo en tatuajes", "tatuaje blackwork {ciudad}", "diseño de tatuaje con piel libre", "tatuador blackwork {ciudad}"],
+    "alt": "Animación de un antebrazo ilustrado con un tatuaje blackwork original (luna, loto, hojas y colgante) que pasa de saturado a equilibrado al dejar zonas de piel sin tinta. Es una ilustración, no un trabajo real.",
+    "comentario_fijado": "No hay una cantidad «correcta» de espacio negativo: depende del diseño, el tamaño, la zona y el estilo. ¿Te va más lo saturado o lo que respira?"
+  }
+}

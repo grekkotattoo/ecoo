@@ -8,6 +8,7 @@ import { blob, clamp01 } from "./lib/geo";
 import { Captions, inkClip, Kicker } from "./ui/ui";
 import { ComparaScene, DatoScene, FotoScene, IconoScene, LineaScene, ListaScene, PielScene, SceneProps } from "./scenes/scenes";
 import { Cierre } from "./scenes/Cierre";
+import { TatuajeScene } from "./scenes/TatuajeScene";
 
 loadFonts();
 
@@ -20,13 +21,15 @@ const VIEWS: Record<string, React.FC<SceneProps>> = {
   icono: IconoScene,
   foto: FotoScene,
   cierre: Cierre,
+  tatuaje: TatuajeScene,
 };
 const TR = 0.5; // duración de la mancha de tinta (s)
 
 const View: React.FC<{ s: Scene; t: number; all: Scene[]; i: number; dur: number }> = ({ s, t, all, i, dur }) => {
   if (s.tipo === "bucle") {
     // vuelve al arranque: pinta la escena 1 con t' = t − dur, de modo que el último fotograma enlaza con el primero
-    const s0 = { ...all[0], hlAt: s.from - dur };
+    // si el titular de la escena 1 entra más tarde (titular_en), al final del bucle no debe verse
+    const s0 = { ...all[0], hlAt: all[0].tTit !== undefined ? undefined : s.from - dur };
     const V0 = VIEWS[s0.tipo] ?? PielScene;
     return <V0 s={s0} t={t - dur} prev={null} all={all} />;
   }

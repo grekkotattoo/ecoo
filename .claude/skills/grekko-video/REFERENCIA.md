@@ -1,6 +1,6 @@
 # guion.json — vocabulario cerrado
 
-Raíz: `id`, `titulo`, `escenas[]`, `portada`, `fuentes[]`, `notas_rigor`, `redes`. Opcional: `serie` (por defecto, la de marca.json).
+Raíz: `id`, `titulo`, `escenas[]`, `portada`, `fuentes[]`, `notas_rigor`, `redes`. Opcional: `serie` (por defecto, la de marca.json) y `claves` (palabras que se resaltan en los subtítulos; vale el comienzo de la palabra).
 
 **Campos comunes a todas las escenas**
 - `tipo` (obligatorio).
@@ -67,6 +67,15 @@ Duración: la marca la voz. Cada escena empieza en su primera palabra y las tran
 - `voz`: solo la llamada a seguir (4–10 palabras). La animación se acelera sola para caber, y al final el dedo «pulsa» el botón (el «+» pasa a «✓»).
 - Sin más campos usa la foto y el botón de `marca.json`.
 - Opcionales: `foto`, `foco`, `escala` (lado del recorte cuadrado / lado menor), `fondo_claro`, `boton`.
+
+### `tatuaje` — antebrazo con un diseño blackwork original (saturado ↔ equilibrado)
+Para temas de diseño (espacio negativo, contraste, composición, legibilidad). Varias escenas `tatuaje` seguidas comparten cámara y estado, sin transición.
+- `accion`: `saturado` (estado inicial), `revelar` (focos de luz descubren piel; `duracion` en s, por defecto 2,8; `en` = arranque), `equilibrado`, `comparar` (dos brazos, saturado | equilibrado; `en` = palabra del barrido lateral hacia el equilibrado), `girar` (giro lento + barrido de luz).
+- `camara`: `[{"plano":"petalos"},{"plano":"hojas","en":"mejor","mov":1.5,"golpe":true}]`. Planos: general, medio, flor, petalos, hojas, luna, colgante, union, negro, fondo, comparar. `golpe` = congelado con destello. `mov` = segundos del movimiento (por defecto 0,85).
+- `pasos`: `[{"texto":"SEPARAR","efecto":"separar","en":"separar"}]`. Efectos: `separar` (hojas y anillo dejan de tocarse), `contrastar` (piel limpia alrededor de la luna negra), `profundidad` (banda de piel entre loto y anillo). La cámara visita cada zona sola y las etiquetas salen arriba.
+- `titular_en`: palabra en la que entra el titular (por defecto, al inicio de la escena).
+- Portada `"fondo":"tatuaje"`: brazo partido saturado | equilibrado.
+- El diseño es una ilustración: dilo en `alt` y `notas_rigor` (nunca como trabajo real).
 
 ### `bucle` — vuelta al inicio (última escena)
 - Solo `voz`: una frase sin punto final que enlaza con la 1.ª frase del vídeo.

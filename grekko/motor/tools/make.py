@@ -29,7 +29,10 @@ FPS = 30
 V0 = 0.12  # la voz empieza aquí (s)
 SR = A.SR
 
-TIPOS = {"piel", "lista", "compara", "dato", "linea", "icono", "foto", "cierre", "bucle"}
+TIPOS = {"piel", "lista", "compara", "dato", "linea", "icono", "foto", "cierre", "bucle", "tatuaje"}
+T_ACCIONES = {"ninguna", "saturado", "revelar", "equilibrado", "comparar", "girar"}
+T_PLANOS = {"general", "medio", "flor", "petalos", "hojas", "luna", "colgante", "union", "negro", "fondo", "comparar"}
+T_EFECTOS = {"separar", "contrastar", "profundidad"}
 ACCIONES = {"ninguna", "renovar", "capturar", "ciclo", "aguja", "laser", "sol", "corrida", "curar"}
 PLANOS = {"superficie", "epidermis", "aguja", "corte", "dermis", "celulas", "macrofago", "profundo", "general"}
 OBJETIVOS = {"macrofago", "macrofago2", "fibroblasto", "tinta", "pigmento", "tinta_nueva", "aguja", "laser", "epidermis", "superficie", "dermis", "vaso", "hipodermis", "grasa", "halo"}
@@ -128,6 +131,19 @@ def validate(spec):
                 chk_en(p.get("en"), "paso")
             if s.get("accion") == "ciclo" and s.get("pasos") and len(s["pasos"]) != 3:
                 errs.append(f"{tag}: el ciclo necesita exactamente 3 pasos (captura, liberación, recaptura)")
+        if tipo == "tatuaje":
+            if s.get("accion", "ninguna") not in T_ACCIONES:
+                errs.append(f"{tag}: accion debe ser uno de {sorted(T_ACCIONES)}")
+            for w in s.get("camara", []) or []:
+                if w.get("plano") not in T_PLANOS:
+                    errs.append(f"{tag}: plano '{w.get('plano')}' no existe {sorted(T_PLANOS)}")
+                chk_en(w.get("en"), "camara")
+            for p in s.get("pasos", []) or []:
+                if p.get("efecto") not in T_EFECTOS:
+                    errs.append(f"{tag}: efecto '{p.get('efecto')}' no existe {sorted(T_EFECTOS)}")
+                chk_en(p.get("en"), "paso")
+            chk_en(s.get("en"), "accion")
+            chk_en(s.get("titular_en"), "titular")
         if tipo == "lista":
             its = s.get("items") or []
             if not 1 <= len(its) <= 5:
@@ -259,7 +275,7 @@ def compile_props(spec, words, ep, audio_rel):
         span = to - fr
         o = {k: v for k, v in s.items() if k not in ("voz", "en", "en2", "notas")}
         o.update({"from": round(fr, 3), "to": round(to, 3)})
-        o["cont"] = bool(i > 0 and s["tipo"] == "piel" and sc[i - 1]["tipo"] == "piel" and not s.get("corte"))
+        o["cont"] = bool(i > 0 and s["tipo"] in ("piel", "tatuaje") and sc[i - 1]["tipo"] == s["tipo"] and not s.get("corte"))
 
         def spread(k, m, a=0.5, b=1.0):
             step = max(0.35, (span - a - b) / max(1, m))
@@ -293,6 +309,25 @@ def compile_props(spec, words, ep, audio_rel):
             from PIL import Image
             o["iw"], o["ih"] = Image.open(resolve_img(ep, s["foto"])).size
             o["rotulos"] = [dict(r, t=anchor(i, r.get("en"), fr + 0.8 + 0.7 * k)) for k, r in enumerate(s.get("rotulos", []) or [])]
+        elif s["tipo"] == "tatuaje":
+            o.pop("titular_en", None)
+            if s.get("en"):
+                o["t"] = anchor(i, s["en"], fr + span * 0.5)
+            if s.get("titular_en"):
+                o["tTit"] = anchor(i, s["titular_en"], fr)
+            ps = s.get("pasos", []) or []
+            o["pasos"] = [dict(p, t=anchor(i, p.get("en"), spread(k, len(ps), 0.3, 0.9))) for k, p in enumerate(ps)]
+            cams = s.get("camara", []) or []
+            o["camara"] = []
+            for k, w in enumerate(cams):
+                dflt = fr if (i == 0 and k == 0) else fr + span * (k + 1) / (len(cams) + 1)
+                wp = {"plano": w["plano"], "t": anchor(i, w.get("en"), dflt)}
+                if i == 0 and k == 0 and not w.get("en"):
+                    wp["t"] = 0.0
+                for key in ("mov", "golpe"):
+                    if key in w:
+                        wp[key] = w[key]
+                o["camara"].append(wp)
         elif s["tipo"] == "cierre":
             conf = s if s.get("foto") else (MARCA.get("foto_cierre") or {})
             o["foto"] = prep_cierre(ep, conf["foto"], conf) if conf.get("foto") else None
@@ -317,6 +352,12 @@ def compile_props(spec, words, ep, audio_rel):
             else:
                 bloques.append(cur)
 
+    claves = [norm(c) for c in spec.get("claves", []) or []]
+    for b in bloques:
+        for x in b:
+            if any(norm(x["w"]).startswith(c) for c in claves if c):
+                x["k"] = True
+
     p = dict(spec.get("portada") or {})
     if not p.get("titulo"):
         p["titulo"] = sc[0].get("titular") or [spec.get("titulo", "")]
@@ -324,6 +365,8 @@ def compile_props(spec, words, ep, audio_rel):
     if p["fondo"] == "foto":
         p["foto"] = prep_cover(ep, p)
         p.setdefault("lupa", [860, 1160])
+    elif p["fondo"] == "tatuaje":
+        p["lupa"] = None
     else:
         p.setdefault("lupa", [540, 820])
         p.setdefault("etiqueta", "MACRÓFAGO CON TINTA")
@@ -533,7 +576,8 @@ def sfx_events(props):
         elif s["tipo"] == "bucle":
             ev.append(("whoosh_largo", fr - 0.25, -27))
         elif s.get("cont"):
-            ev.append(("whoosh_suave", fr - 0.1, -30))
+            if s["tipo"] != "tatuaje":
+                ev.append(("whoosh_suave", fr - 0.1, -30))
         else:
             ev.append(("whoosh", fr - 0.15, -27))
         for key in ("items", "hitos", "capas", "pasos"):
@@ -553,6 +597,22 @@ def sfx_events(props):
             if s.get("t2"):
                 ev.append(("tick", s["t2"], -31))
         a = s.get("accion")
+        if s["tipo"] == "tatuaje":
+            for k, w in enumerate(s.get("camara") or []):
+                if w.get("golpe"):
+                    ev.append(("golpe", w["t"], -25))
+                elif k > 0 or i > 0:
+                    ev.append(("whoosh_suave", w["t"] - min(w.get("mov", 0.85), 0.85) - 0.05, -34))
+            if a == "revelar":
+                t0, kk = s.get("t", fr + 0.1), s.get("duracion", 2.8) / 2.8
+                ev.append(("whoosh_suave", t0 - 0.1, -31))
+                ev += [("brillo", t0 + d * kk, -31 - 2 * j) for j, d in enumerate((0, 0.5, 0.9, 1.5))]
+            elif a == "comparar":
+                tm = s.get("t", (fr + to) / 2)
+                ev += [("whoosh", tm - 0.05, -27), ("brillo_largo", tm + 0.6, -29)]
+            elif a == "girar":
+                ev.append(("brillo_largo", fr + 0.4, -31))
+            continue
         if a == "aguja":
             ev.append(("buzz", fr + 0.3, -35, max(0.5, to - fr - 0.4)))
         elif a == "laser":

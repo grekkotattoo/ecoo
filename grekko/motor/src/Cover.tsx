@@ -4,6 +4,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { C, FONT_DISPLAY, FONT_UI } from "./theme";
 import { Props, Scene } from "./types";
 import { loadFonts } from "./fonts";
+import { Arm } from "./world/TattooWorld";
 import { SkinWorld } from "./world/SkinWorld";
 import { M3 } from "./world/data";
 import { stateAt, worldTransform } from "./world/story";
@@ -46,6 +47,8 @@ const Lens: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => {
   );
 };
 
+const TAT_CAM = { cx: 0, cy: 820, z: 0.82 };
+
 export const Cover: React.FC<Props> = (p) => {
   const c = p.portada;
   const bg = { cx: 520, cy: 1200, z: 1.55 };
@@ -53,7 +56,37 @@ export const Cover: React.FC<Props> = (p) => {
   const big = Math.min(150, 960 / (0.5 * Math.max(...lines.map((l) => l.replace(/[*_]/g, "").length))));
   return (
     <AbsoluteFill style={{ background: C.night0 }}>
-      {c.fondo === "foto" && c.foto ? (
+      {c.fondo === "tatuaje" ? (
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <defs>
+            <radialGradient id="cv-bg" cx={0.5} cy={0.42} r={0.8}>
+              <stop offset={0} stopColor={C.night2} />
+              <stop offset={0.5} stopColor={C.night1} />
+              <stop offset={1} stopColor={C.night0} />
+            </radialGradient>
+            <clipPath id="cv-l">
+              <rect x={0} y={0} width={540} height={1920} />
+            </clipPath>
+            <clipPath id="cv-r">
+              <rect x={540} y={0} width={540} height={1920} />
+            </clipPath>
+          </defs>
+          <rect width={1080} height={1920} fill="url(#cv-bg)" />
+          <g clipPath="url(#cv-l)">
+            <g transform={worldTransform(TAT_CAM)}>
+              <Arm id="cvs" x={0} bl={[0, 0, 0, 0]} sep={0} con={0} dep={0} rot={0} sweep={-1} forceSat />
+            </g>
+          </g>
+          <g clipPath="url(#cv-r)">
+            <g transform={worldTransform(TAT_CAM)}>
+              <Arm id="cvb" x={0} bl={[1, 1, 1, 1]} sep={1} con={1} dep={1} rot={0} sweep={0.62} />
+            </g>
+          </g>
+          <line x1={540} y1={250} x2={540} y2={1560} stroke={C.gold} strokeWidth={6} />
+          <circle cx={540} cy={905} r={38} fill={C.gold} />
+          <path d="M528,890 L512,905 L528,920 M552,890 L568,905 L552,920" stroke="#06101f" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : c.fondo === "foto" && c.foto ? (
         <Img src={staticFile(c.foto)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", filter: "contrast(1.1) brightness(1.1)" }} />
       ) : (
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
@@ -63,6 +96,16 @@ export const Cover: React.FC<Props> = (p) => {
         </svg>
       )}
       {c.fondo !== "foto" ? <Vignette /> : null}
+      {c.fondo === "tatuaje" ? (
+        <>
+          <div style={{ position: "absolute", left: 270, top: 330, transform: "translate(-50%, -50%)" }}>
+            <Pill text="SATURADO" color={C.steel} />
+          </div>
+          <div style={{ position: "absolute", left: 810, top: 330, transform: "translate(-50%, -50%)" }}>
+            <Pill text="EQUILIBRADO" color={C.gold} />
+          </div>
+        </>
+      ) : null}
       <div
         style={{
           position: "absolute",

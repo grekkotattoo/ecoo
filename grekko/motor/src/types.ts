@@ -1,10 +1,10 @@
 /** Contrato entre tools/make.py (compila guion.json) y el motor. Tiempos en segundos absolutos del vídeo. */
-export type Word = { w: string; s: number; e: number };
+export type Word = { w: string; s: number; e: number; /** palabra clave destacada en subtítulos */ k?: boolean };
 /** Elemento con instante de aparición ya resuelto (palabra clave → t). */
 export type Timed = { t: number };
 
 export type Scene = {
-  tipo: "piel" | "lista" | "compara" | "dato" | "linea" | "icono" | "foto" | "cierre" | "bucle";
+  tipo: "piel" | "lista" | "compara" | "dato" | "linea" | "icono" | "foto" | "cierre" | "bucle" | "tatuaje";
   from: number;
   to: number;
   /** true: continúa el plano anterior (piel → piel) sin transición de tinta. */
@@ -18,7 +18,7 @@ export type Scene = {
 
 export type Portada = {
   titulo: string[];
-  fondo: "piel" | "foto";
+  fondo: "piel" | "foto" | "tatuaje";
   foto?: string;
   foco?: [number, number];
   zoom?: number;
