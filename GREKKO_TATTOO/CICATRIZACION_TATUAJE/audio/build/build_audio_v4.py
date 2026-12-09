@@ -34,6 +34,7 @@ if PRUEBA:
 else:
     x = load(os.path.join(SRC, 'voz.mp3'))
     W = json.load(open(os.path.join(SRC, 'words.json')))  # [[palabra, ini, fin], ...]
+    W = [w for w in W if not (w[0].startswith('[') or w[0].endswith(']'))]  # fuera etiquetas de interpretación
     x *= 10 ** ((VOICE_LUFS - lufs_arr(x)) / 20)
     # recorte de silencios largos (deja respiración natural) con fundidos de 8 ms
     keep = lambda w: 0.30 if w[-1] in '.?!:…' else (0.16 if w[-1] == ',' else 0.09)
@@ -66,6 +67,7 @@ else:
             # «tátus punto Málaga» → «@tattoos.malaga» en pantalla
             j = next((m for m, w in enumerate(ws) if norm(w['w']).startswith('tatus')), None)
             if j is not None: ws = ws[:j] + [{'w': '@tattoos.malaga', 's': ws[j]['s'], 'e': ws[-1]['e']}]
+            for w in ws: w['w'] = w['w'].replace('¡Sígueme', 'Sígueme')
         clips.append({'start': ws[0]['s'], 'end': ws[-1]['e'], 'words': ws})
     assert i == len(words), f'el guion tiene {i} palabras y la toma {len(words)}'
     json.dump({'fps': 30, 'durationInFrames': int(round(DUR * 30)), 'tempo': TEMPO, 'clips': clips}, open(TL, 'w'), ensure_ascii=False, indent=1)

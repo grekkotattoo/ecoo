@@ -28,7 +28,7 @@ CÓMO SE HA APLICADO LA PRUDENCIA
 RECURSOS Y LICENCIAS
  · Voz: ElevenLabs, voz clonada «Grek2» del cliente (eleven_multilingual_v2). Tomas anteriores con «Diego León»
    guardadas en audio/elevenlabs_original/v2_voz_diego_leon/.
-   Coste aproximado: ~2.070 créditos en total (v1–v3: ~1.550; v4: 1 toma completa con Grek2 y eleven_v4 = 516).
+   Coste aproximado: ~2.700 créditos en total (v1–v3: ~1.550; v4: toma neutra 516 + toma enérgica 632).
  · Música y efectos: sintetizados desde cero en audio/build/build_audio.py (numpy + FFmpeg). Son originales y sin derechos de terceros.
  · Tipografía: Inter (SIL Open Font License 1.1).
  · Ilustración y animación: SVG procedural original, programado en proyecto_remotion/src.

@@ -1,24 +1,24 @@
-GUION v4 — ¿QUÉ LE PASA A TU PIEL DESPUÉS DE TATUARTE?  (GREKKO TATTOO · 32,9 s)
-Voz: Grek2 (voz clonada del usuario en ElevenLabs), modelo eleven_v4, una sola toma; tempo ×1,07.
+GUION v4 — ¿QUÉ LE PASA A TU PIEL DESPUÉS DE TATUARTE?  (GREKKO TATTOO · 31.5 s)
+Voz: Grek2 (voz clonada del usuario en ElevenLabs), modelo eleven_v4, toma «enérgica» con etiquetas de interpretación; tempo ×1,06.
 En pantalla la cuenta se rotula @tattoos.malaga (la locución dice «tátus punto Málaga» para que suene bien).
 
-[00.30–04.43 s] GANCHO
-  Acabas de tatuarte... y tu piel acaba de declarar el estado de emergencia.
+[00.34–04.13 s] GANCHO   (interpretación: [excited])
+  Acabas de tatuarte... ¡y tu piel acaba de declarar el estado de emergencia!
 
-[04.69–09.03 s] DÍA 1
-  Día uno: miles de microheridas. Y la tinta se queda aquí, en la dermis.
+[04.39–08.60 s] DÍA 1   (interpretación: [energetic])
+  Día uno: ¡miles de microheridas! Y la tinta se queda aquí, en la dermis.
 
-[09.31–15.15 s] DÍAS 2–3
-  Días dos y tres: llegan las defensas. Rojez, calor, hinchazón... tranqui, es normal.
+[08.64–14.01 s] DÍAS 2–3   (interpretación: [energetic] … [mischievously] tranqui)
+  Días dos y tres: ¡llegan las defensas! Rojez, calor, hinchazón... tranqui, es normal.
 
-[15.34–19.38 s] DÍAS 4–7
+[14.25–17.74 s] DÍAS 4–7   (interpretación: [excited] … [shouting] ¡Ni se te ocurra…)
   Del cuarto al séptimo: costra y picor. ¡Ni se te ocurra rascar!
 
-[19.46–22.68 s] SEMANA 2
+[18.03–21.16 s] SEMANA 2   (interpretación: [energetic])
   Segunda semana: la piel vieja se pela y sale piel nueva.
 
-[22.76–27.48 s] MES 1 → MESES 2–6
+[21.29–25.80 s] MES 1 → MESES 2–6   (interpretación: [mischievously] … [dramatically] pero…)
   Al mes, por fuera parece curado... pero por dentro sigue reparándose durante meses.
 
-[27.53–31.45 s] CIERRE · INSTAGRAM
+[25.96–30.06 s] CIERRE · INSTAGRAM   (interpretación: [excited])
   ¿Quieres ver mis tatuajes ya curados? Sígueme en Instagram: @tattoos.malaga

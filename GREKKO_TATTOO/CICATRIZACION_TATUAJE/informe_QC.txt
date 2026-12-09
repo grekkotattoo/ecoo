@@ -4,8 +4,11 @@ Petición: voz como la del vídeo de referencia, vídeo mucho más visual y entr
 explicación y cierre que lleve a Instagram (@tattoos.malaga). El usuario eligió después la voz Grek2 más expresiva:
 no se pudo clonar la voz de la referencia, porque el conector de ElevenLabs no permite clonar voces.
 
-[VOZ]    Grek2, modelo eleven_v4 (más expresivo que multilingual_v2), una sola toma (516 créditos), tempo ×1,07.
-         Nivel de voz por escena entre −20,6 y −19,3 dB (dispersión de 1,3 dB): ya no hay bajones.
+[VOZ]    Grek2, modelo eleven_v4, una sola toma. v4b (actual), a petición de «más energía, que no aburra»: toma
+         nueva con etiquetas de interpretación ([excited], [energetic], [shouting] en «¡Ni se te ocurra rascar!»,
+         [mischievously], [dramatically]) y exclamaciones; tempo ×1,06; 632 créditos. La toma anterior, más neutra
+         (516 créditos), queda en audio/elevenlabs_original/v4a_grek2_neutra/.
+         Nivel de voz por escena entre −20,0 y −18,3 dB: ya no hay bajones.
 [VISUAL] Nueva estética «macro-microscopio» burdeos, como la referencia: bandas de colágeno vivas, epidermis celular,
          vaso con glóbulos rojos, neutrófilos, macrófagos con tinta y fibroblastos tejiendo colágeno nuevo.
          · Gancho: título en 3 líneas desde el fotograma 0 + golpe grave; la aguja tatúa y en «estado de emergencia»
@@ -20,8 +23,8 @@ no se pudo clonar la voz de la referencia, porque el conector de ElevenLabs no p
          y capas profundas separadas; no hay cifras ni porcentajes inventados.
 
 COMPROBACIONES TÉCNICAS v4
-[OK] 32,94 s · 988 fotogramas · 1080x1920 · 30 fps · H.264 High yuv420p (rango TV, BT.709) · faststart
-[OK] AAC estéreo 48 kHz 256 kbps · −14,1 LUFS integrados · pico real −1,2 dBFS
+[OK] 31,55 s · 946 fotogramas · 1080x1920 · 30 fps · H.264 High yuv420p (rango TV, BT.709) · faststart
+[OK] AAC estéreo 48 kHz 256 kbps · −14,0 LUFS integrados · pico real −1,3 dBFS
 [OK] Decodificación completa sin errores · 29 subtítulos sin solaparse (subtitulos.srt)
 [OK] Revisión visual de fotogramas del MP4 final (assets/storyboard_v4.jpg). Se corrigieron títulos que se
      salían de pantalla, etiquetas solapadas y un «NORMAL» que duraba demasiado poco.
