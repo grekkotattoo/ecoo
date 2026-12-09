@@ -1,97 +1,90 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
+<!-- Portada v2: «corte de piel». Arriba la foto (la superficie); abajo, la piel por dentro con el estilo del vídeo. -->
 <style>
 @font-face{font-family:Osw;src:url(oswald-latin-700-normal.woff2)}
 @font-face{font-family:InterX;src:url(Inter-ExtraBold.otf);font-weight:800}
 @font-face{font-family:InterX;src:url(Inter-Bold.otf);font-weight:700}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#12030a}
 #c{position:relative;width:1080px;height:1920px;overflow:hidden}
-#foto{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;object-position:50% 0;
-  filter:contrast(1.12) brightness(.86) saturate(.9)}
-.tint{position:absolute;inset:0;background:
-  radial-gradient(120% 70% at 62% 32%,rgba(0,0,0,0) 40%,rgba(18,3,10,.55) 100%),
-  linear-gradient(180deg,rgba(18,3,10,.78) 0,rgba(18,3,10,0) 300px),
-  linear-gradient(180deg,rgba(18,3,10,0) 1040px,rgba(30,5,14,.72) 1260px,#14030b 1430px,#0e0207 1920px);
-  mix-blend-mode:normal}
-.warm{position:absolute;inset:0;background:linear-gradient(180deg,rgba(120,20,40,.10),rgba(120,20,40,.22));mix-blend-mode:multiply}
-#tag{position:absolute;top:150px;left:0;right:0;text-align:center;font:700 34px InterX;letter-spacing:.24em;color:#fff;
-  text-shadow:0 2px 12px rgba(0,0,0,.7)}
-#tag i{display:inline-block;width:22px;height:22px;border-radius:50%;background:#ffc04d;margin-right:22px;vertical-align:2px}
-#title{position:absolute;left:60px;right:60px;top:1440px;text-align:center;font-family:Osw;text-transform:uppercase;color:#fff}
-#title div{white-space:nowrap;line-height:1.16;text-shadow:0 6px 24px rgba(0,0,0,.6)}
-
-.g{color:#ffc04d}
+#foto{position:absolute;left:0;top:-40px;width:1080px;height:1920px;object-fit:cover;object-position:50% 0;
+  filter:contrast(1.14) brightness(.9) saturate(.85)}
+#vig{position:absolute;inset:0;background:
+  radial-gradient(110% 60% at 62% 30%,rgba(0,0,0,0) 45%,rgba(18,3,10,.6) 100%),
+  linear-gradient(180deg,rgba(18,3,10,.55) 0,rgba(18,3,10,0) 260px)}
 svg{position:absolute;left:0;top:0}
-#lab{position:absolute;font:800 38px InterX;letter-spacing:.04em;color:#1a0710;background:#ffc04d;border-radius:14px;
-  padding:12px 26px 10px;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
+#logo{position:absolute;left:64px;top:92px;color:#fff;font-family:Osw;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+#logo b{display:block;font-size:64px;line-height:1;letter-spacing:.02em}
+#logo span{display:block;font-size:24px;letter-spacing:.62em;color:#ffb547;margin-top:6px}
+#title{position:absolute;left:70px;right:70px;top:1365px;text-align:left;font-family:Osw;text-transform:uppercase;color:#fff}
+#title div{white-space:nowrap;line-height:1.16;text-shadow:0 6px 22px rgba(0,0,0,.45)}
+.g{color:#ffb547}
+#rule{width:150px;height:10px;border-radius:5px;background:#ffb547;margin:18px 0 0}
+#tl{position:absolute;left:70px;right:70px;top:1690px;display:flex;gap:12px}
+#tl div{flex:1}
+#tl i{display:block;height:10px;border-radius:5px;background:#ffb547}
+#tl div:nth-child(n+4) i{background:rgba(255,181,71,.38)}
+#tl span{display:block;margin-top:12px;font:800 22px InterX;letter-spacing:.06em;color:rgba(255,255,255,.85);white-space:nowrap}
+.pin{position:absolute;font:800 26px InterX;letter-spacing:.05em;color:#2a0610;background:#ffb547;border-radius:10px;padding:9px 16px 7px;white-space:nowrap}
+.pin.s{background:#fff;color:#2a0610}
 </style></head><body><div id="c">
-<img id="foto" src="foto_demonia.jpg">
-<div class="warm"></div><div class="tint"></div>
-<div id="tag"><i></i>GREKKO TATTOO · CIENCIA DE LA TINTA</div>
+<img id="foto" src="foto_demonia.jpg"><div id="vig"></div>
 <svg id="sv" width="1080" height="1920"></svg>
-<div id="lab">BAJO TU PIEL</div>
-<div id="title"><div id="l1">¿Qué le pasa a tu piel</div><div id="l2">después de <span class="g">tatuarte?</span></div></div>
+<div id="logo"><b>GREKKO</b><span>TATTOO</span></div>
+<div class="pin s" id="p1">LO QUE VES</div>
+<div class="pin" id="p2">LO QUE PASA DENTRO</div>
+<div id="title"><div id="l1">¿Qué le pasa a tu piel</div><div id="l2">después de <span class="g">tatuarte?</span></div><div id="rule"></div></div>
+<div id="tl"><div><i></i><span>DÍA 1</span></div><div><i></i><span>DÍAS 2–3</span></div><div><i></i><span>DÍAS 4–7</span></div><div><i></i><span>SEMANA 2</span></div><div><i></i><span>MESES</span></div></div>
 </div>
 <script>
-// Lupa: punto en la tinta del tatuaje -> burbuja con el «microscopio» del vídeo
-const P={x:640,y:880,r:44};            // punto señalado (sombra del pelo de la demonia)
-const B={x:290,y:1170,r:178};           // burbuja
 const ns='http://www.w3.org/2000/svg', sv=document.getElementById('sv');
 const el=(t,a,p=sv)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const defs=el('defs',{});
 defs.innerHTML=`
-<radialGradient id="derm" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#c2414c"/><stop offset=".6" stop-color="#8a2430"/><stop offset="1" stop-color="#5e1220"/></radialGradient>
-<radialGradient id="mac" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7ff0e2"/><stop offset=".55" stop-color="#3fd2c2"/><stop offset="1" stop-color="#1f9f98"/></radialGradient>
-<clipPath id="cl"><circle cx="${B.x}" cy="${B.y}" r="${B.r}"/></clipPath>
-<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>
-<filter id="gl"><feGaussianBlur stdDeviation="3"/></filter>`;
-// líneas tangentes punto->burbuja
-const ang=Math.atan2(B.y-P.y,B.x-P.x), d=Math.hypot(B.x-P.x,B.y-P.y);
-for(const s of [-1,1]){
-  const a=ang+s*Math.asin((B.r-P.r)/d)+s*Math.PI/2;
-  el('line',{x1:P.x+P.r*Math.cos(a),y1:P.y+P.r*Math.sin(a),x2:B.x+B.r*Math.cos(a),y2:B.y+B.r*Math.sin(a),stroke:'#ffc04d','stroke-width':4,opacity:.9});
+<linearGradient id="derm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a2a36"/><stop offset=".35" stop-color="#6e1626"/><stop offset="1" stop-color="#2a0610"/></linearGradient>
+<linearGradient id="epi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c7ad"/><stop offset="1" stop-color="#e79a86"/></linearGradient>
+<filter id="sh" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>`;
+// borde del corte: línea ondulada a la altura Y0
+const Y0=1120, wave=x=>Y0+18*Math.sin(x/95)+9*Math.sin(x/37+1.3);
+let edge=`M0 ${wave(0)}`;for(let x=10;x<=1080;x+=10)edge+=` L${x} ${wave(x).toFixed(1)}`;
+const EP=78; // grosor epidermis
+let epiBot='';for(let x=1080;x>=0;x-=10)epiBot+=` L${x} ${(wave(x)+EP+6*Math.sin(x/60)).toFixed(1)}`;
+const g=el('g',{filter:'url(#sh)'});
+el('path',{d:`${edge} L1080 1920 L0 1920 Z`,fill:'url(#derm)'},g);
+// bandas de colágeno
+for(let i=0;i<14;i++){const y=Y0+EP+40+i*58;let d=`M-20 ${y}`;for(let x=0;x<=1100;x+=60)d+=` Q${x+30} ${y+(i%2?14:-14)} ${x+60} ${y}`;
+  el('path',{d,stroke:'#d9646c','stroke-width':12,fill:'none',opacity:.13-i*.006})}
+// epidermis con células
+el('path',{d:`${edge}${epiBot} Z`,fill:'url(#epi)'});
+el('path',{d:top,stroke:'#ffe6d6','stroke-width':8,fill:'none'});
+for(let row=0;row<2;row++)for(let x=14+row*22;x<1090;x+=44){const y=wave(x)+22+row*28;
+  el('ellipse',{cx:x,cy:y,rx:18,ry:11,fill:'#fbdccb',stroke:'#d98a76','stroke-width':2});
+  el('circle',{cx:x+2,cy:y,r:3.5,fill:'#c8786a'})}
+// microheridas (canales de la aguja) que bajan desde la superficie
+const chan=[560,640,720,800,880];
+for(const x of chan){const y=wave(x);el('path',{d:`M${x} ${y} L${x+4} ${y+EP+70}`,stroke:'#3d0710','stroke-width':7,'stroke-linecap':'round',opacity:.85})}
+// tinta en la dermis (bajo los canales y libre)
+for(let k=0;k<150;k++){
+  const cx=520+rnd()*420, cy=wave(cx)+EP+50+Math.pow(rnd(),1.6)*95, r=4+rnd()*9;
+  const n=5+Math.floor(rnd()*3);let d='';for(let j=0;j<n;j++){const a=j/n*6.283+rnd()*.5,rr=r*(.7+rnd()*.5);d+=(j?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}
+  el('path',{d:d+'Z',fill:rnd()<.8?'#151429':'#2d2f5c'})
 }
-el('circle',{cx:P.x,cy:P.y,r:P.r,fill:'rgba(255,192,77,.10)',stroke:'#ffc04d','stroke-width':6});
-// destellos
-for(let i=0;i<36;i++){const a=i/36*Math.PI*2,long=i%3==0,r1=B.r+30,r2=r1+(long?26:14);
-  el('line',{x1:B.x+r1*Math.cos(a),y1:B.y+r1*Math.sin(a),x2:B.x+r2*Math.cos(a),y2:B.y+r2*Math.sin(a),stroke:'#ffc04d','stroke-width':long?5:3,'stroke-linecap':'round',opacity:long?.95:.6})}
-el('circle',{cx:B.x,cy:B.y,r:B.r+12,fill:'#14030b',filter:'url(#sh)'});
-// contenido de la burbuja
-const g=el('g',{'clip-path':'url(#cl)'});
-el('rect',{x:B.x-B.r,y:B.y-B.r,width:2*B.r,height:2*B.r,fill:'url(#derm)'},g);
-for(let i=0;i<6;i++) el('path',{d:`M${B.x-B.r} ${B.y-120+i*48} q90 ${-22+i*4} 180 0 t180 0`,stroke:'#d9646c','stroke-width':10,fill:'none',opacity:.22},g);
-// epidermis arriba
-el('path',{d:`M${B.x-B.r} ${B.y-B.r} H${B.x+B.r} V${B.y-128} q-60 14 -120 4 t-120 6 t-120 -6 V${B.y-B.r}Z`,fill:'#f6c7ad'},g);
-for(let i=0;i<9;i++) el('ellipse',{cx:B.x-B.r+18+i*42,cy:B.y-150+(i%2)*6,rx:17,ry:11,fill:'#fbdccb',stroke:'#d98a76','stroke-width':2},g);
-// macrófago
-const mx=B.x-6,my=B.y+20;
-el('path',{d:`M${mx-96} ${my-40} C${mx-90} ${my-92} ${mx-10} ${my-104} ${mx+52} ${my-84} C${mx+112} ${my-62} ${mx+118} ${my+6} ${mx+100} ${my+52}
- C${mx+80} ${my+98} ${mx+10} ${my+108} ${mx-48} ${my+92} C${mx-104} ${my+74} ${mx-110} ${my+10} ${mx-96} ${my-40}Z`,fill:'url(#mac)',stroke:'#9ff7ec','stroke-width':5},g);
-el('ellipse',{cx:mx-30,cy:my-20,rx:34,ry:26,fill:'#0b5f66'},g);
-el('ellipse',{cx:mx-40,cy:my-28,rx:10,ry:7,fill:'#2b9aa0'},g);
-el('ellipse',{cx:mx-58,cy:my-62,rx:22,ry:9,fill:'#fff',opacity:.35,transform:`rotate(-18 ${mx-58} ${my-62})`},g);
-// tinta: dentro del macrófago y libre en la dermis
-const inks=[[20,10,15],[44,-8,12],[6,34,13],[34,40,10],[58,22,9],[-10,58,8],[70,-30,8],[-6,0,7],[52,58,7],
-  [-140,-40,11],[-128,40,9],[-150,95,8],[132,-50,10],[140,30,12],[120,96,8],[-60,-110,7],[90,-108,6]];
-for(const [dx,dy,r] of inks){
-  el('circle',{cx:mx+dx,cy:my+dy,r:r,fill:'#151429'},g);
-  el('circle',{cx:mx+dx-r*.3,cy:my+dy-r*.35,r:r*.32,fill:'#5a5f9e',opacity:.8},g);
-}
-// neutrófilos
-for(const [nx,ny] of [[B.x-128,B.y+120],[B.x+128,B.y-70]]){
-  el('circle',{cx:nx,cy:ny,r:30,fill:'#c7b6ff',stroke:'#f0e9ff','stroke-width':3},g);
-  for(const [a,b] of [[-9,-7],[9,-6],[0,9]]) el('circle',{cx:nx+a,cy:ny+b,r:9,fill:'#5b3cc8'},g);
-}
-// brillo de cristal
-el('path',{d:`M${B.x-120} ${B.y-90} A150 150 0 0 1 ${B.x+40} ${B.y-160}`,stroke:'#fff','stroke-width':14,fill:'none',opacity:.22,'stroke-linecap':'round'},g);
-el('circle',{cx:B.x,cy:B.y,r:B.r+5,fill:'none',stroke:'#ffc04d','stroke-width':12});
-// etiqueta
-const lab=document.getElementById('lab');
-lab.style.left=(B.x-lab.offsetWidth/2)+'px'; lab.style.top=(B.y+B.r+16)+'px';
-// ajuste del título al ancho
+// vaso con glóbulos rojos (abajo, decorativo)
+const vy=1790;el('path',{d:`M-20 ${vy} Q540 ${vy-70} 1100 ${vy+10} L1100 ${vy+90} Q540 ${vy+20} -20 ${vy+80}Z`,fill:'#4d0a14',stroke:'#b8283a','stroke-width':6});
+for(let x=30;x<1080;x+=70){const y=vy+40-60*Math.sin(Math.PI*x/1080)*.9+((x/70)%2?8:-6);
+  el('ellipse',{cx:x,cy:y,rx:20,ry:11,fill:'#e5233a',transform:`rotate(${-8+(x%3)*5} ${x} ${y})`});el('ellipse',{cx:x,cy:y,rx:8,ry:4,fill:'#a5162a',transform:`rotate(${-8+(x%3)*5} ${x} ${y})`})}
+// etiquetas: superficie / dentro
+const p1=document.getElementById('p1'),p2=document.getElementById('p2');
+p1.style.left='70px';p1.style.top=(wave(70)-78)+'px';
+p2.style.left='70px';p2.style.top=(wave(70)+EP+28)+'px';
+// guía de la etiqueta de dentro hacia la tinta
+const lx=70+p2.offsetWidth, ly=wave(70)+EP+48;
+el('path',{d:`M${lx+6} ${ly} H${505}`,stroke:'#ffb547','stroke-width':4,'stroke-dasharray':'2 10','stroke-linecap':'round'});
+el('circle',{cx:512,cy:ly,r:9,fill:'#ffb547'});
 document.fonts.ready.then(()=>{
-  for(const [id,max] of [['l1',112],['l2',150]]){const e=document.getElementById(id);let f=max;e.style.fontSize=f+'px';
-    while(e.scrollWidth>960&&f>40){f-=1;e.style.fontSize=f+'px'}}
+  for(const [id,max] of [['l1',118],['l2',150]]){const e=document.getElementById(id);let f=max;e.style.fontSize=f+'px';
+    while(e.scrollWidth>940&&f>40){f-=1;e.style.fontSize=f+'px'}}
   document.body.dataset.ready=1;
 });
 </script></body></html>
