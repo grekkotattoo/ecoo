@@ -7,7 +7,7 @@ import { C, FONT_DISPLAY, FONT_UI } from "./theme";
 import { Cam, worldTransform } from "./camera";
 import { SkinWorld } from "./world/SkinWorld";
 import { M3 } from "./world/data";
-import { Vignette } from "./overlay/Overlays";
+import { Seg, Vignette } from "./overlay/Overlays";
 import "./Video"; // registra las fuentes locales
 
 const LENS_FRAME = 470; // macrófago M3 ya cargado de pigmento (sin el halo de la escena 3)
@@ -95,10 +95,10 @@ const Pill: React.FC<{ x: number; y: number; text: string; color?: string; size?
 
 const Title: React.FC<{ top: number }> = ({ top }) => (
   <div style={{ position: "absolute", top, left: 40, right: 40, textAlign: "center" }}>
-    {[
+    {([
       [{ t: "¿POR QUÉ TU TATUAJE" }],
       [{ t: "NO ", c: C.white }, { t: "DESAPARECE?", c: C.gold }],
-    ].map((ln, i) => (
+    ] as Seg[][]).map((ln, i) => (
       <div
         key={i}
         style={{
