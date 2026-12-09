@@ -4,7 +4,7 @@ Vídeo vertical 1080×1920 · 30 fps · 30 s · Remotion 4 (React + SVG). Entreg
 
 ```bash
 npm install
-python3 tools/build_audio.py   # voz (audio_src/ml2_iso/) + música + SFX → public/audio/mix.wav, subtítulos, timewarp
+python3 tools/build_audio.py   # voz (audio_src/grek2/) + música + SFX → public/audio/mix.wav, subtítulos, timewarp
 npm run studio                 # editar/previsualizar
 npm run render                 # → out/video_final.mp4
 ```

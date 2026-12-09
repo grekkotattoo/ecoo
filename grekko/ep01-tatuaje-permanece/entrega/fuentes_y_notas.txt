@@ -31,20 +31,19 @@ Referencias (citadas de memoria: verificar DOI/páginas antes de publicarlas en 
 - La «liberación» se representa como la desaparición de la célula (sin gore) y el pigmento se queda en la zona.
 
 3) NOTAS DE PRODUCCIÓN
-- Tiempos de escena: el brief pedía cortes en 4/9/16/23/27 s. La locución natural manda: los cortes reales
-  son 4,74 / 10,21 / 16,00 / 21,72 / 26,28 s. Duración total exacta: 30,00 s. Para clavar el gancho en 4 s
-  habría que acortar la frase (p. ej. «Tu piel se renueva… ¿por qué tu tatuaje no desaparece?»).
-- Voz (v4 de la mezcla, «sin eco»): ElevenLabs Multilingual v2, voz clonada propia «Davs»
-  (QoIgYvl6mGZmyZ9LqPWo, castellano), estabilidad 0,6 · similitud 0,75 · estilo 0,1 · velocidad 1,05.
-  Generada en 3 bloques largos (frases 1-2, 3-4, 5-6) → ElevenLabs Voice Isolator (quita sala y ruido) →
-  cortada por frase con los tiempos por palabra de ElevenLabs Scribe. SIN estirar en el tiempo (el estirado
-  con Rubber Band de la versión anterior «emborronaba» la voz y sumaba sensación de eco).
-  Coste de esta versión ≈ 513 (voz) + 490 (aislador) + 162 (transcripción) créditos.
-  Versiones anteriores guardadas: audio_src/v1-v6.mp3 (eleven_v4 + Rubber Band), audio_src/diego_leon/.
+- Tiempos de escena: el brief pedía cortes en 4/9/16/23/27 s. La locución con emoción manda: los cortes reales
+  son 5,44 / 10,68 / 16,01 / 21,60 / 26,13 s. Duración total exacta: 30,00 s (la voz termina en 29,7 s).
+- Voz (v5): ElevenLabs v4, voz clonada propia «Grek2» (DqyYEZ2A0uULRBBuryJW, castellano peninsular).
+  Interpretación dirigida con etiquetas de emoción: gancho [curious]/[intrigued], explicación [warmly]/[explaining]/
+  [enthusiastic]/[fascinated], cierre [confidently]/[warmly]/[excited]. 3 bloques × 2 tomas; elegidas A1, B2 y C1
+  (las que caben en 30 s y tienen el tono más homogéneo entre sí, 138-152 Hz; C1 es la de entonación más variada).
+  La clonación Grek2 es seca (silencios a −60 dB): no necesita aislador. SIN estirar en el tiempo.
+  Tiempos por palabra: alineación de ElevenLabs corregida con los silencios reales medidos en el audio
+  (llegaba 0,05-0,15 s tarde). Coste ≈ 1.262 créditos (6 tomas).
+  Versiones anteriores guardadas: audio_src/ml2_iso (Davs ML2 + aislador), audio_src/v1-v6.mp3, audio_src/diego_leon/.
   Flujo editable en ElevenLabs: «Grekko EP01 · Tatuaje permanece · Voz».
-- Cadena de voz: paso alto 80 Hz, −3 dB en 240 Hz y −1,5 dB en 520 Hz (zona donde suena la sala),
-  +1,5 dB de presencia en 3,6 kHz, compresión 1,8:1 muy suave, de-esser leve y expansor descendente
-  (hasta −10 dB) que apaga las colas de sala entre palabras. Resultado: entre palabras la voz cae ~31 dB.
+- Cadena de voz (ligera, la voz ya es seca): paso alto 80 Hz, −1,5 dB en 240 Hz, +1,5 dB de presencia en 3,6 kHz,
+  compresión 1,8:1 muy suave, de-esser leve y expansor muy suave (máx. −6 dB) solo en los silencios.
 - Música (ambient electrónica suave, La menor, 96 BPM, síntesis aditiva sin aliasing) y efectos (barridos de aire,
   gotas, brillo, golpe grave suave), todo síntesis propia en tools/build_audio.py, sin licencias de terceros.
   Música y efectos casi secos (reverb corta al 12-15 %) para no añadir eco alrededor de la voz.

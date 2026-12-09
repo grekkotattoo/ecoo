@@ -1,16 +1,16 @@
 """Construye la banda sonora completa del EP01 (voz ElevenLabs + música + SFX) y los tiempos de subtítulos.
 
 Uso:  python3 tools/build_audio.py
-Entrada: audio_src/ml2_iso/A-C.mp3 (ElevenLabs Multilingual v2, voz clonada «Davs», velocidad 1.05, pasada por
-         el Voice Isolator de ElevenLabs), tools/words.json (cortes por frase + tiempos por palabra, ElevenLabs Scribe),
+Entrada: audio_src/grek2/A1,B2,C1.mp3 (ElevenLabs v4 con etiquetas de emoción, voz clonada «Grek2», castellano
+         peninsular; grabación seca, sin aislador), tools/words.json (cortes por frase + tiempos por palabra: alineación
+         de ElevenLabs corregida con los silencios medidos en el audio),
          tools/anim_ref_words.json (tiempos sobre los que se diseñó la animación).
 Salida:  public/audio/mix.wav (48 kHz estéreo, -16 LUFS, pico real <= -1.5 dBTP), public/audio/voz.wav,
          src/captions.json, src/caption_blocks.json, src/timewarp.json, entrega/subtitulos.srt
 
 Criterio de sonido «limpio y seco»:
-- Voz: SIN estirar (la velocidad se fija al generar). Aislador de ElevenLabs + paso alto, recorte de graves-medios
-  (zona donde vive la sala), presencia leve, compresión suave, de-esser y expansor descendente que apaga las colas
-  de sala entre palabras.
+- Voz: SIN estirar. Cadena ligera (la voz ya es seca): paso alto, −1,5 dB en graves-medios, presencia leve,
+  compresión suave, de-esser y un expansor muy suave que solo actúa en los silencios.
 - Música: síntesis ADITIVA (senos con pocos armónicos) → sin aliasing; sin hi-hats de ruido.
 - SFX: ruido filtrado en una sola pasada (sin bloques → sin chasquidos), envolventes suaves, todo por una
   reverb sintética corta para redondear transitorios.
@@ -33,7 +33,7 @@ SR = 48000
 DUR = 30.0
 N = int(SR * DUR)
 FPS = 30
-PHRASE_AT = [0.10, 4.82, 10.34, 16.20, 21.88, 26.42]  # instante (s) de la primera palabra de cada frase
+PHRASE_AT = [0.1, 5.57, 10.8, 16.28, 21.72, 26.28]  # instante (s) de la primera palabra de cada frase
 TARGET_LUFS = -16.0
 rng = np.random.default_rng(7)
 t = np.arange(N) / SR
@@ -103,8 +103,7 @@ def active_level_db(x):
 
 VOICE_CHAIN = (
     "highpass=f=80:poles=2,"
-    "equalizer=f=240:t=q:w=1.1:g=-3,"       # graves-medios: cuerpo de sala / «caja»
-    "equalizer=f=520:t=q:w=1.4:g=-1.5,"
+    "equalizer=f=240:t=q:w=1.1:g=-1.5,"     # graves-medios: un punto menos de «caja»
     "equalizer=f=3600:t=q:w=0.9:g=1.5,"     # presencia: inteligibilidad sin subir volumen
     "acompressor=threshold=0.18:ratio=1.8:attack=15:release=160:knee=6:makeup=1,"
     "deesser=i=0.2:m=0.5:f=0.5"
@@ -162,7 +161,7 @@ for si, (seg, first) in enumerate(zip(words, PHRASE_AT)):
     prev_end = at + len(v) / SR
     for w, a, b in seg["words"]:
         captions.append({"w": w, "s": round(at + a, 3), "e": round(at + b, 3), "seg": si})
-voice = expander(voice)
+voice = expander(voice, thr_rel=-30.0, ratio=1.5, floor_db=-6.0)  # suave: respeta los finales emotivos
 voice *= db(-6) / (np.max(np.abs(voice)) + 1e-9)
 
 # ---------------------------------------------------------------- DEFORMACIÓN TEMPORAL animación ↔ locución
