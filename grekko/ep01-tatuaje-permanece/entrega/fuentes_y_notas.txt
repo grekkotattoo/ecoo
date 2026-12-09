@@ -1,0 +1,52 @@
+FUENTES Y NOTAS — GREKKO TATTOO · VÍDEO 01
+
+1) BASE CIENTÍFICA (lo que el vídeo afirma y por qué)
+- La tinta de un tatuaje convencional se deposita en la dermis, no en la epidermis; la epidermis se renueva
+  desde la capa basal y se descama en superficie.
+- En la dermis el pigmento aparece en macrófagos, en fibroblastos y libre en la matriz extracelular/colágeno.
+- En modelos experimentales (ratón) se ha descrito un ciclo de captura, liberación y recaptura: cuando un
+  macrófago cargado de pigmento muere, el pigmento liberado es captado por nuevos macrófagos en la misma zona.
+- Parte del pigmento se desplaza con el tiempo (p. ej., a ganglios linfáticos) y algunos pigmentos se degradan:
+  por eso el vídeo NO dice que todo permanezca intacto para siempre.
+
+Referencias (citadas de memoria: verificar DOI/páginas antes de publicarlas en una descripción):
+- Baranska A. et al. «Unveiling skin macrophage dynamics explains both tattoo persistence and strenuous
+  removal». J Exp Med. 2018;215(4):1115-1133.  → ciclo captura–liberación–recaptura (ratón).
+- Strandt H. et al. «Macrophages and fibroblasts differentially contribute to tattoo stability».
+  Dermatology. 2021;237(2):296-302.  → papel de macrófagos y fibroblastos.
+- Grant C.A. et al. «Tattoo ink nanoparticles in skin tissue and fibroblasts». Beilstein J Nanotechnol.
+  2015;6:1183-1191.  → pigmento en fibroblastos y tejido dérmico.
+- Lea P.J., Pawlowski A. «Human tattoo. Electron microscopic assessment of epidermis, epidermal-dermal
+  junction, and dermis». Int J Dermatol. 1987;26(7):453-458.
+- Schreiver I. et al. «Synchrotron-based ν-XRF mapping and μ-FTIR microscopy enable to look into the fate
+  and effects of tattoo pigments in human skin». Sci Rep. 2017;7:11395.  → migración de pigmento a ganglios.
+
+2) CUMPLIMIENTO DEL BRIEF DE RIGOR
+- Nunca se dice que la tinta esté SOLO en macrófagos: se muestran macrófagos, fibroblastos y pigmento libre.
+- El sistema inmunitario SÍ interactúa con el pigmento (es justo lo que se muestra).
+- Sin porcentajes, tamaños ni tiempos exactos. Escalas celulares estilizadas (ilustración, no a escala).
+- La epidermis nunca aparece como lugar de permanencia; el pigmento solo existe en la dermis.
+- Simplificaciones corregidas: el pigmento se dibuja en agregados irregulares (no una banda); las células
+  de la superficie pierden el núcleo y se aplanan al ascender (queratinización), como en la piel real.
+- La «liberación» se representa como la desaparición de la célula (sin gore) y el pigmento se queda en la zona.
+
+3) NOTAS DE PRODUCCIÓN
+- Tiempos de escena: el brief pedía cortes en 4/9/16/23/27 s. La locución natural dura más en el gancho
+  (5,2 s), así que los cortes reales son 5,2 / 10,4 / 15,7 / 21,3 / 25,9 s. Duración total exacta: 30,00 s.
+  Si se quiere clavar el gancho en 4 s, hay que acortar la frase (p. ej. «Tu piel se renueva… ¿por qué
+  tu tatuaje no desaparece?»).
+- Voz: ElevenLabs, modelo eleven_v4, voz «Diego León – Calm & Educational» (castellano peninsular),
+  6 tomas (una por frase), acelerada ×1,10 con atempo (tono intacto). Coste ≈ 527 créditos.
+  Flujo editable en ElevenLabs: «Grekko EP01 · Tatuaje permanece · Voz».
+- Música (ambient electrónica, La menor, 96 BPM) y efectos: síntesis propia en tools/build_audio.py,
+  sin licencias de terceros. Ducking automático: la música baja ~7 dB bajo la voz. Mezcla a −14 LUFS.
+- Tipografías: Anton (OFL 1.1, de la biblioteca del estudio) e Inter (OFL 1.1).
+- No existía en el repositorio un episodio de cicatrización: se reutilizaron la versión de Remotion (4.0.547),
+  las utilidades de animación (legacy/tattoo-rocket) y la fuente Anton de library/fonts.
+- El diseño del cierre (mandala fineline/dotwork) es un placeholder original: sustituible por un diseño real
+  de Grekko en src/overlay/CTA.tsx.
+
+4) VERIFICACIÓN TÉCNICA (sobre entrega/video_final.mp4)
+- 1080x1920, 30/1 fps, 900 fotogramas, 30,000 s, H.264 yuv420p, AAC 48 kHz estéreo 192 kbps.
+- Decodificación completa sin errores (ffmpeg). Sonoridad integrada −13,8 LUFS.
+- Sincronía: inicio de cada frase medido en la pista de voz vs. subtítulos: desfase < 50 ms.

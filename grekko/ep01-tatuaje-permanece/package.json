@@ -1,0 +1,21 @@
+{
+  "name": "grekko-ep01-tatuaje-permanece",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grekko Tattoo · Vídeo 01: ¿Por qué tu tatuaje no desaparece? (Remotion, 1080x1920, 30 fps, 30 s)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render GrekkoEP01 out/video_final.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

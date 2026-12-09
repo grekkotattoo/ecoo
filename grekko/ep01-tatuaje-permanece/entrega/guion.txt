@@ -1,0 +1,40 @@
+GREKKO TATTOO · VÍDEO 01 — ¿POR QUÉ TU TATUAJE NO DESAPARECE?
+Formato: 30 s · 1080x1920 (9:16) · 30 fps · H.264 + AAC · Voz ElevenLabs «Diego León» (castellano)
+
+Tiempos reales (ajustados a la locución natural; ver notas):
+
+[00,00–05,20] GANCHO
+  VOZ:    Tu piel se renueva constantemente… entonces, ¿por qué tu tatuaje no desaparece?
+  VISUAL: Primer plano de la superficie: queratinocitos que suben, se aplanan y se desprenden como escamas.
+          A los 2 s la cámara se hunde hasta la dermis y aparece el pigmento (rótulo PIGMENTO).
+  TEXTO:  ¿POR QUÉ NO DESAPARECE?   (visible desde el fotograma 0)
+
+[05,20–10,40] DÓNDE ESTÁ LA TINTA
+  VOZ:    Porque la tinta se deposita en la dermis, una capa más profunda que la superficie que renovamos.
+  VISUAL: Corte transversal completo (epidermis, dermis, hipodermis). Llaves EPIDERMIS / DERMIS.
+          Pigmento en agregados irregulares entre células y colágeno (no una capa uniforme). Rótulo TINTA.
+  TEXTO:  EPIDERMIS ≠ DERMIS.
+
+[10,40–15,70] LA CLAVE
+  VOZ:    Allí, distintas células pueden captar partículas de pigmento y ayudar a mantenerlas en el tejido.
+  VISUAL: Zoom a partículas. Un macrófago y un fibroblasto incorporan pigmento (flechas animadas).
+          Rótulos MACRÓFAGO · FIBROBLASTO · PIGMENTO.
+  TEXTO:  EL PIGMENTO QUEDA RETENIDO EN EL TEJIDO.
+
+[15,70–21,30] POR QUÉ PERMANECE
+  VOZ:    Los macrófagos pueden capturarlas, liberarlas y permitir que otras células las vuelvan a captar.
+  VISUAL: Macrófago captura → la célula desaparece y libera el pigmento en la misma zona →
+          otra célula llega y lo recaptura. Círculo «EL PIGMENTO SIGUE AQUÍ».
+  TEXTO:  CAPTURA → LIBERACIÓN → RECAPTURA (indicador por pasos sincronizado con la voz)
+
+[21,30–25,90] CONCLUSIÓN
+  VOZ:    Por eso, renovar la superficie de la piel no elimina automáticamente el tatuaje.
+  VISUAL: Alejamiento. La epidermis se renueva acelerada (chevrons hacia arriba, escamas);
+          el pigmento sigue en la dermis. Llaves SE RENUEVA / PERMANECE.
+  TEXTO:  LA PIEL SE RENUEVA. EL TATUAJE PERMANECE.
+
+[25,90–30,00] CTA
+  VOZ:    ¿Te gustaría llevar uno? Descubre mi trabajo en Grekko Tattoo.
+  VISUAL: Barrido a azul noche; las partículas de pigmento vuelan y forman el anillo de puntos de un
+          diseño fineline/dotwork (mandala original) que se dibuja trazo a trazo. Logo y botón.
+  TEXTO:  GREKKO TATTOO · DESCUBRE MI TRABAJO · PIDE TU CITA
