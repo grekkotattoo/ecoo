@@ -14,4 +14,5 @@ npm run render                 # → out/video_final.mp4
 - `src/world/` — ilustración anatómica (`SkinWorld.tsx`) y datos/estados de células y pigmento (`data.ts`)
 - `src/overlay/` — titulares, subtítulos, rótulos, pasos del ciclo y cierre (`CTA.tsx`)
 - `tools/grade_photo.py` — prepara la foto del trabajo real del cierre (public/img/)
+- `tools/cover_photo.py` + `src/Cover.tsx` — portadas: `npx remotion still PortadaLobo entrega/portada_lobo.png` (o `PortadaCiencia`)
 - `tools/words.json` — cortes por frase y tiempos por palabra (ElevenLabs Scribe) · `tools/anim_ref_words.json` — tiempos de diseño de la animación · `tools/build_audio.py` — mezcla, SRT y `src/timewarp.json`
