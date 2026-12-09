@@ -1,0 +1,27 @@
+GREKKO TATTOO · EP01B — ¿Por qué tu tatuaje no desaparece? (rehecho con el motor)
+Voz: Grek2 (ElevenLabs eleven_v4) · 32.5 s · 1080×1920 · 30 fps
+
+[00,00–05,59] Escena 1 · piel
+  En pantalla: ¿POR QUÉ NO / DESAPARECE?
+  Voz: Tu piel se renueva constantemente… entonces, ¿por qué tu tatuaje no desaparece?
+
+[05,59–11,21] Escena 2 · piel
+  En pantalla: EPIDERMIS ≠ DERMIS
+  Voz: Porque la tinta se deposita en la dermis, una capa más profunda que la superficie que renovamos.
+
+[11,21–16,78] Escena 3 · piel (capturar)
+  En pantalla: EL PIGMENTO QUEDA / RETENIDO EN EL TEJIDO.
+  Voz: Allí, distintas células pueden captar partículas de pigmento y ayudar a mantenerlas en el tejido.
+
+[16,78–22,65] Escena 4 · piel (ciclo)
+  Voz: Los macrófagos pueden capturarlas, liberarlas y permitir que otras células las vuelvan a captar.
+
+[22,65–27,37] Escena 5 · piel (renovar)
+  En pantalla: LA PIEL SE RENUEVA. / EL TATUAJE PERMANECE.
+  Voz: Por eso, renovar la superficie de la piel no elimina automáticamente el tatuaje.
+
+[27,37–32,53] Escena 6 · cierre
+  Voz: ¿Te gustaría llevar uno? Descubre mi trabajo en Grekko Tattoo.
+
+LOCUCIÓN COMPLETA
+Tu piel se renueva constantemente… entonces, ¿por qué tu tatuaje no desaparece? Porque la tinta se deposita en la dermis, una capa más profunda que la superficie que renovamos. Allí, distintas células pueden captar partículas de pigmento y ayudar a mantenerlas en el tejido. Los macrófagos pueden capturarlas, liberarlas y permitir que otras células las vuelvan a captar. Por eso, renovar la superficie de la piel no elimina automáticamente el tatuaje. ¿Te gustaría llevar uno? Descubre mi trabajo en Grekko Tattoo.

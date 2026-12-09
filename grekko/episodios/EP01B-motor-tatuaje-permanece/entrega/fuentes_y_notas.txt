@@ -1,0 +1,12 @@
+FUENTES
+- Baranska A, et al. Unveiling skin macrophage dynamics explains both tattoo persistence and strenuous removal. J Exp Med. 2018;215(4):1115-1133. doi:10.1084/jem.20171608
+- Grant CA, et al. Tattoo ink nanoparticles in skin tissue and fibroblasts. Beilstein J Nanotechnol. 2015;6:1183-1191. doi:10.3762/bjnano.6.120
+
+NOTAS DE RIGOR
+El ciclo captura-liberación-recaptura se demostró en ratones (Baranska 2018); en humanos es la explicación más aceptada. Los tatuajes se aclaran algo con los años: no son eternos sin cambios.
+
+NOTAS TÉCNICAS
+- Motor Grekko (Remotion) · animación vectorial 2D · voz Grek2 sin estirar, cadena limpia y seca.
+- Música y efectos: síntesis propia (sin licencias de terceros). Máster −16 LUFS, pico ≤ −1,5 dBTP.
+- Las fotos de trabajos reales no se retocan: solo se oscurece el fondo claro (toalla/papel) si se indica.
+- Verificación: 1080×1920 · 30/1 fps · 976 fotogramas · -16.0 LUFS · pico -1.4 dBTP · errores de decodificación: 0

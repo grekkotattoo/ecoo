@@ -1,0 +1,11 @@
+{
+  "serie": "CIENCIA DE LA TINTA",
+  "voz_nombre": "Grek2",
+  "voz_id": "DqyYEZ2A0uULRBBuryJW",
+  "modelo": "eleven_v4",
+  "flow_id": "9EmFHRnPrURLEV4P3PEh",
+  "ciudad": "[CIUDAD]",
+  "reserva": "Cita por DM",
+  "boton": "DESCUBRE MI TRABAJO · PIDE TU CITA",
+  "foto_cierre": { "foto": "marca/lobo_vegvisir.jpg", "foco": [0.538, 0.444], "escala": 0.764, "fondo_claro": true }
+}

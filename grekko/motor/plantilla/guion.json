@@ -1,0 +1,38 @@
+{
+  "id": "EPxx",
+  "titulo": "Pregunta gancho del vídeo",
+  "escenas": [
+    {
+      "tipo": "piel",
+      "plano": ["superficie", "dermis"],
+      "voz": "[curious] Frase gancho con pregunta…",
+      "titular": ["PREGUNTA", "*CLAVE*?"]
+    },
+    {
+      "tipo": "lista",
+      "voz": "[explaining] Tres cosas: la primera, la segunda y la tercera.",
+      "titular": ["TÍTULO DE", "LA *LISTA*"],
+      "items": [
+        { "texto": "PRIMERA", "icono": "sol", "en": "primera" },
+        { "texto": "SEGUNDA", "icono": "agua", "en": "segunda" },
+        { "texto": "TERCERA", "icono": "mano", "en": "tercera" }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "voz": "[warmly] Frase de cierre. [excited] Descubre mi trabajo en Grekko Tattoo."
+    }
+  ],
+  "portada": { "titulo": ["PREGUNTA GANCHO", "*CLAVE*?"], "fondo": "piel" },
+  "fuentes": ["Autor A, et al. Título. Revista. Año;vol(n):pp. doi:..."],
+  "notas_rigor": "Matices: qué está demostrado, en qué modelo (humanos/ratones), qué es orientativo.",
+  "redes": {
+    "instagram": "Gancho. Explicación en 1–2 frases con palabras clave. {reserva}.",
+    "hashtags_ig": ["#tatuajes{ciudad}"],
+    "tiktok": "Versión corta. {reserva}.",
+    "hashtags_tiktok": ["#tatuajes", "#aprendeentiktok", "#tatuajes{ciudad}"],
+    "palabras_clave": ["palabra clave larga {ciudad}"],
+    "alt": "Descripción de lo que se ve, para accesibilidad.",
+    "comentario_fijado": "Fuente: ..."
+  }
+}
