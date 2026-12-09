@@ -4,11 +4,17 @@ Petición: voz como la del vídeo de referencia, vídeo mucho más visual y entr
 explicación y cierre que lleve a Instagram (@tattoos.malaga). El usuario eligió después la voz Grek2 más expresiva:
 no se pudo clonar la voz de la referencia, porque el conector de ElevenLabs no permite clonar voces.
 
-[VOZ]    Grek2, modelo eleven_v4, una sola toma. v4b (actual), a petición de «más energía, que no aburra»: toma
-         nueva con etiquetas de interpretación ([excited], [energetic], [shouting] en «¡Ni se te ocurra rascar!»,
-         [mischievously], [dramatically]) y exclamaciones; tempo ×1,06; 632 créditos. La toma anterior, más neutra
-         (516 créditos), queda en audio/elevenlabs_original/v4a_grek2_neutra/.
-         Nivel de voz por escena entre −20,0 y −18,3 dB: ya no hay bajones.
+[VOZ]    Grek2, modelo eleven_v4. v4c (actual), a petición de «menos emocionada, más narrativa pero no aburrida, y
+         que se entiendan bien las palabras (p. ej. "normal")»: toma nueva de narrador (seguro, cálido, con intención,
+         sin gritos), con pausas antes de «normal» y «picor» (602 créditos) + regrabación de «Del cuarto al séptimo:
+         costra y picor» empalmada con fundidos de 12 ms e igualada en nivel (53 créditos; audio/build/splice_v4.py).
+         Tempo ×1,06. Tomas anteriores archivadas: v4a_grek2_neutra/ (516) y v4b_grek2_energica/ (632).
+         Nivel de voz por escena entre −20,1 y −18,8 dB.
+         Efectos y música se apartan de la voz (ducking + hueco en 1,5–4,5 kHz) para no tapar consonantes.
+         Inteligibilidad comprobada con reconocimiento de voz automático (Whisper) sobre la voz y sobre la mezcla:
+         todas las palabras se reconocen, incluidas «declarar», «normal», «picor» y «Ni se te ocurra rascar».
+         Rarezas del reconocedor, no de la voz: «Rojez» → «rojef» (la z castellana) y la cuenta → «datus.malaga»
+         (además va rotulada en pantalla).
 [VISUAL] Nueva estética «macro-microscopio» burdeos, como la referencia: bandas de colágeno vivas, epidermis celular,
          vaso con glóbulos rojos, neutrófilos, macrófagos con tinta y fibroblastos tejiendo colágeno nuevo.
          · Gancho: título en 3 líneas desde el fotograma 0 + golpe grave; la aguja tatúa y en «estado de emergencia»
@@ -23,9 +29,9 @@ no se pudo clonar la voz de la referencia, porque el conector de ElevenLabs no p
          y capas profundas separadas; no hay cifras ni porcentajes inventados.
 
 COMPROBACIONES TÉCNICAS v4
-[OK] 31,55 s · 946 fotogramas · 1080x1920 · 30 fps · H.264 High yuv420p (rango TV, BT.709) · faststart
+[OK] 33,81 s · 1014 fotogramas · 1080x1920 · 30 fps · H.264 High yuv420p (rango TV, BT.709) · faststart
 [OK] AAC estéreo 48 kHz 256 kbps · −14,0 LUFS integrados · pico real −1,3 dBFS
-[OK] Decodificación completa sin errores · 29 subtítulos sin solaparse (subtitulos.srt)
+[OK] Decodificación completa sin errores · 31 subtítulos sin solaparse (subtitulos.srt)
 [OK] Revisión visual de fotogramas del MP4 final (assets/storyboard_v4.jpg). Se corrigieron títulos que se
      salían de pantalla, etiquetas solapadas y un «NORMAL» que duraba demasiado poco.
 [--] No se puede escuchar audio en este entorno: verificado con medidas, no de oído.

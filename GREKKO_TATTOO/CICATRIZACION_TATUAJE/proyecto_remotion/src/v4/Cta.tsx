@@ -1,6 +1,6 @@
 import React from 'react';
 import {P, DISPLAY, BODY} from './theme';
-import {S, wt, ramp, clamp, impulse, rand} from './data';
+import {S, wt, ramp, clamp, impulse, rand, CLIPS} from './data';
 
 const ease = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
 const back = (x: number) => { const c1 = 1.8, c3 = c1 + 1; x = clamp(x); return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
@@ -14,7 +14,7 @@ export const Cta: React.FC<{t: number}> = ({t}) => {
   const logo = back((lt - 0.2) / 0.5);
   const tIg = wt(6, 'sígueme') - 0.25;
   const card = back((t - tIg) / 0.5);
-  const tTap = wt(6, 'instagram') + 0.1;
+  const tTap = CLIPS[6].end + 0.08;
   const tap = t - tTap;
   const R = rand(321);
   const gran = Array.from({length: 46}).map((_, i) => {

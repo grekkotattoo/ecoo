@@ -142,7 +142,7 @@ menv *= 1 - 0.35 * np.clip((tt - S[5]) / 0.3, 0, 1) * np.clip((S[6] - tt) / 0.3,
 musL *= menv; musR *= menv
 # ducking bajo la voz
 envv = np.convolve(np.abs(voice), np.ones(int(0.05 * SR)) / int(0.05 * SR), 'same')
-duck = 1 - 0.55 * np.clip(envv / 0.03, 0, 1)
+duck = 1 - 0.65 * np.clip(envv / 0.03, 0, 1)
 duck = np.convolve(duck, np.ones(int(0.1 * SR)) / int(0.1 * SR), 'same')
 musL *= duck; musR *= duck
 
@@ -195,12 +195,12 @@ def buzz(t0, t1, f):
     sg = np.arange(n) / SR + t0
     mot = lp(saw(118, n) + 0.4 * rng.standard_normal(n), 1800)
     am = 0.55 + 0.45 * (0.5 - 0.5 * np.cos(2 * np.pi * f * sg)) ** 1.6
-    add(mot * am * np.minimum(1, (sg - t0) / 0.05) * np.clip((t1 - sg) / 0.08, 0, 1), t0, 0.16)
+    add(mot * am * np.minimum(1, (sg - t0) / 0.05) * np.clip((t1 - sg) / 0.08, 0, 1), t0, 0.08)
 
 # gancho: boom + braam en el fotograma 0, aguja, alarma
 add(boom(2.6), 0.0, 0.95); add(braam(2.6), 0.0, 0.42, 0.4); add(braam(2.6, 45), 0.0, 0.3, 0.6)
 buzz(0.12, EM + 0.1, 7.5)
-add(riser(0.5), EM - 0.5, 0.35)
+add(riser(0.3), EM - 0.3, 0.25)
 add(boom(2.0, 110, 36), EM - 0.03, 1.0); add(braam(1.8, 41), EM - 0.03, 0.4)
 add(siren(END(0) - EM + 0.05), EM, 0.16, 0.5)
 # días: riser + golpe + barrido en cada corte
@@ -216,7 +216,7 @@ for w in ['rojez', 'calor', 'hinch']: add(popsnd(), wt(2, w) - 0.08, 0.3, 0.5); 
 add(thump(80), wt(2, 'tranqui') - 0.05, 0.6); add(sparkle(), wt(2, 'tranqui'), 0.12, 0.6)
 # costra crujiente + picor + «¡no rascar!»
 for i in range(10): add(click(900 + 300 * (i % 3), 0.03), wt(3, 'costra') - 0.2 + i * 0.05, 0.12, 0.3 + 0.04 * i)
-n = int(0.9 * SR); add(bp(rng.standard_normal(n), 2000, 6000) * (0.5 + 0.5 * np.sin(np.arange(n) / SR * 2 * np.pi * 26)) * np.hanning(n), wt(3, 'picor') - 0.05, 0.16)
+n = int(0.9 * SR); add(bp(rng.standard_normal(n), 2000, 6000) * (0.5 + 0.5 * np.sin(np.arange(n) / SR * 2 * np.pi * 26)) * np.hanning(n), wt(3, 'picor') + 0.35, 0.10)
 add(boom(1.4, 120, 40), wt(3, 'rascar') - 0.06, 0.85); add(click(600, 0.08), wt(3, 'rascar') - 0.06, 0.4)
 # escamas que salen volando + chispa de piel nueva
 for i in range(12): add(whoosh(0.18), wt(4, 'pela') - 0.1 + i * 0.09, 0.08, (i * 0.37) % 1)
@@ -227,8 +227,16 @@ add(whoosh(0.6), wt(5, 'pero') - 0.05, 0.5); add(boom(1.6, 70, 30), wt(5, 'pero'
 # cierre: impacto de marca + clic del botón
 add(boom(2.6, 100, 34), S[6] + 0.05, 0.75); add(braam(2.2, 50), S[6] + 0.05, 0.25)
 add(sparkle(1.2), S[6] + 0.4, 0.12)
-add(popsnd(), wt(6, 'sígueme') - 0.25, 0.35); add(click(2000, 0.06), wt(6, 'instagram') + 0.1, 0.5); add(thump(90, 0.2), wt(6, 'instagram') + 0.1, 0.5)
+add(popsnd(), wt(6, 'sígueme') - 0.25, 0.25); TAP = clips[6]['end'] + 0.08; add(click(2000, 0.06), TAP, 0.5); add(thump(90, 0.2), TAP, 0.5)
 
+# los SFX dejan sitio a la voz: ducking 55 % + hueco de 4 dB en 1,5–4,5 kHz mientras se habla
+sduck = 1 - 0.55 * np.clip(envv / 0.03, 0, 1)
+sduck = np.convolve(sduck, np.ones(int(0.08 * SR)) / int(0.08 * SR), 'same')
+sduck[:int(0.30 * SR)] = 1.0
+for ch in (L, R):
+    band = bp(ch, 1500, 4500)
+    ch -= band * 0.37 * (1 - sduck) / 0.55
+    ch *= sduck
 # ── 4) mezcla y máster ───────────────────────────────────────────────────
 mp = max(np.abs(musL).max(), np.abs(musR).max()); musL *= 0.30 / mp; musR *= 0.30 / mp
 sp = max(np.abs(L).max(), np.abs(R).max()); L *= 0.55 / sp; R *= 0.55 / sp

@@ -1,4 +1,4 @@
-# GREKKO TATTOO — Cicatrización del tatuaje (vídeo vertical, v4 · 31,5 s · cierre a @tattoos.malaga)
+# GREKKO TATTOO — Cicatrización del tatuaje (vídeo vertical, v4 · 33,8 s · voz narrativa · cierre a @tattoos.malaga)
 
 | Archivo | Qué es |
 |---|---|
@@ -26,6 +26,7 @@ npm run render          # → out/video.mp4
 - Render: `npm run render:v4` → `out/video_v4.mp4`.
 - Guion: `audio/build/guion_v4.py`.
 - Voz: `audio/elevenlabs_original/v4/` (`voz.mp3` + `words.json`).
+- Voz: `python3 audio/build/splice_v4.py` (empalma la regrabación de «picor» en la toma → `elevenlabs_original/v4/voz.mp3`).
 - Mezcla y timeline: `TEMPO=1.06 python3 audio/build/build_audio_v4.py`.
 - SRT: `python3 proyecto_remotion/scripts/make_srt_v4.py`.
 - Textos y rótulos: `src/v4/Overlay.tsx`. Cámara y estados: `src/v4/story.ts`. Cierre de Instagram: `src/v4/Cta.tsx`.
