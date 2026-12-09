@@ -26,8 +26,9 @@ CÓMO SE HA APLICADO LA PRUDENCIA
    No se ha verificado una cifra exacta y por eso no se da ninguna.
 
 RECURSOS Y LICENCIAS
- · Voz: ElevenLabs (voz de biblioteca «Diego León – Calm & Educational», eleven_multilingual_v2), generada con la cuenta del usuario.
-   Coste aproximado: ~1.000 créditos en total (7 tomas largas + 6 tomas cortas).
+ · Voz: ElevenLabs, voz clonada «Grek2» del cliente (eleven_multilingual_v2). Tomas anteriores con «Diego León»
+   guardadas en audio/elevenlabs_original/v2_voz_diego_leon/.
+   Coste aproximado: ~1.550 créditos en total (7 tomas largas + 6 cortas con Diego León + 7 con Grek2).
  · Música y efectos: sintetizados desde cero en audio/build/build_audio.py (numpy + FFmpeg). Son originales y sin derechos de terceros.
  · Tipografía: Inter (SIL Open Font License 1.1).
  · Ilustración y animación: SVG procedural original, programado en proyecto_remotion/src.

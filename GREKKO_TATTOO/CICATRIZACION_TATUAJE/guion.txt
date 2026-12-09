@@ -1,5 +1,5 @@
 GREKKO TATTOO — ¿QUÉ LE PASA A TU PIEL DESPUÉS DE HACERTE UN TATUAJE?
-Guion definitivo producido · 33 s · 1080x1920 · 30 fps · Voz: ElevenLabs «Diego León» (castellano peninsular), modelo eleven_multilingual_v2
+Guion definitivo producido · 33 s · 1080x1920 · 30 fps · Voz: ElevenLabs «Grek2» (voz clonada del cliente, castellano peninsular), modelo eleven_multilingual_v2
 
 NOTA DE DIRECCIÓN
 El guion original (≈102 palabras) daba 41 s de voz a ritmo natural. Para 30 s había que acelerar la voz un 40 % (sonido artificial).

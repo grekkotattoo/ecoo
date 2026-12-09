@@ -1,4 +1,5 @@
 INFORME DE CONTROL DE CALIDAD — video_final.mp4 · versión 2 (09/12/2026)
+· v3: voz cambiada a «Grek2» (voz clonada del cliente). Tomas igualadas (diferencia máxima entre escenas: 0,8 dB). Máster −14,0 LUFS, pico −1,3 dBFS.
 
 CAMBIOS DE LA V2 (petición: más dinamismo, título nada más empezar, mejor explicación visual, voz que se oía bajo)
 [AUDIO] Causa del problema: ElevenLabs entregó las tomas de las escenas 2 y 4 con 21–25 dB menos que el resto
