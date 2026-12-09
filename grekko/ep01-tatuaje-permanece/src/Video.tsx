@@ -178,7 +178,7 @@ export const Video: React.FC = () => {
       <FlowArrow frame={frame} from={392} to={455} a={[fq[0] + 60, fq[1] + 70]} b={[f1[0] + 30, f1[1] + 40]} bend={90} />
 
       {/* 4 · POR QUÉ PERMANECE */}
-      <Steps frame={frame} from={SC.cycle[0]} to={SC.cycle[1]} marks={[SC.cycle[0], 530, 585]} />
+      <Steps frame={frame} from={SC.cycle[0]} to={SC.cycle[1]} marks={[SC.cycle[0], 536, 585]} />
       <Callout frame={frame} from={482} to={530} px={m1[0]} py={m1[1]} lx={m1[0] - 220} ly={m1[1] - 260} text="MACRÓFAGO" />
       <ZoneRing frame={frame} from={540} to={SC.cycle[1]} cx={455} cy={1338} r={125} />
       <Callout frame={frame} from={548} to={SC.cycle[1]} px={m1[0] - 260} py={m1[1] + 300} lx={300} ly={m1[1] + 400} text="EL PIGMENTO SIGUE AQUÍ" color={C.gold} size={34} />

@@ -5,7 +5,7 @@
   "description": "Grekko Tattoo · Vídeo 01: ¿Por qué tu tatuaje no desaparece? (Remotion, 1080x1920, 30 fps, 30 s)",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render GrekkoEP01 out/video_final.mp4",
+    "render": "remotion render GrekkoEP01 out/video_final.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=320k",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

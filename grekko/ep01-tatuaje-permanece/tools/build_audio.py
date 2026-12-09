@@ -1,13 +1,21 @@
 """Construye la banda sonora completa del EP01 (voz ElevenLabs + música + SFX) y los tiempos de subtítulos.
 
 Uso:  python3 tools/build_audio.py
-Entrada: audio_src/v1..v6.mp3 (ElevenLabs, voz "Diego León"), tools/words.json (tiempos por palabra).
-Salida:  public/audio/mix.wav (48 kHz estéreo, -14 LUFS), public/audio/voz.wav,
-         src/captions.json, entrega/subtitulos.srt
+Entrada: audio_src/v1..v6.mp3 (ElevenLabs, voz clonada «Davs»), tools/words.json (tiempos por palabra).
+Salida:  public/audio/mix.wav (48 kHz estéreo, -16 LUFS, pico real <= -1.5 dBTP), public/audio/voz.wav,
+         src/captions.json, src/caption_blocks.json, entrega/subtitulos.srt
+
+Criterio de sonido «limpio»:
+- Voz: estiramiento de tiempo con Rubber Band (formantes preservados), paso alto, compresión suave, de-esser leve.
+- Música: síntesis ADITIVA (senos con pocos armónicos) → sin aliasing; sin hi-hats de ruido.
+- SFX: ruido filtrado en una sola pasada (sin bloques → sin chasquidos), envolventes suaves, todo por una
+  reverb sintética corta para redondear transitorios.
+- Máster: ganancia estática medida (EBU R128) + limitador transparente de seguridad. Nada de normalización dinámica.
 Todo es determinista (semilla fija). Música y SFX son síntesis propia: sin licencias de terceros.
 """
 import json
 import os
+import re
 import subprocess
 import tempfile
 
@@ -17,136 +25,153 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 DUR = 30.0
 N = int(SR * DUR)
-TEMPO = 1.10  # aceleración suave de la voz (atempo conserva el tono)
-STARTS = [0.15, 5.30, 10.50, 15.82, 21.40, 26.00]  # inicio de cada frase (s)
+TEMPO = 1.07  # aceleración mínima de la voz (Rubber Band, tono y formantes intactos)
+STARTS = [0.12, 5.30, 10.50, 15.90, 21.40, 26.05]  # inicio de cada frase (s)
+TARGET_LUFS = -16.0
 rng = np.random.default_rng(7)
-
-
-def decode(path, tempo, trim_end):
-    with tempfile.NamedTemporaryFile(suffix=".f32") as tmp:
-        subprocess.run([
-            "ffmpeg", "-v", "error", "-y", "-i", path, "-t", f"{trim_end + 0.04:.3f}",
-            "-af", f"atempo={tempo},afade=t=out:st={trim_end / tempo - 0.03:.3f}:d=0.06",
-            "-ac", "1", "-ar", str(SR), "-f", "f32le", tmp.name], check=True)
-        return np.fromfile(tmp.name, dtype=np.float32).astype(np.float64)
-
-
-def onepole_lp(x, fc):
-    a = np.exp(-2 * np.pi * fc / SR)
-    y = np.empty_like(x)
-    acc = 0.0
-    for i in range(len(x)):  # sólo se usa en señales cortas
-        acc = (1 - a) * x[i] + a * acc
-        y[i] = acc
-    return y
-
-
-def lp_fft(x, fc, order=2):
-    X = np.fft.rfft(x)
-    f = np.fft.rfftfreq(len(x), 1 / SR)
-    X *= 1 / np.sqrt(1 + (f / fc) ** (2 * order))
-    return np.fft.irfft(X, len(x))
-
-
-def hp_fft(x, fc, order=2):
-    X = np.fft.rfft(x)
-    f = np.fft.rfftfreq(len(x), 1 / SR)
-    X *= 1 / np.sqrt(1 + (fc / np.maximum(f, 1e-3)) ** (2 * order))
-    return np.fft.irfft(X, len(x))
-
-
-def db(x):
-    return 10 ** (x / 20)
-
-
 t = np.arange(N) / SR
+db = lambda x: 10 ** (x / 20)
+note = lambda m: 440 * 2 ** ((m - 69) / 12)
+
+
+# ---------------------------------------------------------------- utilidades de filtrado (FFT de una sola pasada)
+def fft_filter(x, gain_fn):
+    n = 1 << int(np.ceil(np.log2(len(x) + SR)))  # relleno: sin envoltura circular
+    X = np.fft.rfft(x, n)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    return np.fft.irfft(X * gain_fn(f), n)[: len(x)]
+
+
+def lp(x, fc, order=2):
+    return fft_filter(x, lambda f: 1 / np.sqrt(1 + (f / fc) ** (2 * order)))
+
+
+def hp(x, fc, order=2):
+    return fft_filter(x, lambda f: 1 / np.sqrt(1 + (fc / np.maximum(f, 1e-3)) ** (2 * order)))
+
+
+def bp(x, fc, q=1.2):
+    return fft_filter(x, lambda f: 1 / np.sqrt(1 + q * q * (f / fc - fc / np.maximum(f, 1e-3)) ** 2))
+
+
+def reverb_ir(length=1.8, decay=2.6, tone=4500):
+    L = int(length * SR)
+    tt = np.arange(L) / SR
+    ir = rng.normal(0, 1, L) * np.exp(-tt * decay)
+    ir = lp(ir, tone, 1)
+    ir[: int(0.012 * SR)] = 0  # pre-delay
+    return ir / np.sqrt(np.sum(ir ** 2))
+
+
+def convolve(x, ir):
+    n = 1 << int(np.ceil(np.log2(len(x) + len(ir))))
+    return np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[: len(x)]
+
+
+def smooth_env(L, attack, release):
+    """Envolvente con ataque y caída en coseno (sin esquinas)."""
+    e = np.ones(L)
+    a = max(1, int(attack * SR))
+    r = max(1, int(release * SR))
+    e[:a] = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, a))
+    e[-r:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, r))
+    return e
+
 
 # ---------------------------------------------------------------- VOZ
+def decode_voice(path, trim_end):
+    with tempfile.NamedTemporaryFile(suffix=".f32") as tmp:
+        af = (
+            f"atrim=end={trim_end + 0.03:.3f},afade=t=out:st={trim_end - 0.03:.3f}:d=0.06,"
+            f"aresample={SR},"
+            f"rubberband=tempo={TEMPO}:transients=mixed:detector=soft:window=standard:formant=preserved:pitchq=quality,"
+            "highpass=f=75:poles=2,"
+            "deesser=i=0.25:m=0.5:f=0.5,"
+            "acompressor=threshold=0.1:ratio=2.2:attack=12:release=180:knee=4:makeup=1"
+        )
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-af", af, "-ac", "1", "-ar", str(SR), "-f", "f32le", tmp.name], check=True)
+        v = np.fromfile(tmp.name, dtype=np.float32).astype(np.float64)
+    fade = int(0.004 * SR)
+    v[:fade] *= np.linspace(0, 1, fade)
+    v[-fade:] *= np.linspace(1, 0, fade)
+    return v
+
+
 words = json.load(open(os.path.join(ROOT, "tools", "words.json")))
 voice = np.zeros(N)
 captions = []
-for seg, st in zip(words, STARTS):
-    v = decode(os.path.join(ROOT, "audio_src", seg["file"]), TEMPO, seg["trim_end"])
+for si, (seg, st) in enumerate(zip(words, STARTS)):
+    v = decode_voice(os.path.join(ROOT, "audio_src", seg["file"]), seg["trim_end"])
     i0 = int(st * SR)
-    voice[i0:i0 + len(v)] += v[: N - i0]
+    assert i0 + len(v) <= N, f"la frase {si + 1} se sale de los 30 s"
+    if si + 1 < len(STARTS):
+        assert st + len(v) / SR < STARTS[si + 1] - 0.05, f"la frase {si + 1} se solapa con la siguiente"
+    voice[i0:i0 + len(v)] += v
     for w, a, b in seg["words"]:
-        captions.append({"w": w, "s": round(st + a / TEMPO, 3), "e": round(st + b / TEMPO, 3), "seg": STARTS.index(st)})
-voice /= np.max(np.abs(voice)) + 1e-9
-voice *= db(-3)
+        captions.append({"w": w, "s": round(st + a / TEMPO, 3), "e": round(st + b / TEMPO, 3), "seg": si})
+voice *= db(-6) / (np.max(np.abs(voice)) + 1e-9)
 
-# ---------------------------------------------------------------- MÚSICA (ambient electrónica, La menor, 96 BPM)
+# ---------------------------------------------------------------- MÚSICA (ambient suave, La menor, 96 BPM, aditiva)
 BPM = 96
 beat = 60 / BPM
-note = lambda m: 440 * 2 ** ((m - 69) / 12)
-chords = [[57, 60, 64, 71], [53, 57, 60, 67], [48, 55, 60, 64], [55, 59, 62, 67]]  # Am9 Fmaj7 Cadd9 G
 bar = beat * 4
-music = np.zeros(N)
-pad = np.zeros(N)
-for ci in range(int(DUR / bar) + 1):
-    ch = chords[ci % 4]
-    s0 = ci * bar
-    i0 = int(s0 * SR)
-    L = int((bar + 1.2) * SR)
+chords = [[57, 60, 64, 71], [53, 57, 60, 67], [48, 55, 60, 64], [55, 59, 62, 67]]  # Am9 Fmaj7 Cadd9 G
+
+
+def soft_tone(f, L, harm=(1.0, 0.22, 0.07), detune_cents=4):
     tt = np.arange(L) / SR
-    env = np.minimum(1, tt / 0.9) * np.clip((bar + 1.2 - tt) / 1.2, 0, 1)
+    out = np.zeros(L)
+    for d in (-detune_cents, detune_cents):
+        ff = f * 2 ** (d / 1200)
+        ph = rng.uniform(0, 2 * np.pi)
+        for k, a in enumerate(harm, 1):
+            if ff * k < 9000:
+                out += a * np.sin(2 * np.pi * ff * k * tt + ph * k)
+    return out / 2
+
+
+pad = np.zeros(N)
+n_bars = int(np.ceil(DUR / bar)) + 1
+for ci in range(n_bars):
+    s0 = ci * bar - 0.6
+    L = int((bar + 1.6) * SR)
+    i0 = int(s0 * SR)
     seg = np.zeros(L)
-    for m in ch:
-        for det in (-0.08, 0.0, 0.07):
-            f = note(m) * 2 ** (det / 12)
-            ph = rng.uniform(0, 1)
-            seg += 2 * ((f * tt + ph) % 1) - 1  # sierra
-    seg = seg * env / 12
-    end = min(N, i0 + L)
-    pad[i0:end] += seg[: end - i0]
-pad = lp_fft(pad, 900, 2)
-lfo = 0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * t)
-music += pad * lfo * db(-6)
+    for m in chords[ci % 4]:
+        seg += soft_tone(note(m), L)
+    seg *= smooth_env(L, 1.0, 1.2) / 4
+    a, b = max(0, i0), min(N, i0 + L)
+    pad[a:b] += seg[a - i0:b - i0]
+pad = lp(pad, 2200, 2) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.09 * t))
 
-# bajo sub sobre la fundamental
 sub = np.zeros(N)
-for ci in range(int(DUR / bar) + 1):
-    root = chords[ci % 4][0] - 12
-    for b in range(4):
-        s0 = ci * bar + b * beat
-        if s0 >= DUR:
-            break
-        i0 = int(s0 * SR)
-        L = min(int(beat * SR), N - i0)
-        tt = np.arange(L) / SR
-        sub[i0:i0 + L] += np.sin(2 * np.pi * note(root) * tt) * np.exp(-tt * 3.0) * np.minimum(1, tt / 0.01)
-music += sub * db(-12) * np.clip((t - 4.8) / 0.6, 0, 1)  # entra tras el gancho
+for ci in range(n_bars):
+    s0 = ci * bar - 0.3
+    L = int((bar + 0.6) * SR)
+    i0 = int(s0 * SR)
+    tt = np.arange(L) / SR
+    seg = np.sin(2 * np.pi * note(chords[ci % 4][0] - 12) * tt) * smooth_env(L, 0.3, 0.3)
+    a, b = max(0, i0), min(N, i0 + L)
+    sub[a:b] += seg[a - i0:b - i0]
+sub *= np.clip((t - 4.8) / 1.5, 0, 1)
 
-# arpegio pluck suave (corcheas)
 arp = np.zeros(N)
 pattern = [0, 2, 1, 3, 2, 1, 3, 2]
 for k in range(int(DUR / (beat / 2))):
     s0 = k * beat / 2
-    ch = chords[int(s0 / bar) % 4]
-    m = ch[pattern[k % 8]] + 12
+    m = chords[int(s0 / bar) % 4][pattern[k % 8]] + 12
     i0 = int(s0 * SR)
-    L = min(int(0.5 * SR), N - i0)
+    L = min(int(0.6 * SR), N - i0)
     tt = np.arange(L) / SR
-    tone = np.sin(2 * np.pi * note(m) * tt) + 0.3 * np.sin(2 * np.pi * 2 * note(m) * tt)
-    arp[i0:i0 + L] += tone * np.exp(-tt * 9) * np.minimum(1, tt / 0.004) * (0.8 if k % 2 else 1.0)
-music += arp * db(-17)
+    env = (1 - np.exp(-tt / 0.006)) * np.exp(-tt * 6)
+    arp[i0:i0 + L] += (np.sin(2 * np.pi * note(m) * tt) + 0.12 * np.sin(4 * np.pi * note(m) * tt)) * env * (0.7 if k % 2 else 1.0)
+arp *= np.clip((t - 2.0) / 3.0, 0, 1)
 
-# hi-hat filtrado muy discreto
-hat = np.zeros(N)
-for k in range(int(DUR / (beat / 2))):
-    s0 = k * beat / 2
-    if s0 < 10.3 or s0 > 26.5:
-        continue
-    i0 = int(s0 * SR)
-    L = int(0.05 * SR)
-    tt = np.arange(L) / SR
-    hat[i0:i0 + L] += rng.normal(0, 1, L) * np.exp(-tt * 90) * (1.0 if k % 2 else 0.55)
-music += hp_fft(hat, 7000) * db(-27)
+music = pad * db(-4) + sub * db(-16) + arp * db(-15)
+music = music + convolve(music, reverb_ir(2.2, 2.0, 3500)) * 0.35
+music *= np.clip((DUR - t) / 1.8, 0, 1) * np.clip(t / 0.4, 0, 1)
 
-# final: acorde que se cierra
-fade_end = np.clip((DUR - t) / 1.6, 0, 1)
-music *= fade_end * np.minimum(1, t / 0.25)
-
-# ---------------------------------------------------------------- SFX
+# ---------------------------------------------------------------- SFX (suaves y sin clics)
 sfx = np.zeros(N)
 
 
@@ -156,119 +181,136 @@ def place(sig, at, gain_db):
     sfx[i0:end] += sig[: end - i0] * db(gain_db)
 
 
-def whoosh(d=0.9, f0=300, f1=3000, rise=0.5):
+def whoosh(d=1.0, f0=300, f1=2500, peak=0.55):
+    """Barrido de aire: capas de ruido en bandas fijas (filtradas una sola vez) cruzadas con envolventes suaves."""
     L = int(d * SR)
-    tt = np.arange(L) / SR
-    nz = rng.normal(0, 1, L)
-    # barrido de filtro paso banda aproximado: mezcla LP con cutoff que varía por bloques
+    u = np.arange(L) / L
+    noise = rng.normal(0, 1, L)
+    bands = np.geomspace(f0, f1, 6)
+    centre = np.where(u < peak, u / peak, (1 - u) / (1 - peak))  # 0→1→0: sube y baja
     out = np.zeros(L)
-    blocks = 24
-    for b in range(blocks):
-        a, z = b * L // blocks, (b + 1) * L // blocks
-        p = b / (blocks - 1)
-        fc = f0 * (f1 / f0) ** (p if p < rise else (1 - p) / (1 - rise) * rise)
-        seg = lp_fft(nz[max(0, a - 2000):z], fc, 2)[-(z - a):]
-        out[a:z] = seg
-    env = np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 1.5
-    out = out * env
+    for j, fc in enumerate(bands):
+        pos = j / (len(bands) - 1)
+        w = np.exp(-((centre - pos) ** 2) / 0.06)
+        out += bp(noise, fc, 1.4) * w
+    out *= np.sin(np.pi * u) ** 2
+    out = lp(out, 5000, 2)
     return out / (np.max(np.abs(out)) + 1e-9)
 
 
-def blip(f=880, d=0.18):
+def bubble(f, d=0.35):
+    """Gota suave: seno con pequeño glissando ascendente y envolvente redonda."""
     L = int(d * SR)
     tt = np.arange(L) / SR
-    fr = f * (1 + 0.6 * np.exp(-tt * 40))
-    ph = 2 * np.pi * np.cumsum(fr) / SR
-    return np.sin(ph) * np.exp(-tt * 22) * np.minimum(1, tt / 0.002)
+    fr = f * (1 + 0.08 * (1 - np.exp(-tt / 0.03)))
+    s = np.sin(2 * np.pi * np.cumsum(fr) / SR)
+    return s * (1 - np.exp(-tt / 0.008)) * np.exp(-tt * 11)
 
 
-def shimmer(d=1.4):
+def shimmer(d=1.6, notes=(81, 84, 88, 93)):
     L = int(d * SR)
     tt = np.arange(L) / SR
     s = np.zeros(L)
-    for m in (81, 84, 88, 91, 93):
-        s += np.sin(2 * np.pi * note(m) * tt + rng.uniform(0, 6)) * np.exp(-tt * 2.2) * (0.5 + 0.5 * np.sin(2 * np.pi * rng.uniform(5, 9) * tt))
-    return s / 5 * np.minimum(1, tt / 0.05)
+    for i, m in enumerate(notes):
+        s += np.sin(2 * np.pi * note(m) * tt + i) * (1 - np.exp(-tt / (0.05 + 0.04 * i))) * np.exp(-tt * 2.2)
+    return s / len(notes)
 
 
-def soft_hit(d=1.6):
+def bloom(d=1.8):
+    """Golpe grave suave para el logo (sin chasquido de ataque)."""
     L = int(d * SR)
     tt = np.arange(L) / SR
-    f = 55 * (1 + 1.5 * np.exp(-tt * 18))
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 2.5)
+    return (np.sin(2 * np.pi * 55 * tt) + 0.35 * np.sin(2 * np.pi * 110 * tt)) * (1 - np.exp(-tt / 0.03)) * np.exp(-tt * 2.4)
 
 
-def pop(d=0.08):
-    L = int(d * SR)
+def tick(f=1320):
+    L = int(0.07 * SR)
     tt = np.arange(L) / SR
-    return hp_fft(rng.normal(0, 1, L), 1500) * np.exp(-tt * 70)
+    return np.sin(2 * np.pi * f * tt) * (1 - np.exp(-tt / 0.003)) * np.exp(-tt * 55)
 
 
-place(whoosh(1.1, 2500, 6000, 0.2), 0.0, -24)  # descamación
-place(whoosh(1.2, 200, 2600, 0.55), 1.95, -19)  # inmersión hacia la dermis
-place(soft_hit(1.2), 3.2, -22)
-place(whoosh(0.8, 400, 3000), 5.05, -22)  # paso a corte transversal
-for at in (6.1, 7.0, 8.4):
-    place(pop(), at, -26)
-place(whoosh(0.9, 300, 3200), 10.25, -21)  # zoom a partículas
-for at, f in ((11.9, 990), (12.5, 1180), (13.1, 880), (13.8, 1320)):
-    place(blip(f), at, -27)
-place(whoosh(0.8, 400, 3000), 15.6, -22)
-for at, f in ((16.4, 880), (16.8, 1050), (17.2, 1250)):
-    place(blip(f), at, -26)  # captura
-place(shimmer(1.2), 17.75, -25)  # liberación
-for at, f in ((19.7, 990), (20.1, 1180), (20.5, 1320)):
-    place(blip(f), at, -26)  # recaptura
-place(whoosh(1.2, 250, 2400, 0.6), 21.2, -21)  # alejamiento
-place(whoosh(1.4, 300, 5000, 0.7), 25.7, -20)  # transición al diseño
-place(shimmer(1.8), 26.6, -23)
-place(soft_hit(1.6), 27.9, -20)  # logo
+place(whoosh(1.2, 1500, 6000, 0.3), 0.0, -30)   # descamación
+place(whoosh(1.3, 180, 2000, 0.6), 1.9, -24)    # inmersión hacia la dermis
+place(bloom(1.4), 3.1, -30)
+place(whoosh(0.9, 300, 2400), 5.0, -28)        # paso a corte transversal
+for at in (5.95, 6.6, 7.55):
+    place(tick(), at, -34)
+place(whoosh(1.0, 250, 2600), 10.2, -27)        # zoom a partículas
+for at, m in ((11.9, 69), (12.5, 72), (13.1, 76), (13.8, 79)):
+    place(bubble(note(m)), at, -30)
+place(whoosh(0.9, 300, 2400), 15.55, -28)
+for at, m in ((16.3, 69), (16.7, 72), (17.1, 76)):
+    place(bubble(note(m)), at, -29)             # captura
+place(shimmer(1.4, (76, 81, 84)), 17.85, -30)   # liberación
+for at, m in ((19.75, 72), (20.15, 76), (20.55, 79)):
+    place(bubble(note(m)), at, -29)             # recaptura
+place(whoosh(1.3, 200, 2000, 0.6), 21.1, -26)   # alejamiento
+place(whoosh(1.5, 250, 3500, 0.7), 25.6, -26)   # transición al diseño
+place(shimmer(2.0), 26.6, -28)
+place(bloom(1.8), 27.85, -25)                    # logo
+sfx = sfx + convolve(sfx, reverb_ir(1.4, 3.2, 4000)) * 0.4
 
-# ---------------------------------------------------------------- MEZCLA con ducking
-venv = np.abs(voice)
-win = int(0.12 * SR)
-venv = np.convolve(venv, np.ones(win) / win, mode="same")
-duck = np.clip(venv / 0.05, 0, 1)
-duck_k = np.ones(int(0.25 * SR)) / int(0.25 * SR)
-duck = np.convolve(duck, duck_k, mode="same")
-music_g = db(-16) * (1 - 0.55 * duck)  # ~ -7 dB extra bajo la voz
-mix_m = voice + music * music_g + sfx
-# estéreo: música y SFX con leve ensanchado
-delay = int(0.011 * SR)
-music_r = np.concatenate([np.zeros(delay), (music * music_g)[:-delay]])
-L = voice + music * music_g + sfx * 0.95
-R = voice + 0.6 * music * music_g + 0.4 * music_r + sfx
+# ---------------------------------------------------------------- MEZCLA con ducking suave
+win = int(0.08 * SR)
+venv = np.convolve(np.abs(voice), np.ones(win) / win, mode="same")
+duck = np.clip(venv / 0.03, 0, 1)
+k = int(0.35 * SR)
+duck = np.convolve(duck, np.hanning(k) / np.sum(np.hanning(k)), mode="same")
+music_g = db(-15) * (1 - 0.5 * duck)  # ~ -6 dB extra bajo la voz, con transiciones lentas
+m = music * music_g
+d = int(0.013 * SR)
+m_wide = np.concatenate([np.zeros(d), m[:-d]])
+L = voice + 0.85 * m + 0.15 * m_wide + sfx * 0.9
+R = voice + 0.85 * m_wide + 0.15 * m + sfx
 stereo = np.stack([L, R], axis=1)
-stereo /= np.max(np.abs(stereo)) + 1e-9
-stereo *= db(-1.5)
+
+
+# ---------------------------------------------------------------- MÁSTER: ganancia estática medida + limitador de seguridad
+def run_ff(args):
+    return subprocess.run(["ffmpeg", "-hide_banner", "-nostats"] + args, capture_output=True, text=True).stderr
+
+
+def integrated_lufs(x):
+    with tempfile.NamedTemporaryFile(suffix=".f32") as tmp:
+        x.astype(np.float32).tofile(tmp.name)
+        err = run_ff(["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", tmp.name, "-af", "ebur128", "-f", "null", "-"])
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", err)[-1])
+
+
+stereo *= 0.5 / (np.max(np.abs(stereo)) + 1e-9)
+gain = TARGET_LUFS - integrated_lufs(stereo)
+stereo *= db(gain)
+peak_db = 20 * np.log10(np.max(np.abs(stereo)) + 1e-12)
 
 os.makedirs(os.path.join(ROOT, "public", "audio"), exist_ok=True)
 raw = os.path.join(ROOT, "audio_src", "mix_raw.f32")
 stereo.astype(np.float32).tofile(raw)
 out = os.path.join(ROOT, "public", "audio", "mix.wav")
+# limitador transparente: solo actúa en los picos que superen -1.5 dBFS (ataque/relajación lentos, sin distorsión)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw,
-                "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-t", str(DUR), out], check=True)
+                "-af", "alimiter=limit=0.84:attack=5:release=120:level=disabled:asc=1",
+                "-c:a", "pcm_s24le", "-ar", str(SR), "-t", str(DUR), out], check=True)
+os.remove(raw)
 vraw = os.path.join(ROOT, "audio_src", "voz.f32")
 voice.astype(np.float32).tofile(vraw)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", vraw,
-                os.path.join(ROOT, "public", "audio", "voz.wav")], check=True)
-os.remove(raw)
+                "-c:a", "pcm_s24le", os.path.join(ROOT, "public", "audio", "voz.wav")], check=True)
 os.remove(vraw)
 
 # ---------------------------------------------------------------- SUBTÍTULOS
 json.dump({"tempo": TEMPO, "starts": STARTS, "words": captions},
           open(os.path.join(ROOT, "src", "captions.json"), "w"), ensure_ascii=False, indent=1)
 
-# SRT: bloques de lectura natural (nº de palabras por bloque, por frase)
+# bloques de lectura natural (nº de palabras por bloque, por frase)
 SPLITS = [[5, 3, 4], [5, 3, 4, 5], [3, 5, 4, 3], [3, 2, 5, 4], [3, 5, 3, 2], [4, 3, 3]]
 blocks = []
 for si, sp in enumerate(SPLITS):
     ws = [c for c in captions if c["seg"] == si]
     assert sum(sp) == len(ws), (si, sum(sp), len(ws))
-    k = 0
+    kk = 0
     for n in sp:
-        blocks.append(ws[k:k + n])
-        k += n
+        blocks.append(ws[kk:kk + n])
+        kk += n
 
 
 def ts(x):
@@ -284,4 +326,4 @@ with open(os.path.join(ROOT, "entrega", "subtitulos.srt"), "w") as f:
             e = min(e, blocks[i][0]["s"] - 0.02)
         f.write(f"{i}\n{ts(s)} --> {ts(e)}\n{' '.join(x['w'] for x in b)}\n\n")
 json.dump([[x["w"] for x in b] for b in blocks], open(os.path.join(ROOT, "src", "caption_blocks.json"), "w"), ensure_ascii=False)
-print("OK", out, len(blocks), "bloques")
+print(f"OK {out} · ganancia máster {gain:+.1f} dB · pico antes del limitador {peak_db:.1f} dBFS · {len(blocks)} bloques")
