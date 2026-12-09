@@ -1,0 +1,42 @@
+FUENTES Y NOTAS DE RIGOR — Grekko Tattoo · Vídeo 03
+
+AFIRMACIONES DEL VÍDEO Y LÍMITES
+- «Los macrófagos pueden capturar partículas de tinta» → fagocitosis de pigmento por macrófagos dérmicos.
+  Se dice «pueden»: no se afirma que capturen toda la tinta (en pantalla quedan partículas libres).
+- «Algunos pigmentos pueden liberarse… y volver a ser capturados por otras» → ciclo captura-liberación-recaptura
+  descrito en ratón (Baranska et al., 2018). Se presenta en pantalla como «Esquema simplificado de un mecanismo
+  estudiado», no como lo que ocurre en cada célula ni en cada tatuaje.
+- Los fibroblastos también aparecen con pigmento (escena 5): no se presenta a los macrófagos como únicos responsables.
+- «Parte de la tinta puede permanecer… durante años» → no se dice «para siempre», ni «intacta», ni que el cuerpo
+  no elimine nada (parte del pigmento se drena, p. ej. hacia ganglios linfáticos).
+- La respuesta se muestra como inflamación normal tras la lesión («Inflamación normal tras la lesión»), sin estética
+  de batalla ni de infección. No se muestran reacciones adversas.
+- No se usan cifras, porcentajes ni plazos inventados.
+
+REFERENCIAS (verificar DOI/edición antes de citarlas públicamente)
+1. Baranska A, Shawket A, Jouve M, et al. Unveiling skin macrophage dynamics explains both tattoo persistence and
+   strenuous removal. J Exp Med. 2018;215(4):1115-1133. doi:10.1084/jem.20171608
+   (captura, liberación tras la muerte del macrófago y recaptura del pigmento; estudio en ratón).
+2. Strandt H, Voluzan O, Niedermair T, et al. Macrophages and fibroblasts differentially contribute to tattoo stability.
+   Dermatology. 2021;237(2):296-302.
+3. Taylor CR, Anderson RR, Gange RW, Michaud NA, Flotte TJ. Light and electron microscopic analysis of tattoos treated
+   by Q-switched ruby laser. J Invest Dermatol. 1991;97(1):131-136 (pigmento en fibroblastos, macrófagos y mastocitos).
+4. Schreiver I, Hesse B, Seim C, et al. Synchrotron-based ν-XRF mapping and μ-FTIR microscopy enable to look into the
+   fate and effects of tattoo pigments in human skin. Sci Rep. 2017;7:11395 (transporte de pigmento a ganglios linfáticos).
+
+NOTAS DE PRODUCCIÓN
+- Remotion 4.0.547 · React/SVG puro, sin 3D ni filtros pesados. Render completo ≈ 50 s con 4 núcleos.
+- Voz: ElevenLabs eleven_v4, voz «Thimsen – Castilian Spanish Spain» (kGgZJkUJuKLeqefzX61D). Arranca en el frame 8 (0,267 s).
+- Subtítulos: generados desde los tiempos por palabra de ElevenLabs (tools/words.json → tools/build_captions.py →
+  src/captions.json + subtitulos.srt). Misma fuente para el vídeo y el SRT.
+- Música: ElevenLabs Music v2.5 (verificada instrumental: la transcripción automática no detecta voz).
+- Efectos: ElevenLabs Sound Effects v3 (aguja, whoosh, fagocitosis, liberación, sting de logo).
+- Mezcla final normalizada a −14 LUFS integrado, pico −1,4 dBFS.
+- Tipografías: Anton (OFL 1.1) y Montserrat (OFL 1.1), locales en public/fonts.
+- Desviación respecto al brief: el CTA ocupa 24–30 s (no 27–30) porque la frase del CTA dura ~4,5 s hablada;
+  comprimirla en 3 s la haría ininteligible. Las demás escenas se han alineado a la voz real (±1 s del brief).
+
+COMPROBACIONES (ffprobe/ffmpeg)
+- Duración: 30,000 s vídeo y audio · 900 frames · 1080x1920 · 30 fps · H.264 High yuv420p · AAC 48 kHz estéreo.
+- Decodificación completa sin errores.
+- Sincronía: correlación cruzada voz↔mezcla = 0,267 s (esperado 0,267 s); subtítulos con el mismo desfase.

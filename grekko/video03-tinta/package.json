@@ -1,0 +1,21 @@
+{
+  "name": "grekko-video03-tinta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grekko Tattoo · Vídeo 03: ¿Cómo tu cuerpo gestiona la tinta? (Remotion, 1080x1920, 30 fps, 30 s)",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render InkVideo out/video_final.mp4 --codec=h264 --crf=18 --audio-codec=aac",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

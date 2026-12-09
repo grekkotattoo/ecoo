@@ -1,0 +1,46 @@
+GREKKO TATTOO · VÍDEO 03 — ¿CÓMO TU CUERPO GESTIONA LA TINTA?
+Formato: 30 s exactos · 1080x1920 (9:16) · 30 fps · H.264 + AAC · español de España
+Voz: ElevenLabs «Thimsen – Castilian Spanish» (eleven_v4). Música y efectos: ElevenLabs.
+
+Los tiempos de escena se han ajustado a la locución real (la voz manda), por eso el CTA dura ~6 s y no 3.
+
+──────────────────────────────────────────────────────────────
+ESCENA 1 · GANCHO · 0,0–5,2 s
+NARRACIÓN: «Cuando te tatúas, tu sistema inmunitario no se queda mirando. ¡Entra en acción!»
+VISUAL: corte de piel; la aguja deposita pigmento en la dermis desde el frame 0 mientras las células ya se mueven.
+        Inmersión de cámara en la dermis; varias células se aproximan a las partículas.
+TEXTO: ¿QUÉ HACE TU CUERPO CON LA TINTA?
+SONIDO: zumbido de aguja (x2), whoosh de inmersión.
+
+ESCENA 2 · EL CUERPO REACCIONA · 5,2–9,1 s
+NARRACIÓN: «Tu cuerpo detecta la lesión y activa una respuesta defensiva.»
+VISUAL: capilar que se dilata (esquema de inflamación normal), halo cálido pulsante, células defensivas
+        (neutrófilos en violeta, monocitos/macrófagos en turquesa) salen del vaso y migran hacia el pigmento.
+TEXTO: RESPUESTA INMUNITARIA · «Inflamación normal tras la lesión»
+
+ESCENA 3 · LOS MACRÓFAGOS · 9,1–13,9 s
+NARRACIÓN: «Entre ellas están los macrófagos, células que pueden capturar partículas de tinta.»
+VISUAL: primer plano de un macrófago; emite pseudópodos, rodea y engloba 3 agregados de pigmento (fagocitosis),
+        que quedan dentro de fagosomas. Otras partículas siguen libres en el tejido.
+TEXTO: MACRÓFAGOS = CÉLULAS DEFENSIVAS · etiqueta «MACRÓFAGO»
+SONIDO: «bloop» suave en cada captura.
+
+ESCENA 4 · MECANISMO DE RETENCIÓN (momento estrella) · 13,9–19,9 s
+NARRACIÓN: «Algunos pigmentos pueden liberarse cuando una célula desaparece y volver a ser capturados por otras.»
+VISUAL: secuencia continua: macrófago cargado → su membrana se fragmenta y desaparece → el pigmento se libera con
+        destello → entra un segundo macrófago y recaptura parte (4 de 6) del pigmento; el resto queda en el tejido.
+TEXTO: CAPTURAR → LIBERAR → VOLVER A CAPTURAR (cada paso se ilumina sincronizado con la voz)
+       «Esquema simplificado de un mecanismo estudiado»
+SONIDO: destello de liberación + 4 «bloops» de recaptura.
+
+ESCENA 5 · CONCLUSIÓN · 19,9–24,0 s
+NARRACIÓN: «Así, parte de la tinta puede permanecer en la piel durante años.»
+VISUAL: la cámara se aleja: pigmento en macrófagos, en fibroblastos (etiqueta «FIBROBLASTO») y partículas libres en
+        distintas zonas; transición al corte de piel con la tinta del tatuaje en la dermis.
+TEXTO: TU CUERPO INTERACTÚA CON LA TINTA
+
+ESCENA 6 · CTA · 24,0–30,0 s
+NARRACIÓN: «La piel tiene mucha historia que contar. Descubre mi trabajo en Grekko Tattoo.»
+VISUAL: el pigmento se reorganiza en un anillo que orbita; aparece GREKKO / TATTOO con línea dorada.
+TEXTO: GREKKO TATTOO · DESCUBRE MI TRABAJO · PIDE TU CITA
+SONIDO: sting de logo; la música sube y cierra con fundido.
