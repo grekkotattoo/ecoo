@@ -47,7 +47,10 @@ const Lens: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => {
   );
 };
 
-const TAT_CAM = { cx: 0, cy: 820, z: 0.82 };
+// Bottom of the title: inside Instagram's 4:5 feed crop (y 285–1635) and the 3:4 profile grid (y 240–1680).
+const SAFE_BOTTOM = 1590;
+
+const TAT_CAM = { cx: 0, cy: 850, z: 0.82 };
 
 export const Cover: React.FC<Props> = (p) => {
   const c = p.portada;
@@ -82,9 +85,9 @@ export const Cover: React.FC<Props> = (p) => {
               <Arm id="cvb" x={0} bl={[1, 1, 1, 1]} sep={1} con={1} dep={1} rot={0} sweep={0.62} />
             </g>
           </g>
-          <line x1={540} y1={250} x2={540} y2={1560} stroke={C.gold} strokeWidth={6} />
-          <circle cx={540} cy={905} r={38} fill={C.gold} />
-          <path d="M528,890 L512,905 L528,920 M552,890 L568,905 L552,920" stroke="#06101f" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1={540} y1={250} x2={540} y2={1500} stroke={C.gold} strokeWidth={6} />
+          <circle cx={540} cy={880} r={38} fill={C.gold} />
+          <path d="M528,865 L512,880 L528,895 M552,865 L568,880 L552,895" stroke="#06101f" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ) : c.fondo === "foto" && c.foto ? (
         <Img src={staticFile(c.foto)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", filter: "contrast(1.1) brightness(1.1)" }} />
@@ -110,7 +113,7 @@ export const Cover: React.FC<Props> = (p) => {
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(180deg, rgba(4,8,24,0.55) 0%, rgba(4,8,24,0) 14%, rgba(4,8,24,0) 58%, rgba(4,8,24,0.8) 73%, rgba(4,8,24,0.95) 86%, rgba(4,8,24,0.97) 100%)",
+          background: "linear-gradient(180deg, rgba(4,8,24,0.55) 0%, rgba(4,8,24,0) 14%, rgba(4,8,24,0) 54%, rgba(4,8,24,0.8) 69%, rgba(4,8,24,0.95) 84%, rgba(4,8,24,0.97) 100%)",
         }}
       />
       {c.lupa ? (
@@ -127,7 +130,7 @@ export const Cover: React.FC<Props> = (p) => {
           <Pill text={c.etiqueta} />
         </div>
       ) : null}
-      <div style={{ position: "absolute", top: 1405, left: 40, right: 40, textAlign: "center" }}>
+      <div style={{ position: "absolute", bottom: 1920 - SAFE_BOTTOM, left: 40, right: 40, textAlign: "center" }}>
         {lines.map((ln, i) => (
           <div
             key={i}
