@@ -1,0 +1,13 @@
+FUENTES
+- Rubin E. Synsoplevede Figurer. Copenhague: Gyldendal; 1915 (organización figura-fondo).
+- Wagemans J, Elder JH, Kubovy M, et al. A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure-ground organization. Psychol Bull. 2012;138(6):1172-1217. doi:10.1037/a0029333
+- Arnheim R. Art and Visual Perception: A Psychology of the Creative Eye. University of California Press; 1954 (ed. revisada 1974).
+
+NOTAS DE RIGOR
+El espacio negativo es una decisión de diseño, no una regla: no hay una cantidad universal y depende del diseño, el tamaño, la zona del cuerpo y el estilo. Los estilos muy rellenos (blackout, fondos del japonés tradicional) pueden ser excelentes. No se afirma que el espacio negativo garantice un mejor envejecimiento del tatuaje. Base perceptiva: organización figura-fondo y contraste de luminancia (Gestalt). Cambio sobre el guion original: «si lo llenas absolutamente todo, nada destaca» pasa a «si todo compite por llamar la atención, nada destaca», porque un tatuaje lleno puede funcionar si tiene jerarquía. El diseño del vídeo es una ilustración original creada para el episodio, no un trabajo real.
+
+NOTAS TÉCNICAS
+- Motor Grekko (Remotion) · animación vectorial 2D · voz Grek2 sin estirar, cadena limpia y seca.
+- Música y efectos: síntesis propia (sin licencias de terceros). Máster −16 LUFS, pico ≤ −1,5 dBTP.
+- Las fotos de trabajos reales no se retocan: solo se oscurece el fondo claro (toalla/papel) si se indica.
+- Verificación: 1080×1920 · 30/1 fps · 858 fotogramas · -16.1 LUFS · pico -1.5 dBTP · errores de decodificación: 0

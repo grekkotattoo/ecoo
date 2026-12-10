@@ -479,11 +479,21 @@ def ingest(ep, take_path):
             if src.resolve() != mp3.resolve():
                 shutil.copy(src, mp3)
         ws = []
+        tag_s = None
         for w in b["words"]:
             tx, s0, e0 = (w["text"], w["start"], w["end"]) if isinstance(w, dict) else w
-            if TAG.fullmatch(tx.strip()) or not norm(tx):
+            if TAG.fullmatch(tx.strip()):
+                tag_s = float(s0) if tag_s is None else tag_s
                 continue
-            ws.append([tx, float(s0), float(e0)])
+            if not norm(tx):
+                continue
+            s0 = float(s0)
+            # ElevenLabs reserva tiempo para la etiqueta ([curious]…) y retrasa solo la palabra siguiente:
+            # la voz real arranca donde empieza la etiqueta (medido en EP02: ±0,05 s)
+            if tag_s is not None and s0 - tag_s > 0.06:
+                s0 = tag_s + 0.03
+            tag_s = None
+            ws.append([tx, s0, float(e0)])
         if not ws:
             die(f"bloque {k} sin palabras")
         meta.append({"archivo": mp3.name, "recorte": [max(0.0, ws[0][1] - 0.08), ws[-1][2] + 0.35]})

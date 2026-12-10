@@ -41,10 +41,10 @@
     {
       "tipo": "tatuaje",
       "accion": "comparar",
-      "en": "nada",
+      "en": "atención",
       "voz": "[confidently] Porque si todo compite por llamar la atención, nada destaca.",
       "titular": ["NO TODO TIENE QUE", "LLEVAR *TINTA*"],
-      "titular_en": "nada"
+      "titular_en": "atención"
     },
     {
       "tipo": "tatuaje",
